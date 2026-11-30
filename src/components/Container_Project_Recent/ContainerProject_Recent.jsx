@@ -28,6 +28,7 @@ const ContainerProject_Recent = ({ Projects }) => {
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [theme, setTheme] = useState(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const [fade, setFade] = useState(false);
+    const [pendingIndex, setPendingIndex] = useState(null);
     const [autoPlay, setAutoPlay] = useState(true);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [restartTick, setRestartTick] = useState(0);
@@ -56,11 +57,13 @@ const ContainerProject_Recent = ({ Projects }) => {
 
         const timer = setTimeout(() => {
             setFade(true);
+            setPendingIndex((selectedIndex + 1) % total);
             setTimeout(() => {
                 setSelectedIndex((prev) => (prev + 1) % total);
             }, 1200);
             setTimeout(() => {
                 setFade(false);
+                setPendingIndex(null);
             }, 2000);
         }, AUTO_ADVANCE_MS);
 
@@ -222,11 +225,13 @@ const ContainerProject_Recent = ({ Projects }) => {
         const next = (index + total) % total;
         if (next === selectedIndex) return;
         setFade(true);
+        setPendingIndex(next);
         setTimeout(() => {
             setSelectedIndex(next);
         }, 1200);
         setTimeout(() => {
             setFade(false);
+            setPendingIndex(null);
         }, 2000);
     };
 
@@ -235,7 +240,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "spotlight surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
+                        "surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
                     )}
                 >
                     <button
@@ -351,11 +356,22 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
                                 <span className="text-[0.8em]">{t(`projects.items.${project.id}.title`)}</span>
-                                {index === selectedIndex && autoPlay && !isLightboxOpen && (
+                                {index === selectedIndex && autoPlay && !isLightboxOpen && pendingIndex === null && (
                                     <span
                                         aria-hidden="true"
                                         className="absolute left-0 bottom-0 h-[0.1875em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
                                         style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
+                                    />
+                                )}
+                                {index === pendingIndex && (
+                                    <Ascii
+                                        piece={miniSpinner}
+                                        style={{
+                                            fontSize: "1em",
+                                            margin: 0,
+                                            lineHeight: 1,
+                                            fontFamily: "ui-monospace, monospace",
+                                        }}
                                     />
                                 )}
                             </button>
