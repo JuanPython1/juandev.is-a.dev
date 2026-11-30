@@ -511,11 +511,6 @@ html.dark .philosophy-block {
   border-color: #8a93a0;
 }
 
-/* Imagen del proyecto: se apaga el rojo con un filtro gris */
-html.dark .frame-red > img {
-  filter: grayscale(0.85) brightness(1.05);
-}
-
 html.dark .animate-project-selector-progress {
   background-color: #4a5260;
 }
