@@ -1,19 +1,71 @@
-import { Fragment } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import FrameworksCube from "@/pages/start/components/FrameworksCube.jsx";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { IoChevronDown } from "react-icons/io5";
+import HeroScene from "@/pages/start/components/HeroScene.jsx";
 import RecentProyectsContainer from "@/pages/start/components/RecentProjectsContainer";
 import WorkExperience from "@/pages/start/components/WorkExperience.jsx";
 import Trajectory from "@/pages/start/components/Trajectory.jsx";
 import './styles/start.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Start() {
     const { t } = useTranslation();
     const greetingWords = t('start.greeting').split(' ');
+    const pageRef = useRef(null);
+
+    useLayoutEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const ctx = gsap.context(() => {
+            gsap.utils.toArray("section.reveal").forEach((section) => {
+                gsap.from(section, {
+                    y: 90,
+                    opacity: 0,
+                    duration: 1.1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 85%",
+                        once: true,
+                    },
+                });
+            });
+
+            gsap.to(".scroll-hint", {
+                y: 10,
+                duration: 0.9,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+            });
+
+            gsap.to(".hero-scene", {
+                scale: 0.94,
+                opacity: 0.35,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".hero",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true,
+                },
+            });
+        }, pageRef);
+
+        return () => ctx.revert();
+    }, []);
+
+    const scrollToProjects = () => {
+        document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" });
+    };
 
     return (
-        <main className="flex-grow">
+        <main ref={pageRef} className="start-page flex-grow">
 
-            <section className="relative flex flex-col gap-[1.5em] min-w-3 max-w-[32em] py-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
+            <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] py-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
 
                 <div className="absolute flex justify-center items-center w-full h-full top-0 left-0">
                     <h1 className="font_juan_tittle_SrJuan title-animation">
@@ -26,24 +78,34 @@ export default function Start() {
                     </h1>
                 </div>
 
-                <div className="flex flex-col gap-[5.3em] mt-[4em] md:min-h-[27em] items-center justify-center content-animation">
+                <div className="flex flex-col gap-[3em] mt-[4em] md:min-h-[27em] items-center justify-center content-animation">
                     <p className="font_juan_intro philosophy-block py-[1.25em] px-[0.5em]">
                         {`"${t('start.intro')}"`}
                     </p>
-                    <FrameworksCube />
+                    <HeroScene />
                 </div>
+
+                <button
+                    type="button"
+                    onClick={scrollToProjects}
+                    aria-label={t('start.scrollHint')}
+                    className="scroll-hint self-center flex flex-col items-center gap-[0.25em] mt-[1.5em] text-red-300 dark:text-red-200 hover:text-cream transition-colors text-[0.75em] tracking-[0.2em] uppercase"
+                >
+                    {t('start.scrollHint')}
+                    <IoChevronDown size="1.5em" aria-hidden="true" />
+                </button>
             </section>
 
-            <section className="reveal section-blur max-w-[31.25em] zoom-scale-root mt-[2.75em] md:mt-[6em]">
+            <section id="proyectos" className="reveal section-blur max-w-[34em] zoom-scale-root mt-[2.75em] md:mt-[6em]">
                 <RecentProyectsContainer />
             </section>
 
-            <section className="reveal section-blur max-w-[50em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
+            <section className="reveal section-blur max-w-[54em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
                 <h2 className="text-center font_juan_tittle">{t('experience.sectionTitle')}</h2>
                 <WorkExperience />
             </section>
 
-            <section className="reveal section-blur max-w-[62.5em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
+            <section className="reveal section-blur max-w-[66em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
                 <h2 className="text-center font_juan_tittle">{t('start.trajectoryTitle')}</h2>
                 <Trajectory />
             </section>

@@ -24,6 +24,11 @@
   }
 }
 
+.start-page .font_juan_tittle {
+  font-size: 2.6em;
+  line-height: 1.1;
+}
+
 .title-animation {
   position: absolute;
   top: 50%;
