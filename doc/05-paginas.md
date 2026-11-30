@@ -7,10 +7,12 @@ Carpeta: [`src/pages/`](../src/pages/)
 **Estado: ✅ Completa.** Es la página principal y la única con contenido real. Se compone de 4 secciones con revelado al hacer scroll (GSAP + ScrollTrigger, `gsap.from` con `once: true`; con `prefers-reduced-motion` no se anima):
 
 ### 1. Hero
-Título animado (`title-animation`) con el texto de `start.greeting`, superpuesto sobre un párrafo de introducción (`content-animation`) con el perfil de Juan. Debajo, la escena ASCII animada [`HeroScene`](#heroscenejsx) con parallax de salida al hacer scroll, y un botón-hint (`start.scrollHint`) que lleva suave a `#proyectos`.
+Reloj digital ASCII (`digital-clock` de `ascii.rest`) arriba del todo, título animado (`title-animation`) con el texto de `start.greeting`, superpuesto sobre un párrafo de introducción (`content-animation`) con el perfil de Juan. Debajo, la escena ASCII animada [`HeroScene`](#heroscenejsx) con parallax de salida al hacer scroll, y un botón-hint (`start.scrollHint`) que lleva suave a `#proyectos`.
+
+Entre secciones hay un separador ASCII ([`SectionDivider`](#sectiondividerjsx)).
 
 ### 2. Proyectos recientes
-Renderiza [`RecentProjectsContainer`](#recentprojectscontainerjsx).
+Carrusel manual con pestañas ([`ContainerProject_Recent`](04-componentes.md#container_project_recentcontainerproject_recentjsx), con avance automático, fundido y lightbox) renderizado por [`RecentProjectsContainer`](#recentprojectscontainerjsx).
 
 ### 3. Experiencia laboral
 Título `experience.sectionTitle` + componente [`WorkExperience`](#workexperiencejsx), que muestra cada experiencia en tarjeta con modal de detalle (`<dialog>`).
@@ -22,7 +24,11 @@ Título `start.trajectoryTitle` + componente [`Trajectory`](#trajectoryjsx).
 
 ### `HeroScene.jsx`
 
-Escena ASCII animada `desert-night` de `ascii.rest` (`<Ascii piece="desert-night">`, a ancho completo dentro de un panel `surface-panel` con `frame-red`). Reemplaza al antiguo cubo 3D CSS (`FrameworksCube.jsx` + `Tooltip3D.jsx`, eliminados).
+Escena ASCII animada `misty-forest` de `ascii.rest` (importada del paquete: `import { mistyForest } from "ascii.rest/pieces"`), a ancho completo dentro de un panel `surface-panel` con `frame-red`. Reemplaza al antiguo cubo 3D CSS (`FrameworksCube.jsx` + `Tooltip3D.jsx`, eliminados).
+
+### `SectionDivider.jsx`
+
+Separador entre secciones: una sola fila ASCII (`────────────────────────── · ° · ──────────────────────────`, rescatada del catálogo `dividers`) como pieza estática (`fps: 0`, sin costo), en el color del tema y sin `aria` por ser decorativa.
 
 
 ### `RecentProjectsContainer.jsx`
