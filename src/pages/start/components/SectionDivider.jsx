@@ -3,7 +3,7 @@ import { spinners } from "ascii.rest/pieces";
 
 // Separadores entre secciones con aire de índice de revista: líneas
 // finas en degradado + número + spinner ASCII (uno distinto por sección).
-const SPINNERS_BY_SECTION = ["dots", "wave", "loop", "arc"];
+const SPINNERS_BY_SECTION = ["dots", "wave", "loop"];
 
 export default function SectionDivider({ index = 0 }) {
     const num = String(index + 1).padStart(2, "0");
