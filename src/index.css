@@ -46,7 +46,7 @@
     justify-content: center;
     pointer-events: none;
     user-select: none;
-    color: rgb(255 235 205 / 0.4);
+    color: rgb(255 235 205 / 0.18);
   }
 
   .ascii-bg pre {
@@ -574,5 +574,5 @@ html.dark .hover\:bg-zinc-600:hover {
 }
 
 html.dark .ascii-bg {
-  color: rgb(74 82 96 / 0.45);
+  color: rgb(74 82 96 / 0.22);
 }
