@@ -22,6 +22,8 @@
   },
   "projects": {
     "recentTitle": "Proyectos recientes",
+    "prev": "Proyecto anterior",
+    "next": "Proyecto siguiente",
     "private": "Privado",
     "viewFullscreen": "Ver en pantalla completa",
     "closeFullscreen": "Cerrar",

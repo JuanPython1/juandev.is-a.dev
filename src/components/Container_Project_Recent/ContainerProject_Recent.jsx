@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { IoGitBranchOutline } from "react-icons/io5";
-import { MdOutlineArrowOutward, MdOutlineOpenInFull, MdClose } from "react-icons/md";
+import { MdOutlineArrowOutward, MdOutlineOpenInFull, MdClose, MdArrowBack, MdArrowForward } from "react-icons/md";
 import { cn } from "@/lib/utils";
 import ButtonProject from "@components/buttonProject/ButtonProject";
 
@@ -18,6 +18,7 @@ const ContainerProject_Recent = ({ Projects }) => {
     const [restartTick, setRestartTick] = useState(0);
     const descRef = useRef(null);
 
+    const total = Projects.length;
     const activeProject = Projects[selectedIndex];
     const imageSrc = theme === "dark" ? activeProject.imgLight : activeProject.img;
 
@@ -36,40 +37,18 @@ const ContainerProject_Recent = ({ Projects }) => {
     }, []);
 
     useEffect(() => {
-        if (!autoPlay || isLightboxOpen || Projects.length <= 1) return;
+        if (!autoPlay || isLightboxOpen || total <= 1) return;
 
         const timer = setTimeout(() => {
             setFade(true);
             setTimeout(() => {
-                setSelectedIndex((prev) => (prev + 1) % Projects.length);
+                setSelectedIndex((prev) => (prev + 1) % total);
                 setFade(false);
             }, 150);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
-    }, [autoPlay, isLightboxOpen, selectedIndex, Projects.length]);
-
-    useEffect(() => {
-        if (!isLightboxOpen) return;
-
-        const handleKeyDown = (e) => {
-            if (e.key === "Escape") setIsLightboxOpen(false);
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [isLightboxOpen]);
-
-    useEffect(() => {
-        if (!isLightboxOpen) return;
-
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-
-        return () => {
-            document.body.style.overflow = previousOverflow;
-        };
-    }, [isLightboxOpen]);
+    }, [autoPlay, isLightboxOpen, selectedIndex, total]);
 
     // Si la descripción desborda su recuadro: espera, baja lento, espera
     // abajo, vuelve arriba y repite. Solo corre con el proyecto ya visible
@@ -198,107 +177,160 @@ const ContainerProject_Recent = ({ Projects }) => {
         };
     }, [selectedIndex, isLightboxOpen, fade, restartTick, i18n.resolvedLanguage]);
 
-    const handleSelect = (index) => {
+    useEffect(() => {
+        if (!isLightboxOpen) return;
+
+        const handleKeyDown = (e) => {
+            if (e.key === "Escape") setIsLightboxOpen(false);
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isLightboxOpen]);
+
+    useEffect(() => {
+        if (!isLightboxOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [isLightboxOpen]);
+
+    const goTo = (index) => {
         setAutoPlay(false);
         setRestartTick((tick) => tick + 1);
-        if (index === selectedIndex) return;
+        const next = (index + total) % total;
+        if (next === selectedIndex) return;
         setFade(true);
         setTimeout(() => {
-            setSelectedIndex(index);
+            setSelectedIndex(next);
             setFade(false);
         }, 150);
     };
 
-    const renderProjectSelector = (containerClassName, { attached = true } = {}) => Projects.length > 1 && (
-        <div className={containerClassName}>
-            {Projects.map((project, index) => (
-                <button
-                    key={project.id}
-                    type="button"
-                    onClick={() => handleSelect(index)}
-                    aria-current={index === selectedIndex ? "true" : undefined}
-                    className={cn(
-                        "relative overflow-hidden flex items-center justify-center px-[0.625em] py-[0.375em] w-[8.5em] sm:w-[12em] min-h-[2em] text-center break-words rounded-[0.375em] border-[0.09375em] border-red-300 dark:border-red-200 font_juan_title_projects leading-snug transition-colors duration-300",
-                        attached && "flex-1 min-w-0 sm:flex-none sm:justify-start sm:min-h-[3em] sm:text-start sm:rounded-l-none sm:rounded-r-[0.5em] sm:border-l-0",
-                        index === selectedIndex
-                            ? "bg-brick dark:bg-red-300"
-                            : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
-                    )}
-                >
-                    <span className="text-[0.8em] sm:text-[1em]">{t(`projects.items.${project.id}.title`)}</span>
-                    {index === selectedIndex && autoPlay && !isLightboxOpen && (
-                        <span
-                            aria-hidden="true"
-                            className="absolute left-0 bottom-0 h-[0.1875em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
-                            style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
-                        />
-                    )}
-                </button>
-            ))}
-        </div>
-    );
-
     return (
         <>
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-[1em] sm:gap-0 w-[88%] sm:w-auto">
-            {/* Recuadro del Proyecto */}
-            <div className="spotlight flex sm:flex-row flex-col justify-center gap-[1.5em] items-center sm:w-[42em] sm:h-[26.5em] w-full h-auto frame-red surface-panel rounded-[0.5em] p-[1em]">
-                {/* Imagen del Proyecto con Transición */}
-                <div className="group relative flex justify-center items-center sm:w-[35.625em] w-full aspect-[1.62] frame-red rounded-[0.375em] overflow-hidden">
-                    <img
-                        src={imageSrc}
-                        alt={t(`projects.items.${activeProject.id}.title`)}
-                        className={cn(
-                            "w-full h-full object-cover transition-opacity duration-300",
-                            fade ? "opacity-0" : "opacity-100"
-                        )}
-                    />
+            <div className="flex flex-col gap-[0.75em] w-full">
+                <article
+                    className={cn(
+                        "spotlight surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full sm:w-[42em] sm:mx-auto sm:h-[18em] transition-opacity duration-300",
+                        fade && "opacity-0"
+                    )}
+                >
                     <button
                         type="button"
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="absolute top-[0.5em] right-[0.5em] flex items-center justify-center w-[1.75em] h-[1.75em] rounded-[0.375em] bg-brick/80 hover:bg-red-400 dark:bg-red-300/80 dark:hover:bg-red-400 text-cream backdrop-blur-sm transition-colors duration-200"
+                        className="group relative block w-full sm:w-[26em] shrink-0 aspect-[1.62] sm:aspect-auto sm:h-full overflow-hidden rounded-[0.25em] border-[0.1875em] border-zinc-800 dark:border-zinc-900"
                     >
-                        <MdOutlineOpenInFull size="1em" />
+                        <img
+                            src={imageSrc}
+                            alt={t(`projects.items.${activeProject.id}.title`)}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                        />
+                        <span
+                            aria-hidden="true"
+                            className="absolute inset-0 pointer-events-none bg-scanlines shadow-[inset_0_0_1em_rgb(0_0_0/0.35)]"
+                        />
+                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-charcoal/80 text-cream text-[0.65em] tracking-[0.15em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
+                            {String(selectedIndex + 1).padStart(2, "0")}
+                            <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
+                        </span>
                     </button>
-                </div>
 
-                {/* Contenido del Proyecto */}
-                <div
-                    className={cn(
-                        "flex flex-col justify-center gap-[1em] sm:gap-0 items-center sm:items-start sm:w-[12.5em] sm:h-auto w-full h-auto transition-opacity duration-300",
-                        fade ? "opacity-0" : "opacity-100"
-                    )}
-                >
-                    {/* Título */}
-                    <div className="flex flex-col justify-center items-center sm:items-start h-[3.125em] sm:h-auto sm:mb-[0.25em]">
-                        <h3 className="font_juan_title_projects">{t(`projects.items.${activeProject.id}.title`)}</h3>
+                    <div className="flex flex-col gap-[0.5em] min-w-0 flex-1">
+                        <h3
+                            className="font_juan_title_projects text-[1em] truncate"
+                            title={t(`projects.items.${activeProject.id}.title`)}
+                        >
+                            {t(`projects.items.${activeProject.id}.title`)}
+                        </h3>
+                        <div ref={descRef} className="h-[12em] sm:h-[11em] overflow-y-auto pr-[0.5em]">
+                            <p className="text-red-400 dark:text-red-200 text-[0.8em] leading-relaxed">
+                                {t(`projects.items.${activeProject.id}.description`)}
+                            </p>
+                        </div>
+                        <div className="flex flex-row items-center justify-between gap-[0.5em] mt-auto">
+                            <div className="flex flex-row gap-[0.5em]">
+                                <ButtonProject url={activeProject.github}>
+                                    <IoGitBranchOutline size="1.125em" />
+                                </ButtonProject>
+                                {activeProject.deploy && (
+                                    <ButtonProject url={activeProject.deploy}>
+                                        <MdOutlineArrowOutward size="1.125em" />
+                                    </ButtonProject>
+                                )}
+                            </div>
+                            <div className="flex flex-row gap-[0.375em]">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsLightboxOpen(true)}
+                                    aria-label={t("projects.viewFullscreen")}
+                                    title={t("projects.viewFullscreen")}
+                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                >
+                                    <MdOutlineOpenInFull size="1em" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => goTo(selectedIndex - 1)}
+                                    aria-label={t("projects.prev")}
+                                    title={t("projects.prev")}
+                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                >
+                                    <MdArrowBack size="1em" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => goTo(selectedIndex + 1)}
+                                    aria-label={t("projects.next")}
+                                    title={t("projects.next")}
+                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                >
+                                    <MdArrowForward size="1em" />
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    {/* Descripción */}
-                    <div ref={descRef} className="flex flex-col justify-start items-center text-justify sm:text-start sm:items-center h-[10em] w-[80%] sm:w-full sm:h-[15.75em] mt-0 mb-0 sm:mb-[0.5em] overflow-y-auto pr-[0.5em]">
-                        <p className="text-red-400 dark:text-red-200 text-[0.875em]">{t(`projects.items.${activeProject.id}.description`)}</p>
+                </article>
+
+                {total > 1 && (
+                    <div className="flex flex-row flex-wrap justify-center gap-[0.5em]">
+                        {Projects.map((project, index) => (
+                            <button
+                                key={project.id}
+                                type="button"
+                                onClick={() => goTo(index)}
+                                aria-current={index === selectedIndex ? "true" : undefined}
+                                className={cn(
+                                    "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.5em] border-[0.09375em] border-red-300 dark:border-red-200 font_juan_title_projects leading-snug transition-colors duration-300",
+                                    index === selectedIndex
+                                        ? "bg-brick dark:bg-red-300"
+                                        : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
+                                )}
+                            >
+                                <span className="text-[0.7em] tracking-[0.15em] opacity-70">
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <span className="text-[0.8em]">{t(`projects.items.${project.id}.title`)}</span>
+                                {index === selectedIndex && autoPlay && !isLightboxOpen && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute left-0 bottom-0 h-[0.1875em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
+                                        style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
+                                    />
+                                )}
+                            </button>
+                        ))}
                     </div>
-                    {/* Botones */}
-                    <div className="flex flex-row gap-[0.5em] justify-center sm:justify-start items-last w-[11.25em] h-[4.375em] sm:h-auto sm:w-full mt-[0.375em] sm:mt-0">
-                        <ButtonProject url={activeProject.github}>
-                            <IoGitBranchOutline size="1.125em" />
-                        </ButtonProject>
-                        {activeProject.deploy && (
-                            <ButtonProject url={activeProject.deploy}>
-                                <MdOutlineArrowOutward size="1.125em" />
-                            </ButtonProject>
-                        )}
-                    </div>
-                </div>
+                )}
             </div>
 
-            {/* Selector de Proyectos */}
-            {renderProjectSelector("flex sm:flex-col flex-row gap-[0.5em] sm:gap-[0.375em]")}
-        </div>
-
-        {isLightboxOpen &&
-            createPortal(
+            {isLightboxOpen && createPortal(
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 backdrop-blur-sm p-[1.5em] overflow-y-auto"
                     onClick={() => setIsLightboxOpen(false)}
@@ -317,29 +349,20 @@ const ContainerProject_Recent = ({ Projects }) => {
                         className="flex flex-col items-center gap-[1.5em] w-full max-w-[min(90vw,81vh,90em)] my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        {/* Imagen grande */}
                         <div className="w-full aspect-[1.62] frame-red rounded-[0.5em] overflow-hidden">
                             <img
                                 src={imageSrc}
                                 alt={t(`projects.items.${activeProject.id}.title`)}
-                                className={cn(
-                                    "w-full h-full object-cover transition-opacity duration-300",
-                                    fade ? "opacity-0" : "opacity-100"
-                                )}
+                                className="w-full h-full object-cover"
                             />
                         </div>
-
-                        {/* Título, descripción y botones */}
-                        <div
-                            className={cn(
-                                "flex flex-col items-center text-center gap-[1em] transition-opacity duration-300",
-                                fade ? "opacity-0" : "opacity-100"
-                            )}
-                        >
-                            <h2 className="font_juan_title_projects text-[1.5em]">{t(`projects.items.${activeProject.id}.title`)}</h2>
-                            <div className="w-full h-[9em] sm:h-[6em] overflow-y-auto pr-[0.5em]">
-                                <p className="text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">{t(`projects.items.${activeProject.id}.description`)}</p>
-                            </div>
+                        <div className="flex flex-col items-center text-center gap-[1em]">
+                            <h2 className="font_juan_title_projects text-[1.5em]">
+                                {t(`projects.items.${activeProject.id}.title`)}
+                            </h2>
+                            <p className="text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">
+                                {t(`projects.items.${activeProject.id}.description`)}
+                            </p>
                             <div className="flex flex-row gap-[0.5em]">
                                 <ButtonProject url={activeProject.github}>
                                     <IoGitBranchOutline size="1.125em" />
@@ -351,9 +374,6 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 )}
                             </div>
                         </div>
-
-                        {/* Selector de Proyectos */}
-                        {renderProjectSelector("flex flex-row flex-wrap gap-[0.5em] justify-center", { attached: false })}
                     </div>
                 </div>,
                 document.body

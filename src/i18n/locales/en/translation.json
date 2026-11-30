@@ -22,6 +22,8 @@
   },
   "projects": {
     "recentTitle": "Recent Projects",
+    "prev": "Previous project",
+    "next": "Next project",
     "private": "Private",
     "viewFullscreen": "View fullscreen",
     "closeFullscreen": "Close",

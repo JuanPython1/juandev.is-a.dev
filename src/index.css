@@ -33,6 +33,11 @@
     background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25);
   }
 
+  /* Scanlines de pantalla retro (mini-pantallas de ContainerProject_Recent) */
+  .bg-scanlines {
+    background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
+  }
+
   /* Fondo ASCII animado (AsciiBackground): cielo propio de estrellas
      pequeñas a pantalla completa, a intensidad completa. */
   .ascii-bg {
@@ -78,7 +83,6 @@
   }
 
   /* Scroll global acorde al tema, en vez del scrollbar nativo del navegador */
-  /* Scrolls dentro de la página (ej. descripción de ContainerProject_Recent): fondo transparente */
   *:not(html) {
     scrollbar-width: thin;
     scrollbar-color: theme('colors.red.300') transparent;
