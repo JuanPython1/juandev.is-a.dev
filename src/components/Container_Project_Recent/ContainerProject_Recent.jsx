@@ -243,7 +243,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border-[0.1875em] border-zinc-800 dark:border-zinc-900"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border-[0.09375em] border-red-300 dark:border-red-200"
                     >
                         <img
                             src={imageSrc}
@@ -252,7 +252,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         />
                         <span
                             aria-hidden="true"
-                            className="absolute inset-0 pointer-events-none bg-scanlines shadow-[inset_0_0_1em_rgb(0_0_0/0.35)]"
+                            className="absolute inset-0 pointer-events-none bg-scanlines"
                         />
                         <span className="absolute left-[0.375em] bottom-[0.375em] bg-zinc-800/80 dark:bg-zinc-500/70 text-zinc-100 text-[0.65em] tracking-[0.15em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
                             {String(selectedIndex + 1).padStart(2, "0")}
