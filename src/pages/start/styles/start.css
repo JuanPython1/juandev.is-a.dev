@@ -3,7 +3,7 @@
     opacity: 1;
     transform: translateY(0);
   }
-  50% {
+  65% {
     opacity: 1;
     transform: translateY(-20px);
   }
@@ -44,7 +44,7 @@
   top: 50%;
   transform: translate(-50%, -50%);
   opacity: 0;
-  animation: fadeMoveUp 1.5s ease-in-out forwards;
+  animation: fadeMoveUp 2.4s ease-in-out forwards;
 }
 
 @media (max-width: 768px) {
@@ -65,7 +65,7 @@
   opacity: 0;
   transform: translateY(30px);
   animation: fadeUpAppear 1s ease-in-out forwards;
-  animation-delay: 1.5s;
+  animation-delay: 2.4s;
 }
 
 /* Saludo: cada palabra entra con desenfoque escalonado */
@@ -89,8 +89,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .title-word {
     opacity: 0;
-    animation: wordBlurIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    animation-delay: calc(var(--i) * 0.08s + 0.1s);
+    animation: wordBlurIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i) * 0.12s + 0.1s);
   }
 }
 
