@@ -16,7 +16,7 @@ Shell visual que envuelve todas las páginas. Estructura:
 </div>
 ```
 
-- El fondo usa un patrón de puntos radiales vía `bg-[radial-gradient(...)]` de Tailwind arbitrary values, y cambia de color con `dark:` (`#242424` claro → `#c04b4b` oscuro — los nombres de las clases usan las convenciones de Tailwind pero los colores están invertidos respecto a lo que sugiere "modo claro/oscuro"; es una decisión de diseño, no un bug).
+- El fondo es la escena ASCII animada `starfield` de `ascii.rest` (`src/components/asciiBackground/AsciiBackground.jsx`, a 12 fps para no gastar CPU), en capa fija detrás del contenido (`z-index: 0`, sin eventos de puntero). Como es una pieza de texto, toma el color del tema vía `currentColor` (crema tenue en modo negro, gris-azulado en modo plateado) y el `font-size` se calcula para cubrir todo el viewport. Con `prefers-reduced-motion` la propia librería muestra un fotograma fijo.
 - Sobre el fondo va `SideRays` (copiado de React Bits en `src/components/reactbits/SideRays/`, licencia MIT + Commons Clause), una capa fija de rayos de luz WebGL en tonos rojo claro/crema (`z-index: -1`, sin eventos de puntero). Se pausa solo fuera de pantalla y respeta `prefers-reduced-motion`.
 - El `Suspense` interno es lo que permite que cada página cargada con `lazy()` muestre `Loading` mientras se descarga su chunk.
 
