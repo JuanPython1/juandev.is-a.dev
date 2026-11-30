@@ -60,11 +60,11 @@ const ContainerProject_Recent = ({ Projects }) => {
             setPendingIndex((selectedIndex + 1) % total);
             setTimeout(() => {
                 setSelectedIndex((prev) => (prev + 1) % total);
-            }, 1200);
+            }, 600);
             setTimeout(() => {
                 setFade(false);
                 setPendingIndex(null);
-            }, 2000);
+            }, 1000);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
@@ -228,11 +228,11 @@ const ContainerProject_Recent = ({ Projects }) => {
         setPendingIndex(next);
         setTimeout(() => {
             setSelectedIndex(next);
-        }, 1200);
+        }, 600);
         setTimeout(() => {
             setFade(false);
             setPendingIndex(null);
-        }, 2000);
+        }, 1000);
     };
 
     return (
@@ -253,7 +253,10 @@ const ContainerProject_Recent = ({ Projects }) => {
                         <img
                             src={imageSrc}
                             alt={t(`projects.items.${activeProject.id}.title`)}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                            className={cn(
+                                "w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.06]",
+                                fade && "opacity-0"
+                            )}
                         />
                         <span
                             aria-hidden="true"
@@ -264,7 +267,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
                         </span>
                         {fade && (
-                            <span className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-cream">
+                            <span className="absolute inset-0 flex items-center justify-center text-cream drop-shadow-[0_0_0.5em_rgb(0_0_0/0.6)]">
                                 <Ascii
                                     piece={miniSpinner}
                                     style={{
@@ -278,20 +281,37 @@ const ContainerProject_Recent = ({ Projects }) => {
                         )}
                     </button>
 
-                    <div className={cn(
-                        "flex flex-col gap-[0.5em] min-w-0 flex-1 transition-opacity duration-300",
-                        fade && "opacity-0"
-                    )}>
-                        <h3
-                            className="font_juan_title_projects text-[1em] truncate"
-                            title={t(`projects.items.${activeProject.id}.title`)}
-                        >
-                            {t(`projects.items.${activeProject.id}.title`)}
-                        </h3>
-                        <div ref={descRef} className="h-[10em] sm:h-[9em] overflow-y-auto pr-[0.5em]">
-                            <p className="text-red-400 dark:text-red-200 text-[0.8em] leading-relaxed">
-                                {t(`projects.items.${activeProject.id}.description`)}
-                            </p>
+                    <div className="flex flex-col gap-[0.5em] min-w-0 flex-1">
+                        <div className="relative flex flex-col gap-[0.5em]">
+                            <div className={cn(
+                                "flex flex-col gap-[0.5em] transition-opacity duration-300",
+                                fade && "opacity-0"
+                            )}>
+                                <h3
+                                    className="font_juan_title_projects text-[1em] truncate"
+                                    title={t(`projects.items.${activeProject.id}.title`)}
+                                >
+                                    {t(`projects.items.${activeProject.id}.title`)}
+                                </h3>
+                                <div ref={descRef} className="h-[10em] sm:h-[9em] overflow-y-auto pr-[0.5em]">
+                                    <p className="text-red-400 dark:text-red-200 text-[0.8em] leading-relaxed">
+                                        {t(`projects.items.${activeProject.id}.description`)}
+                                    </p>
+                                </div>
+                            </div>
+                            {fade && (
+                                <span className="absolute inset-0 flex items-center justify-center text-cream">
+                                    <Ascii
+                                        piece={miniSpinner}
+                                        style={{
+                                            fontSize: "2em",
+                                            margin: 0,
+                                            lineHeight: 1,
+                                            fontFamily: "ui-monospace, monospace",
+                                        }}
+                                    />
+                                </span>
+                            )}
                         </div>
                         <div className="flex flex-row items-center justify-between gap-[0.5em] mt-auto">
                             <div className="flex flex-row gap-[0.5em]">
