@@ -17,7 +17,6 @@ import {
     SiMongodb,
 } from "react-icons/si";
 import IconsContainer from "@/components/IconsContainer";
-import { cn } from '@/lib/utils';
 import trayectoriaData from "@data/Trajectory.json";
 import '@pages/start/styles/Trayectory.css';
 
@@ -77,7 +76,6 @@ export default function Trajectory() {
     const { t } = useTranslation();
     const events = trayectoriaData.events;
     const containerRef = useRef(null);
-    const triangleRef = useRef(null);
     const pathRef = useRef(null);
     const markerRef = useRef(null);
     const [size, setSize] = useState({ width: 0, height: 0 });
@@ -111,7 +109,6 @@ export default function Trajectory() {
     // es todavía inconsistente.
     useEffect(() => {
         const container = containerRef.current;
-        const triangleEl = triangleRef.current;
         if (!container) return;
 
         let frame = null;
@@ -139,11 +136,6 @@ export default function Trajectory() {
             const progress = range > 0
                 ? Math.min(1, Math.max(0, (scrollY - startScrollY) / range))
                 : (scrollY >= startScrollY ? 1 : 0);
-
-            if (triangleEl) {
-                triangleEl.style.top = `${progress * 100}%`;
-                triangleEl.style.borderTopColor = lerpColor(progress);
-            }
 
             const pathEl = pathRef.current;
             const markerEl = markerRef.current;
@@ -182,16 +174,10 @@ export default function Trajectory() {
 
     return (
         <div ref={containerRef} className="relative flex flex-col items-center w-full">
-            {/* Línea de tiempo central (desktop: recta) */}
-            <div className="hidden md:block absolute left-1/2 w-[0.125em] h-full bg-zinc-500 dark:bg-brick-light transform -translate-x-1/2"></div>
-
-            {/* Punto en la línea de tiempo (desktop) */}
-            <div ref={triangleRef} className="triangle hidden md:block"></div>
-
-            {/* Línea serpenteante + cursor triangular animado (mobile/tablet, mismo breakpoint que el layout apilado de las tarjetas) */}
+            {/* Línea serpenteante + cursor triangular animado (ver FOCUS_RATIO) */}
             {snakePathD && (
                 <svg
-                    className="absolute inset-0 w-full h-full md:hidden overflow-visible"
+                    className="absolute inset-0 w-full h-full overflow-visible"
                     viewBox={`0 0 ${size.width} ${size.height}`}
                     aria-hidden="true"
                 >
@@ -208,7 +194,7 @@ export default function Trajectory() {
             )}
 
             {events.map((event, index) => (
-                <div key={index} className={cn('reveal relative flex md:w-3/4 py-[1.25em]', index % 2 === 0 ? 'justify-start' : 'justify-end')}>
+                <div key={index} className="reveal relative flex w-full justify-center py-[1.25em]">
 
 
                     {/* Tarjeta de evento */}
