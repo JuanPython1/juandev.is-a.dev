@@ -2,9 +2,12 @@ import { Ascii } from "ascii.rest/react";
 import { spinners } from "ascii.rest/pieces";
 
 // Separadores entre secciones con aire de índice de revista: líneas
-// sólidas a sangre entre los rieles + número + dots de ascii.rest.
+// finas en degradado + número + spinner ASCII (uno distinto por sección).
+const SPINNERS_BY_SECTION = ["dots", "wave", "loop", "arc"];
+
 export default function SectionDivider({ index = 0 }) {
     const num = String(index + 1).padStart(2, "0");
+    const spinner = SPINNERS_BY_SECTION[index % SPINNERS_BY_SECTION.length];
 
     return (
         <div
@@ -16,7 +19,7 @@ export default function SectionDivider({ index = 0 }) {
                 <span className="text-[0.7em] tracking-[0.3em]">{num}</span>
                 <Ascii
                     piece={spinners}
-                    options={{ names: ["dots"], labels: false, speed: 0.5 }}
+                    options={{ names: [spinner], labels: false, speed: 0.5 }}
                     style={{ fontSize: "0.55em" }}
                 />
             </span>

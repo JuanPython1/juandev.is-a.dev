@@ -128,6 +128,8 @@ export default function Start() {
                 <Trajectory />
             </section>
 
+            <SectionDivider index={3} />
+
             <div className="flex justify-center pt-[3em] pb-[3em]">
                 <Link
                     to="/about"
