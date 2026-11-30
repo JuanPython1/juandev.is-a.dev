@@ -40,7 +40,7 @@ export default function Contact() {
                     {t("contact.intro")}
                 </p>
 
-                <hr className="border-red-300/40 dark:border-red-200/40" />
+                <hr className="border-red-300/40 dark:border-[#565a6e]/60" />
 
                 <p className="text-red-300 dark:text-red-200 text-[0.7em] tracking-[0.3em] uppercase">
                     連絡 <span className="opacity-60 tracking-[0.2em]">— links</span>
@@ -51,7 +51,7 @@ export default function Contact() {
                         <li
                             key={key}
                             className={
-                                "group flex items-center justify-between gap-[1em] border-t border-red-300/40 dark:border-red-200/40 px-[0.25em] py-[0.6em] transition-colors hover:bg-red-300/[0.07] dark:hover:bg-red-200/[0.07]" +
+                                "group flex items-center justify-between gap-[1em] border-t border-red-300/40 dark:border-[#565a6e]/40 px-[0.25em] py-[0.6em] transition-colors hover:bg-red-300/[0.07] dark:hover:bg-[#565a6e]/[0.08]" +
                                 (i === CONTACT_CHANNELS.length - 1 ? " border-b" : "")
                             }
                         >
@@ -62,21 +62,21 @@ export default function Contact() {
                                     rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
                                     className="flex items-baseline gap-[0.7em] min-w-0 flex-1"
                                 >
-                                    <span className="text-red-300/70 dark:text-red-200/70 text-[0.75em] w-[1.5em] shrink-0">{jp}</span>
+                                    <span className="text-red-300/70 dark:text-[#565a6e]/80 text-[0.75em] w-[1.5em] shrink-0">{jp}</span>
                                     <span className="uppercase tracking-[0.18em] text-[0.75em] text-cream truncate">
                                         {t(`contact.${key}.label`)}
                                     </span>
-                                    <span className="text-[0.8em] text-red-100/80 dark:text-red-100/80 truncate group-hover:text-cream transition-colors ml-auto">
+                                    <span className="text-[0.8em] text-red-100/80 dark:text-[#343b58]/90 truncate group-hover:text-cream transition-colors ml-auto">
                                         {t(`contact.${key}.value`)}
                                     </span>
                                 </a>
                             ) : (
                                 <div className="flex items-baseline gap-[0.7em] min-w-0 flex-1">
-                                    <span className="text-red-300/70 dark:text-red-200/70 text-[0.75em] w-[1.5em] shrink-0">{jp}</span>
+                                    <span className="text-red-300/70 dark:text-[#565a6e]/80 text-[0.75em] w-[1.5em] shrink-0">{jp}</span>
                                     <span className="uppercase tracking-[0.18em] text-[0.75em] text-cream truncate">
                                         {t(`contact.${key}.label`)}
                                     </span>
-                                    <span className="text-[0.8em] text-red-100/80 dark:text-red-100/80 truncate ml-auto">
+                                    <span className="text-[0.8em] text-red-100/80 dark:text-[#343b58]/90 truncate ml-auto">
                                         {t(`contact.${key}.value`)}
                                     </span>
                                 </div>
@@ -86,7 +86,7 @@ export default function Contact() {
                                 onClick={() => copyValue(key)}
                                 title="copy"
                                 aria-label={`copy ${t(`contact.${key}.label`)}`}
-                                className="shrink-0 border border-red-300/40 dark:border-red-200/40 rounded-[0.2em] px-[0.5em] py-[0.1em] text-[0.7em] tracking-[0.15em] uppercase text-red-100/70 dark:text-red-100/70 hover:text-cream hover:border-cream/70 transition-colors"
+                                className="shrink-0 border border-red-300/40 dark:border-[#565a6e]/50 rounded-[0.2em] px-[0.5em] py-[0.1em] text-[0.7em] tracking-[0.15em] uppercase text-red-100/70 dark:text-[#565a6e]/90 hover:text-cream hover:border-cream/70 transition-colors"
                             >
                                 {copied === key ? "✓" : "⧉"}
                             </button>
