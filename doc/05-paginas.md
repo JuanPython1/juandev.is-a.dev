@@ -37,7 +37,7 @@ Lee [`Projects.json`](06-datos.md#projectsjson) y renderiza un [`ContainerProjec
 
 ### `Trajectory.jsx`
 
-Línea de tiempo vertical (`styles/Trayectory.css`) que lee [`Trajectory.json`](06-datos.md#trajectoryjson) y por cada evento (año) muestra una tarjeta alternando izquierda/derecha, con año, descripción, título de la herramienta, e íconos de tecnologías vía [`IconsContainer`](04-componentes.md#iconscontainerjsx).
+Línea de tiempo vertical en una sola columna (`styles/Trayectory.css`) que lee [`Trajectory.json`](06-datos.md#trajectoryjson) y por cada evento (año) muestra una tarjeta centrada, con año, descripción, título de la herramienta, e íconos de tecnologías vía [`IconsContainer`](04-componentes.md#iconscontainerjsx). La línea serpenteante con cursor triangular sigue el scroll (ver `FOCUS_RATIO` en el componente).
 
 ## `about/about.jsx` — About (`/about`)
 

@@ -34,14 +34,9 @@ Botón genérico de tipo link (`<a target="_blank">`), recibe `url` y `children`
 
 ## `Container_Project_Recent/ContainerProject_Recent.jsx`
 
-Card de proyecto para la sección "Recent Projects" del Home. Recibe por props: `Tittle`, `Description`, `Image`, `ImageLight`, `Github`, `Deploy` (nombres en props con mezcla de idioma/casing heredada del código original — ver nota en roadmap).
+Consola compacta estilo retro para la sección "Proyectos recientes" del Home: una sola cajita que va pasando por los proyectos como el carrusel original. Recibe `Projects` (de [`Projects.json`](06-datos.md#projectsjson)). Mini-pantalla lateral con la imagen (marco oscuro, scanlines vía `bg-scanlines`, zoom al hover, contador `01/03`), título truncado, descripción con scroll (y auto-scroll si desborda, como el original) y botones de GitHub/deploy ([`ButtonProject`](#buttonprojectbuttonprojectjsx)) más flechas anterior/siguiente. Pestañas compactas numeradas debajo, con barra de progreso y avance automático cada 8s (se apaga al elegir manual). Fundido al cambiar y lightbox (portal a `body`, cierra con backdrop, `Escape` o botón, y bloquea el scroll).
 
-Comportamiento notable: usa un `MutationObserver` sobre `document.documentElement` para detectar cambios de tema en tiempo real y así:
-1. Activar un fade-out (`opacity-0`) de 70ms.
-2. Cambiar la imagen mostrada entre `Image` (claro) e `ImageLight` (oscuro) — **los nombres de las props están invertidos**: pese a llamarse `ImageLight`, se usa cuando el tema es oscuro, y `Image` cuando es claro. Confirmar intención en [08-pendientes-roadmap.md](08-pendientes-roadmap.md).
-3. Fade-in de vuelta.
-
-Contiene dos [`ButtonProject`](#buttonprojectbuttonprojectjsx): uno a GitHub (ícono `IoGitBranchOutline`) y otro al deploy (ícono `MdOutlineArrowOutward`).
+Comportamiento notable: usa un `MutationObserver` sobre `document.documentElement` para detectar cambios de tema en tiempo real y swapear la imagen (`img` en claro, `imgLight` en oscuro — **los nombres en el JSON están invertidos**). Confirmar intención en [08-pendientes-roadmap.md](08-pendientes-roadmap.md).
 
 ## `icons/Expo.jsx`
 
