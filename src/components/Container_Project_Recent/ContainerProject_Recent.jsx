@@ -251,7 +251,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             aria-hidden="true"
                             className="absolute inset-0 pointer-events-none bg-scanlines shadow-[inset_0_0_1em_rgb(0_0_0/0.35)]"
                         />
-                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-charcoal/80 text-cream text-[0.65em] tracking-[0.15em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
+                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-zinc-800/80 dark:bg-zinc-500/70 text-zinc-100 text-[0.65em] tracking-[0.15em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
                             {String(selectedIndex + 1).padStart(2, "0")}
                             <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
                         </span>
