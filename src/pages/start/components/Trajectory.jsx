@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
     SiHtml5,
@@ -18,7 +18,6 @@ import {
 } from "react-icons/si";
 import IconsContainer from "@/components/IconsContainer";
 import trayectoriaData from "@data/Trajectory.json";
-import '@pages/start/styles/Trayectory.css';
 
 const COMPONENT_ICONS = {
     html: SiHtml5,
@@ -38,27 +37,6 @@ const COMPONENT_ICONS = {
     mongodb: SiMongodb,
 };
 
-// Genera un path serpenteante que recorre el alto medido del contenedor con
-// una sola ondulación por evento (medio ciclo por fila), de forma que cada
-// pico quede centrado en la tarjeta correspondiente.
-const buildSnakePathD = (width, height, waves) => {
-    if (!width || !height) return "";
-
-    const amplitude = Math.max(width / 2 - 24, 12);
-    const centerX = width / 2;
-    const samples = Math.max(waves * 24, 48);
-
-    const points = [];
-    for (let i = 0; i <= samples; i++) {
-        const t = i / samples;
-        const x = centerX - amplitude * Math.sin(t * waves * Math.PI);
-        const y = t * height;
-        points.push(`${x.toFixed(2)},${y.toFixed(2)}`);
-    }
-
-    return `M ${points.join(" L ")}`;
-};
-
 const CREAM_RGB = [255, 235, 205];
 const TOMATO_RGB = [255, 99, 71];
 
@@ -67,46 +45,21 @@ const lerpColor = (progress) => {
     return `rgb(${r}, ${g}, ${b})`;
 };
 
-// Punto de referencia del viewport que el cursor sigue mientras se hace
-// scroll: un poco por encima de la mitad real, para no terminar tapado por
+// Punto de referencia del viewport que la flecha sigue mientras se hace
+// scroll: un poco por encima de la mitad real, para no terminar tapada por
 // el nav flotante que vive en la franja inferior de la pantalla.
 const FOCUS_RATIO = 0.42;
 
+// Timeline vertical: rail a la izquierda en móvil, línea central con
+// tarjetas alternadas en desktop. Cada año es un nodo rojo sobre la línea
+// y una flecha triangular la recorre siguiendo el scroll.
 export default function Trajectory() {
     const { t } = useTranslation();
     const events = trayectoriaData.events;
     const containerRef = useRef(null);
-    const pathRef = useRef(null);
     const markerRef = useRef(null);
-    const [size, setSize] = useState({ width: 0, height: 0 });
+    const polygonRef = useRef(null);
 
-    useLayoutEffect(() => {
-        const el = containerRef.current;
-        if (!el) return;
-
-        const observer = new ResizeObserver(([entry]) => {
-            const { width, height } = entry.contentRect;
-            setSize({ width, height });
-        });
-        observer.observe(el);
-
-        return () => observer.disconnect();
-    }, []);
-
-    const snakePathD = useMemo(
-        () => buildSnakePathD(size.width, size.height, events.length),
-        [size.width, size.height, events.length]
-    );
-
-    // Mueve el cursor (triángulo recto en desktop, triángulo sobre el path
-    // serpenteante en mobile) siguiendo el scroll de la página. El progreso
-    // se calcula para que el cursor quede siempre a la altura del punto de
-    // FOCUS_RATIO del viewport mientras se recorre el contenedor, y solo
-    // llegue al final del todo cuando ese punto alcanza la base del
-    // contenedor — así nunca queda "atrasado" ni se pierde detrás del nav
-    // flotante. Se calcula con JS (getPointAtLength / getBoundingClientRect)
-    // en vez de offset-path/view-timeline, cuyo soporte en navegadores mobile
-    // es todavía inconsistente.
     useEffect(() => {
         const container = containerRef.current;
         if (!container) return;
@@ -121,12 +74,6 @@ export default function Trajectory() {
             const containerTop = rect.top + scrollY;
             const focusOffset = viewportHeight * FOCUS_RATIO;
 
-            // scrollY en el que el cursor debería estar al inicio/final del
-            // contenedor. El final "ideal" puede requerir más scroll del que
-            // la página realmente tiene disponible (si después del timeline
-            // solo queda un footer corto); en ese caso se usa el scroll
-            // máximo real como techo, para que el cursor siempre alcance el
-            // final exacto de la línea al llegar al final real de la página.
             const startScrollY = containerTop - focusOffset;
             const idealEndScrollY = containerTop + rect.height - focusOffset;
             const maxScrollY = document.documentElement.scrollHeight - viewportHeight;
@@ -137,22 +84,11 @@ export default function Trajectory() {
                 ? Math.min(1, Math.max(0, (scrollY - startScrollY) / range))
                 : (scrollY >= startScrollY ? 1 : 0);
 
-            const pathEl = pathRef.current;
             const markerEl = markerRef.current;
-            if (pathEl && markerEl) {
-                const length = pathEl.getTotalLength();
-                const distance = progress * length;
-                // Se muestrea un poco antes y un poco después del punto
-                // actual para sacar la tangente. Cerca de los extremos del
-                // path ambos clamps caerían en el mismo punto (dando un
-                // ángulo inventado de 0°); usar behind/ahead evita ese caso.
-                const behind = pathEl.getPointAtLength(Math.max(0, distance - 1));
-                const ahead = pathEl.getPointAtLength(Math.min(length, distance + 1));
-                const point = pathEl.getPointAtLength(distance);
-                const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * (180 / Math.PI);
-
-                markerEl.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle - 90})`);
-                markerEl.setAttribute("fill", lerpColor(progress));
+            const polygonEl = polygonRef.current;
+            if (markerEl && polygonEl) {
+                markerEl.style.top = `${progress * 100}%`;
+                polygonEl.setAttribute("fill", lerpColor(progress));
             }
         };
 
@@ -170,44 +106,58 @@ export default function Trajectory() {
             window.removeEventListener("resize", onScroll);
             if (frame) cancelAnimationFrame(frame);
         };
-    }, [snakePathD]);
+    }, []);
 
     return (
-        <div ref={containerRef} className="relative flex flex-col items-center w-full">
-            {/* Línea serpenteante + cursor triangular animado (ver FOCUS_RATIO) */}
-            {snakePathD && (
-                <svg
-                    className="absolute inset-0 w-full h-full overflow-visible"
-                    viewBox={`0 0 ${size.width} ${size.height}`}
-                    aria-hidden="true"
-                >
-                    <path
-                        ref={pathRef}
-                        d={snakePathD}
-                        className="stroke-zinc-500 dark:stroke-brick-light"
-                        fill="none"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                    />
-                    <polygon ref={markerRef} points="-9,-13 9,-13 0,11" fill="#ffebcd" />
-                </svg>
-            )}
+        <ol ref={containerRef} className="relative w-full flex flex-col gap-[1.5em] md:gap-[2em] py-[1em]">
+            {/* Línea vertical: rail izquierdo en móvil, centrada en desktop */}
+            <div
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-[1.375em] md:left-1/2 w-[0.1875em] -translate-x-1/2 rounded-full bg-zinc-500/60 dark:bg-brick-light/70"
+            />
 
-            {events.map((event, index) => (
-                <div key={index} className="reveal relative flex w-full justify-center py-[1.25em]">
+            {/* Flecha original que recorre la línea con el scroll (crema → tomate) */}
+            <svg
+                ref={markerRef}
+                aria-hidden="true"
+                className="absolute left-[1.375em] md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 overflow-visible"
+                width="18"
+                height="24"
+                viewBox="-9 -13 18 24"
+                style={{ top: "0%" }}
+            >
+                <polygon ref={polygonRef} points="-9,-13 9,-13 0,11" fill="#ffebcd" />
+            </svg>
 
+            {events.map((event, index) => {
+                const left = index % 2 === 0;
 
-                    {/* Tarjeta de evento */}
-                    <div
-                        className="flex flex-col gap-[0.5em] justify-center items-center my-[0.75em] md:my-[1.25em] p-[0.75em] w-[15.625em] h-[15.625em] min-h-[15.625em] min-w-[15.625em]"
+                return (
+                    <li
+                        key={event.year}
+                        className={`reveal relative pl-[3.5em] md:w-1/2 ${
+                            left
+                                ? "md:self-start md:pl-0 md:pr-[2.75em]"
+                                : "md:self-end md:pl-[2.75em]"
+                        }`}
                     >
-                        <h3 className="font_juan_tittle_trajectory">{event.year}</h3>
-                        <div className="flex h-1/2 items-center">
-                            <p className="font_juan_text_trajectory">{t(`trajectory.${event.year}.description`)}</p>
-                        </div>
-                        <div className="flex flex-col h-1/2 items-center gap-[0.5em]">
-                            <p className="font_juan_framework_trajectory">{t(`trajectory.${event.year}.toolTitle`)}</p>
-                            <div className="flex flex-row gap-[0.5em] w-full justify-center items-center">
+                        <article
+                            className={`surface-panel frame-red rounded-[0.5em] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
+                                left ? "md:items-end md:text-right" : "md:items-start md:text-left"
+                            }`}
+                        >
+                            <h3 className="font_juan_tittle_trajectory">{event.year}</h3>
+                            <p className="font_juan_text_trajectory">
+                                {t(`trajectory.${event.year}.description`)}
+                            </p>
+                            <p className="font_juan_framework_trajectory">
+                                {t(`trajectory.${event.year}.toolTitle`)}
+                            </p>
+                            <div
+                                className={`flex flex-row flex-wrap gap-[0.5em] w-full justify-center ${
+                                    left ? "md:justify-end" : "md:justify-start"
+                                }`}
+                            >
                                 {Object.keys(event.framework).map((key) => (
                                     <IconsContainer
                                         key={key}
@@ -216,12 +166,10 @@ export default function Trajectory() {
                                     />
                                 ))}
                             </div>
-
-
-                        </div>
-                    </div>
-                </div>
-            ))}
-        </div>
+                        </article>
+                    </li>
+                );
+            })}
+        </ol>
     );
 }
