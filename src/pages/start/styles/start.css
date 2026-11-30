@@ -29,6 +29,16 @@
   line-height: 1.1;
 }
 
+/* Piezas ASCII de texto: filas juntas, sin márgenes, monoespaciada */
+.ascii-art {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "ascii.rest mono", monospace;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+
 .title-animation {
   position: absolute;
   top: 50%;

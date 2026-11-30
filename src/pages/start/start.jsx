@@ -3,7 +3,10 @@ import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IoChevronDown } from "react-icons/io5";
+import { Ascii } from "ascii.rest/react";
+import { digitalClock } from "ascii.rest/pieces";
 import HeroScene from "@/pages/start/components/HeroScene.jsx";
+import SectionDivider from "@/pages/start/components/SectionDivider.jsx";
 import RecentProyectsContainer from "@/pages/start/components/RecentProjectsContainer";
 import WorkExperience from "@/pages/start/components/WorkExperience.jsx";
 import Trajectory from "@/pages/start/components/Trajectory.jsx";
@@ -65,7 +68,11 @@ export default function Start() {
     return (
         <main ref={pageRef} className="start-page flex-grow">
 
-            <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] py-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
+            <div className="flex justify-start max-w-[40em] mx-auto px-[3em] md:px-[2em] pt-[0.75em] zoom-scale-root text-cream">
+                <Ascii piece={digitalClock} label={t('start.clockLabel')} className="ascii-art" style={{ fontSize: "0.45em" }} />
+            </div>
+
+            <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] pt-[0.5em] pb-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
 
                 <div className="absolute flex justify-center items-center w-full h-full top-0 left-0">
                     <h1 className="font_juan_tittle_SrJuan title-animation">
@@ -78,7 +85,7 @@ export default function Start() {
                     </h1>
                 </div>
 
-                <div className="flex flex-col gap-[3em] mt-[4em] md:min-h-[27em] items-center justify-center content-animation">
+                <div className="flex flex-col gap-[3em] mt-[1.5em] items-center justify-center content-animation">
                     <p className="font_juan_intro philosophy-block py-[1.25em] px-[0.5em]">
                         {`"${t('start.intro')}"`}
                     </p>
@@ -96,16 +103,22 @@ export default function Start() {
                 </button>
             </section>
 
-            <section id="proyectos" className="reveal section-blur max-w-[34em] zoom-scale-root mt-[2.75em] md:mt-[6em]">
+            <SectionDivider />
+
+            <section id="proyectos" className="reveal section-blur max-w-[34em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <RecentProyectsContainer />
             </section>
 
-            <section className="reveal section-blur max-w-[54em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
+            <SectionDivider />
+
+            <section className="reveal section-blur max-w-[54em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <h2 className="text-center font_juan_tittle">{t('experience.sectionTitle')}</h2>
                 <WorkExperience />
             </section>
 
-            <section className="reveal section-blur max-w-[66em] zoom-scale-root mt-[2.75em] md:mt-[6.75em]">
+            <SectionDivider />
+
+            <section className="reveal section-blur max-w-[66em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <h2 className="text-center font_juan_tittle">{t('start.trajectoryTitle')}</h2>
                 <Trajectory />
             </section>
