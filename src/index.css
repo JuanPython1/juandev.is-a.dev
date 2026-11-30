@@ -5,6 +5,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Punto medio para el cielo ASCII (algunas fuentes mono de móvil no lo traen) */
+@font-face {
+  font-family: "ascii.rest mono";
+  src: url("https://ascii.rest/fonts/ascii-rest-mono.woff2") format("woff2");
+  unicode-range: U+00B7;
+  font-display: swap;
+}
+
 :root {
   /* Escala que contrarresta el zoom del navegador: crece en vmin (ancho
      y alto) sin tope, para que el tamaño percibido de la UI (hero, nav,
@@ -25,23 +33,29 @@
     background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25);
   }
 
-  /* Fondo ASCII animado (AsciiBackground): escena a pantalla completa
-     detrás del contenido, tenue para no distraer. */
+  /* Fondo ASCII animado (AsciiBackground): cielo propio de estrellas
+     pequeñas a pantalla completa, a intensidad completa. */
   .ascii-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
     user-select: none;
-    opacity: 0.35;
+    color: #ffebcd;
   }
 
-  .ascii-bg canvas {
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    display: block;
+  .ascii-bg pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "ascii.rest mono", monospace;
+    font-size: max(calc(100vw / 108), calc(100vh / 108));
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: pre;
+    font-variant-ligatures: none;
   }
 
   /* Sombra del Nav en unidades relativas a --zoom-scale: shadow-sm de Tailwind
@@ -559,5 +573,5 @@ html.dark .hover\:bg-zinc-600:hover {
 }
 
 html.dark .ascii-bg {
-  opacity: 0.18;
+  color: #3b424d;
 }

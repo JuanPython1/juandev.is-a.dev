@@ -1,12 +1,10 @@
 import { Ascii } from "ascii.rest/react";
+import { sparseSky } from "./skyPiece";
 
 export default function AsciiBackground() {
     return (
         <div className="ascii-bg" aria-hidden="true">
-            <Ascii
-                piece="night-coast"
-                style={{ width: "100vw", height: "100vh", objectFit: "cover" }}
-            />
+            <Ascii piece={sparseSky} options={{ fps: 15 }} />
         </div>
     );
 }
