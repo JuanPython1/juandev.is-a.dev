@@ -35,7 +35,7 @@
 
   /* Fondo ASCII animado (AsciiBackground): capa fija detrás del contenido.
      La pieza es de texto, así que toma el color del tema vía currentColor.
-     font-size con max() cubre todo el viewport (64 cols x 0.6em, 24 filas x 1.2). */
+     font-size con max() cubre todo el viewport (60 cols x 0.6em, 18 filas x 1.2). */
   .ascii-bg {
     position: fixed;
     inset: 0;
@@ -52,7 +52,7 @@
   .ascii-bg pre {
     margin: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "ascii.rest mono", monospace;
-    font-size: max(calc(100vw / 38.4), calc(100vh / 28.8));
+    font-size: max(calc(100vw / 36), calc(100vh / 21.6));
     line-height: 1.2;
     letter-spacing: 0;
     white-space: pre;
