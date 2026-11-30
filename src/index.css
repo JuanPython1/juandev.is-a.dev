@@ -213,6 +213,22 @@
   }
 }
 
+/* Transición de cambio de proyecto (ContainerProject_Recent): clase propia
+   porque el `transition` de .spotlight (sin capas) pisa al de Tailwind */
+.project-switch {
+  transition: opacity 0.28s ease-out, transform 0.28s ease-out;
+}
+
+.project-switch.is-out {
+  opacity: 0;
+  transform: translateX(1.5em);
+}
+
+.project-switch.is-out-left {
+  opacity: 0;
+  transform: translateX(-1.5em);
+}
+
 /* Modal de experiencia: sin padding ni fondo propios (los pone el contenido);
    el layout solo aplica en abierto para no pisar el estado cerrado */
 .exp-dialog {

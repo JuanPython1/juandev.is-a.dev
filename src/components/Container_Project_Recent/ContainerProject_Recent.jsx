@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { IoGitBranchOutline } from "react-icons/io5";
 import { MdOutlineArrowOutward, MdOutlineOpenInFull, MdClose, MdArrowBack, MdArrowForward } from "react-icons/md";
+import { Ascii } from "ascii.rest/react";
+import { tvStatic } from "ascii.rest/pieces";
 import { cn } from "@/lib/utils";
 import ButtonProject from "@components/buttonProject/ButtonProject";
 
@@ -13,6 +15,7 @@ const ContainerProject_Recent = ({ Projects }) => {
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [theme, setTheme] = useState(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const [fade, setFade] = useState(false);
+    const [direction, setDirection] = useState(1);
     const [autoPlay, setAutoPlay] = useState(true);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [restartTick, setRestartTick] = useState(0);
@@ -40,11 +43,12 @@ const ContainerProject_Recent = ({ Projects }) => {
         if (!autoPlay || isLightboxOpen || total <= 1) return;
 
         const timer = setTimeout(() => {
+            setDirection(1);
             setFade(true);
             setTimeout(() => {
                 setSelectedIndex((prev) => (prev + 1) % total);
                 setFade(false);
-            }, 150);
+            }, 280);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
@@ -204,20 +208,31 @@ const ContainerProject_Recent = ({ Projects }) => {
         setRestartTick((tick) => tick + 1);
         const next = (index + total) % total;
         if (next === selectedIndex) return;
+        setDirection(
+            next === (selectedIndex + 1) % total
+                ? 1
+                : next === (selectedIndex - 1 + total) % total
+                    ? -1
+                    : (next > selectedIndex ? 1 : -1)
+        );
         setFade(true);
         setTimeout(() => {
             setSelectedIndex(next);
             setFade(false);
-        }, 150);
+        }, 280);
     };
+
+    const slideClass = fade
+        ? (direction > 0 ? "is-out" : "is-out-left")
+        : "";
 
     return (
         <>
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "spotlight surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full sm:w-[42em] sm:mx-auto sm:h-[18em] transition-opacity duration-300",
-                        fade && "opacity-0"
+                        "spotlight project-switch surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto",
+                        slideClass
                     )}
                 >
                     <button
@@ -225,7 +240,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[26em] shrink-0 aspect-[1.62] sm:aspect-auto sm:h-full overflow-hidden rounded-[0.25em] border-[0.1875em] border-zinc-800 dark:border-zinc-900"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border-[0.1875em] border-zinc-800 dark:border-zinc-900"
                     >
                         <img
                             src={imageSrc}
@@ -240,6 +255,20 @@ const ContainerProject_Recent = ({ Projects }) => {
                             {String(selectedIndex + 1).padStart(2, "0")}
                             <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
                         </span>
+                        {fade && (
+                            <span className="absolute inset-0 overflow-hidden flex items-center justify-center bg-charcoal/40">
+                                <Ascii
+                                    piece={tvStatic}
+                                    style={{
+                                        fontSize: "0.8em",
+                                        margin: 0,
+                                        lineHeight: 1.2,
+                                        whiteSpace: "pre",
+                                        fontFamily: "ui-monospace, monospace",
+                                    }}
+                                />
+                            </span>
+                        )}
                     </button>
 
                     <div className="flex flex-col gap-[0.5em] min-w-0 flex-1">
@@ -249,7 +278,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         >
                             {t(`projects.items.${activeProject.id}.title`)}
                         </h3>
-                        <div ref={descRef} className="h-[12em] sm:h-[11em] overflow-y-auto pr-[0.5em]">
+                        <div ref={descRef} className="h-[10em] sm:h-[9em] overflow-y-auto pr-[0.5em]">
                             <p className="text-red-400 dark:text-red-200 text-[0.8em] leading-relaxed">
                                 {t(`projects.items.${activeProject.id}.description`)}
                             </p>
