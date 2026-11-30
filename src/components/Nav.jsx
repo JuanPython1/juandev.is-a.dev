@@ -7,7 +7,7 @@ import ButtonLanguage from './buttonLanguage/ButtonLanguage';
 import ButtonThemeMode from './buttonThemeMode/ButtonThemeMode';
 
 const links = [
-    { to: '/', altKey: 'nav.home', labelKey: null, label: 'Sr. Juan', icon: <TentTree size="1.25em" /> },
+    { to: '/', altKey: 'nav.home', labelKey: null, label: 'Ing. Juan', icon: <TentTree size="1.25em" /> },
     { to: '/about', altKey: 'nav.about', labelKey: 'nav.about', icon: <BookUser size="1.25em" /> },
     { to: '/contact', altKey: 'nav.contact', labelKey: 'nav.contact', icon: <UserSearch size="1.25em" /> },
 ];

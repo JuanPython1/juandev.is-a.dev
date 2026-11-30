@@ -75,7 +75,7 @@ export default function Start() {
             <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] pt-[0.5em] pb-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
 
                 <div className="absolute flex justify-center items-center w-full h-full top-0 left-0">
-                    <h1 className="font_juan_tittle_SrJuan title-animation">
+                    <h1 className="font_juan_tittle_IngJuan title-animation">
                         {greetingWords.map((word, index) => (
                             <Fragment key={index}>
                                 {index > 0 && ' '}
