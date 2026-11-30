@@ -1,28 +1,26 @@
 import { Ascii } from "ascii.rest/react";
+import { spinners } from "ascii.rest/pieces";
 
-// Una sola fila rescatada del catálogo `dividers`: regla fina con adorno
-// centrado. Pieza estática (fps: 0), sin costo de animación.
-const RULE = "  ────────────────────────── · ° · ──────────────────────────  ";
+// Separadores entre secciones con aire de índice de revista: líneas
+// sólidas a sangre entre los rieles + número + dots de ascii.rest.
+export default function SectionDivider({ index = 0 }) {
+    const num = String(index + 1).padStart(2, "0");
 
-const sectionRule = {
-    meta: {
-        name: "section rule",
-        category: "ui",
-        note: "a thin rule with a centered ornament",
-        cols: 63,
-        rows: 1,
-        fps: 0,
-    },
-    default: () => () => RULE,
-};
-
-export default function SectionDivider() {
     return (
         <div
-            className="flex justify-center max-w-[40em] mx-auto px-[3em] my-[4em] md:my-[5em] zoom-scale-root opacity-70 select-none text-cream"
+            className="flex items-center gap-[1em] max-w-[40em] mx-auto px-[3em] my-[2em] md:my-[2.5em] zoom-scale-root select-none"
             aria-hidden="true"
         >
-            <Ascii piece={sectionRule} className="ascii-art" style={{ fontSize: "0.5em" }} />
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-red-300/80 dark:to-[#9aa0b8]" />
+            <span className="flex items-center gap-[0.6em] text-red-300 dark:text-[#565a6e] leading-none">
+                <span className="text-[0.7em] tracking-[0.3em]">{num}</span>
+                <Ascii
+                    piece={spinners}
+                    options={{ names: ["dots"], labels: false, speed: 0.5 }}
+                    style={{ fontSize: "0.55em" }}
+                />
+            </span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-red-300/80 dark:to-[#9aa0b8]" />
         </div>
     );
 }

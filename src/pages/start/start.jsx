@@ -1,8 +1,10 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IoChevronDown } from "react-icons/io5";
+import { MdArrowForward } from "react-icons/md";
 import { Ascii } from "ascii.rest/react";
 import { digitalClock } from "ascii.rest/pieces";
 import HeroScene from "@/pages/start/components/HeroScene.jsx";
@@ -68,6 +70,9 @@ export default function Start() {
     return (
         <main ref={pageRef} className="start-page flex-grow">
 
+            {/* Contenedor editorial: reloj, hero, divisores y secciones unidos */}
+            <div className="max-w-[40em] mx-auto zoom-scale-root">
+
             <div className="flex justify-start max-w-[40em] mx-auto px-[3em] md:px-[2em] pt-[0.75em] zoom-scale-root text-cream">
                 <Ascii piece={digitalClock} label={t('start.clockLabel')} className="ascii-art" style={{ fontSize: "0.45em" }} />
             </div>
@@ -103,26 +108,37 @@ export default function Start() {
                 </button>
             </section>
 
-            <SectionDivider />
+            <SectionDivider index={0} />
 
-            <section id="proyectos" className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section id="proyectos" className="reveal section-blur max-w-[40em] zoom-scale-root">
                 <RecentProyectsContainer />
             </section>
 
-            <SectionDivider />
+            <SectionDivider index={1} />
 
-            <section className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section className="reveal section-blur max-w-[40em] zoom-scale-root">
                 <h2 className="text-center font_juan_tittle">{t('experience.sectionTitle')}</h2>
                 <WorkExperience />
             </section>
 
-            <SectionDivider />
+            <SectionDivider index={2} />
 
-            <section className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section className="reveal section-blur max-w-[40em] zoom-scale-root">
                 <h2 className="text-center font_juan_tittle">{t('start.trajectoryTitle')}</h2>
                 <Trajectory />
             </section>
 
+            <div className="flex justify-center pt-[3em] pb-[3em]">
+                <Link
+                    to="/about"
+                    className="group flex items-center gap-[0.75em] px-[0.5em] py-[1em] text-cream text-[0.8em] tracking-[0.35em] uppercase underline underline-offset-[0.5em] decoration-1 opacity-80 transition-all duration-300 hover:opacity-100"
+                >
+                    {t('nav.about')}
+                    <MdArrowForward size="1.125em" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-[0.375em]" />
+                </Link>
+            </div>
+
+            </div>
 
         </main>
     );
