@@ -5,6 +5,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Fuente para los caracteres de bloque del ASCII (algunos móviles no los traen) */
+@font-face {
+  font-family: "ascii.rest mono";
+  src: url("https://ascii.rest/fonts/ascii-rest-mono.woff2") format("woff2");
+  unicode-range: U+00B0, U+00B7, U+2022, U+2500-259F, U+25CF;
+  font-display: swap;
+}
+
 :root {
   /* Escala que contrarresta el zoom del navegador: crece en vmin (ancho
      y alto) sin tope, para que el tamaño percibido de la UI (hero, nav,
@@ -23,6 +31,32 @@
   .bg-dot-grid {
     background-image: radial-gradient(circle, #000 calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625));
     background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25);
+  }
+
+  /* Fondo ASCII animado (AsciiBackground): capa fija detrás del contenido.
+     La pieza es de texto, así que toma el color del tema vía currentColor.
+     font-size con max() cubre todo el viewport (64 cols x 0.6em, 24 filas x 1.2). */
+  .ascii-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    user-select: none;
+    color: rgb(255 235 205 / 0.4);
+  }
+
+  .ascii-bg pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "ascii.rest mono", monospace;
+    font-size: max(calc(100vw / 38.4), calc(100vh / 28.8));
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: pre;
+    font-variant-ligatures: none;
   }
 
   /* Sombra del Nav en unidades relativas a --zoom-scale: shadow-sm de Tailwind
@@ -537,4 +571,8 @@ html.dark .bg-zinc-600 {
 
 html.dark .hover\:bg-zinc-600:hover {
   background-color: #b5bdc7;
+}
+
+html.dark .ascii-bg {
+  color: rgb(74 82 96 / 0.45);
 }
