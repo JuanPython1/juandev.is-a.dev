@@ -105,20 +105,20 @@ export default function Start() {
 
             <SectionDivider />
 
-            <section id="proyectos" className="reveal section-blur max-w-[34em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section id="proyectos" className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <RecentProyectsContainer />
             </section>
 
             <SectionDivider />
 
-            <section className="reveal section-blur max-w-[54em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <h2 className="text-center font_juan_tittle">{t('experience.sectionTitle')}</h2>
                 <WorkExperience />
             </section>
 
             <SectionDivider />
 
-            <section className="reveal section-blur max-w-[66em] zoom-scale-root mt-[3em] md:mt-[5em]">
+            <section className="reveal section-blur max-w-[40em] zoom-scale-root mt-[3em] md:mt-[5em]">
                 <h2 className="text-center font_juan_tittle">{t('start.trajectoryTitle')}</h2>
                 <Trajectory />
             </section>
