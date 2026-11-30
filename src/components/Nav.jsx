@@ -12,10 +12,8 @@ const links = [
     { to: '/contact', altKey: 'nav.contact', labelKey: 'nav.contact', icon: <UserSearch size="1.25em" /> },
 ];
 
-// Caja del botón de icono (padding + icono) y paso del indicador (caja + gap)
+// Tamaño de la caja del botón de icono (padding + icono)
 const BUTTON_SIZE = 2.25;
-const BUTTON_GAP = 0.375;
-const INDICATOR_STEP = BUTTON_SIZE + BUTTON_GAP;
 
 export default function Nav() {
     const { t } = useTranslation();
@@ -49,15 +47,14 @@ export default function Nav() {
     }, [handleWheel]);
 
     return (
-        //Componente de Navegacion — barra horizontal fina y ancha
+        //Componente de Navegacion — horizontal abajo en móvil, rail vertical a la izquierda en PC
         <nav
             ref={navRef}
-            className="flex flex-row items-center gap-[0.625em] fixed bottom-[5%] left-1/2 transform -translate-x-1/2 rounded-[0.5em] py-[0.4375em] px-[0.875em] surface-panel nav-bar z-10"
-            style={{ fontSize: 'var(--zoom-scale)' }}
+            className="flex fixed z-10 surface-panel nav-bar rounded-[0.5em] flex-row items-center gap-[0.625em] bottom-[5%] left-1/2 -translate-x-1/2 py-[0.4375em] px-[0.875em] [font-size:var(--zoom-scale)] md:flex-col md:bottom-auto md:left-[max(2rem,calc((100vw-40*var(--zoom-scale))/2-4rem))] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:gap-[0.5em] md:py-[0.625em] md:px-[0.4375em] md:[font-size:calc(var(--zoom-scale)*0.8)]"
         >
 
             {/* Links e indicador rojo de la pagina activa */}
-            <div className="relative flex flex-row items-center gap-[0.375em]">
+            <div className="relative flex flex-row items-center gap-[0.375em] md:flex-col">
                 <div
                     //backgroud modo claro: bg-red-500
                     className="nav-indicator absolute left-0 top-0 bg-zinc-600 dark:bg-red-300 rounded-[0.375em] z-10"
@@ -65,7 +62,7 @@ export default function Nav() {
                         width: `${BUTTON_SIZE}em`,
                         height: `${BUTTON_SIZE}em`,
                         opacity: activeIndex === -1 ? 0 : 1,
-                        transform: `translateX(${Math.max(activeIndex, 0) * INDICATOR_STEP}em)`,
+                        '--nav-idx': Math.max(activeIndex, 0),
                     }}
                 ></div>
 
@@ -86,13 +83,13 @@ export default function Nav() {
             </div>
 
             {/* Separador */}
-            <div className="w-[0.0625em] h-[1.375em] bg-zinc-600 dark:bg-red-200/40"></div>
+            <div className="w-[0.0625em] h-[1.375em] bg-zinc-600 dark:bg-red-200/40 md:w-[1.375em] md:h-[0.0625em]"></div>
 
             {/* Idioma / Nombre de la pagina activa / Tema */}
-            <div className="flex flex-row items-center justify-center gap-[0.625em]">
+            <div className="flex flex-row items-center justify-center gap-[0.625em] md:flex-col md:gap-[0.5em]">
                 <ButtonLanguage />
-                <div className='flex items-center justify-center min-w-[3.75em]'>
-                    <h3 key={location.pathname} className="nav-label font_juan_name whitespace-nowrap">
+                <div className='flex items-center justify-center min-w-[3.75em] md:min-w-0'>
+                    <h3 key={location.pathname} className="nav-label font_juan_name whitespace-nowrap md:[writing-mode:vertical-rl] md:rotate-180">
                     {links[activeIndex] ? (links[activeIndex].labelKey ? t(links[activeIndex].labelKey) : links[activeIndex].label) : '???'}
                 </h3>
                 </div>
