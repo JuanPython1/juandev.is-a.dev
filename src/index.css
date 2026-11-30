@@ -477,126 +477,127 @@ img {
   animation: aboutNameReveal 0.8s ease forwards;
 }
 
-/* Modo rojo (clase .dark en <html>): gris neutro serio y tinta grafito.
+/* Modo claro papel Tokio Day (clase .dark en <html>): gris papel #e1e2e7
+   con bordes #9aa0b8 y tinta #1f2335.
    El modo negro (sin .dark) no se toca. Prefijo html.dark para ganar a las utilidades dark: de Tailwind. */
 html.dark .surface-panel {
-  background-color: #bdbdbe;
+  background-color: #e1e2e7;
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.5), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(120 120 124 / 0.35), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.22), transparent 45%),
-    linear-gradient(160deg, #c9c9ca 0%, #b0b0b2 100%);
+    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgb(132 140 181 / 0.18), transparent 60%),
+    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.25), transparent 45%),
+    linear-gradient(160deg, #e9e9ed 0%, #d5d6db 100%);
   background-size: auto;
   background-repeat: no-repeat;
 }
 
 html.dark .surface-panel.bg-dot-grid {
   background-image:
-    radial-gradient(circle, rgb(95 95 100 / 0.55) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625)),
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.5), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(120 120 124 / 0.35), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.22), transparent 45%),
-    linear-gradient(160deg, #c9c9ca 0%, #b0b0b2 100%);
+    radial-gradient(circle, rgb(132 140 181 / 0.5) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625)),
+    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgb(132 140 181 / 0.18), transparent 60%),
+    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.25), transparent 45%),
+    linear-gradient(160deg, #e9e9ed 0%, #d5d6db 100%);
   background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25), auto, auto, auto, auto;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 
 html.dark .nav-bar {
-  background-color: rgb(172 172 175 / 0.9);
-  border-color: rgb(120 120 125 / 0.55);
+  background-color: rgb(225 226 231 / 0.88);
+  border-color: rgb(154 160 184 / 0.6);
   box-shadow:
-    0 0.75em 1.75em -0.5em rgb(30 30 33 / 0.3),
-    inset 0 0.0625em 0 rgb(255 255 255 / 0.5);
+    0 0.75em 1.75em -0.5em rgb(31 35 53 / 0.25),
+    inset 0 0.0625em 0 rgb(255 255 255 / 0.6);
 }
 
 html.dark [class*="font_juan"] {
-  color: #2b2b2d;
+  color: #1f2335;
 }
 
 html.dark .text-cream,
 html.dark [class*="text-red-"]:not([class*="/"]),
 html.dark [class*="text-red-100/"] {
-  color: #555558;
+  color: #565a6e;
 }
 
 html.dark .dark\:text-red-500 {
-  color: #3a3a3d;
+  color: #343b58;
 }
 
-/* Botones y pestañas seleccionadas: gris claro con tinta grafito */
+/* Botones y pestañas seleccionadas: papel destacado con tinta tokio */
 html.dark .dark\:bg-red-300,
 html.dark [class*="dark:bg-red-300/"] {
-  background-color: #d4d4d4;
-  color: #2b2b2d;
+  background-color: #c4c8da;
+  color: #1f2335;
 }
 
 /* Contenedor del icono seleccionado en el nav: un poco más oscuro */
 html.dark .nav-bar .nav-indicator {
-  background-color: #a3a3a6;
-  color: #1c1c1e;
+  background-color: #a8aecb;
+  color: #1f2335;
 }
 
 /* Pestañas no seleccionadas */
 html.dark .dark\:bg-brick {
-  background-color: #aeaeaf;
+  background-color: #bfc2cc;
 }
 
 /* Insignia de bloqueo */
 html.dark .dark\:bg-red-400,
 html.dark .dark\:bg-red-500 {
-  background-color: #555558;
-  color: #f4f4f4;
+  background-color: #565a6e;
+  color: #e1e2e7;
 }
 
 html.dark .dark\:hover\:bg-red-400:hover,
 html.dark .hover\:bg-red-300:hover {
-  background-color: #bcbcbc;
+  background-color: #d5d6db;
 }
 
 html.dark .frame-red,
 html.dark [class*="border-red-"]:not([class*="/"]),
 html.dark .philosophy-block {
-  border-color: #838387;
+  border-color: #9aa0b8;
 }
 
 html.dark .animate-project-selector-progress {
-  background-color: #555558;
+  background-color: #565a6e;
 }
 
 html.dark .icon-brick-toggle {
-  color: #434346;
+  color: #565a6e;
 }
 
 html.dark .icon-brick-toggle:hover {
-  color: #1c1c1e;
+  color: #1f2335;
 }
 
-/* Nav: iconos base más visibles y hover/active en tinta casi negra */
+/* Nav: iconos base más visibles y hover/active en tinta tokio */
 html.dark .nav-bar .text-cream {
-  color: #434346;
+  color: #565a6e;
 }
 
 html.dark .nav-bar a:hover,
 html.dark .nav-bar a[aria-current="page"] {
-  color: #1c1c1e;
+  color: #1f2335;
 }
 
 html.dark .bg-red-300 {
-  background-color: #d4d4d4;
+  background-color: #c4c8da;
 }
 
 html.dark .bg-zinc-700 {
-  background-color: #aeaeaf;
+  background-color: #bfc2cc;
 }
 
 html.dark .bg-zinc-600 {
-  background-color: #838387;
+  background-color: #9aa0b8;
 }
 
 html.dark .hover\:bg-zinc-600:hover {
-  background-color: #bcbcbc;
+  background-color: #d5d6db;
 }
 
 html.dark .ascii-bg {
-  color: #434346;
+  color: #848cb5;
 }

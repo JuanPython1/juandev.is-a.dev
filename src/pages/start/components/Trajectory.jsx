@@ -38,10 +38,11 @@ const COMPONENT_ICONS = {
 };
 
 const CREAM_RGB = [255, 235, 205];
+const PAPER_RGB = [86, 90, 110];
 const TOMATO_RGB = [255, 99, 71];
 
-const lerpColor = (progress) => {
-    const [r, g, b] = CREAM_RGB.map((c, i) => Math.round(c + (TOMATO_RGB[i] - c) * progress));
+const lerpColor = (progress, from = CREAM_RGB) => {
+    const [r, g, b] = from.map((c, i) => Math.round(c + (TOMATO_RGB[i] - c) * progress));
     return `rgb(${r}, ${g}, ${b})`;
 };
 
@@ -88,7 +89,8 @@ export default function Trajectory() {
             const polygonEl = polygonRef.current;
             if (markerEl && polygonEl) {
                 markerEl.style.top = `${progress * 100}%`;
-                polygonEl.setAttribute("fill", lerpColor(progress));
+                const isPaper = document.documentElement.classList.contains("dark");
+                polygonEl.setAttribute("fill", lerpColor(progress, isPaper ? PAPER_RGB : CREAM_RGB));
             }
         };
 
@@ -113,7 +115,7 @@ export default function Trajectory() {
             {/* Línea vertical: rail izquierdo en móvil, centrada en desktop */}
             <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-[1.375em] md:left-1/2 w-[0.1875em] -translate-x-1/2 rounded-full bg-zinc-500/60 dark:bg-brick-light/70"
+                className="absolute top-0 bottom-0 left-[1.375em] md:left-1/2 w-[0.1875em] -translate-x-1/2 rounded-full bg-zinc-500/60 dark:bg-[#9aa0b8]/80"
             />
 
             {/* Flecha original que recorre la línea con el scroll (crema → tomate) */}
