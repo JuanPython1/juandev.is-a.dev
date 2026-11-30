@@ -4,22 +4,25 @@ Carpeta: [`src/pages/`](../src/pages/)
 
 ## `start/start.jsx` — Home (`/`)
 
-**Estado: ✅ Completa.** Es la página principal y la única con contenido real. Se compone de 3 secciones:
+**Estado: ✅ Completa.** Es la página principal y la única con contenido real. Se compone de 4 secciones con revelado al hacer scroll (GSAP + ScrollTrigger, `gsap.from` con `once: true`; con `prefers-reduced-motion` no se anima):
 
 ### 1. Hero
-Título animado (`title-animation`) con el texto `Hi, it's Juan's website 🐋`, superpuesto sobre un párrafo de introducción (`content-animation`) que describe el perfil de Juan (estudiante de Ingeniería de Sistemas, especializado en React/Next.js y React Native/Expo, explorando IA). Debajo, el cubo 3D de frameworks [`FrameworksCube`](#frameworkscubejsx).
+Título animado (`title-animation`) con el texto de `start.greeting`, superpuesto sobre un párrafo de introducción (`content-animation`) con el perfil de Juan. Debajo, la escena ASCII animada [`HeroScene`](#heroscenejsx) con parallax de salida al hacer scroll, y un botón-hint (`start.scrollHint`) que lleva suave a `#proyectos`.
 
 ### 2. Proyectos recientes
-Renderiza [`RecentProjectsContainer`](#recentprojectscontainerjsx) dentro de una sección con animación de entrada (`animationBlurIn`).
+Renderiza [`RecentProjectsContainer`](#recentprojectscontainerjsx).
 
-### 3. Trayectoria de aprendizaje
-Título `Learning Trajectory` + componente [`Trajectory`](#trajectoryjsx).
+### 3. Experiencia laboral
+Título `experience.sectionTitle` + componente [`WorkExperience`](#workexperiencejsx), que muestra cada experiencia en tarjeta con modal de detalle (`<dialog>`).
+
+### 4. Trayectoria de aprendizaje
+Título `start.trajectoryTitle` + componente [`Trajectory`](#trajectoryjsx).
 
 ---
 
-### `FrameworksCube.jsx`
+### `HeroScene.jsx`
 
-Cubo 3D construido 100% en CSS (`styles/FrameworksCube.css`) que rota mostrando caras con iconos de tecnologías (React, Next.js, Nuxt.js, Expo, JavaScript). Cada cara tiene un tooltip con el nombre al pasar el cursor (`Tooltip3D.jsx`). La cara `bottom` queda vacía. Se envuelve en `.cube-wrap`, que tiene un resplandor que respira detrás y se levanta suavemente al pasar el cursor; las caras tienen brillo diagonal y los iconos saltan al pasar el cursor. El tamaño y el giro original no cambian. Con `prefers-reduced-motion` se desactiva el resplandor animado.
+Escena ASCII animada `desert-night` de `ascii.rest` (`<Ascii piece="desert-night">`, a ancho completo dentro de un panel `surface-panel` con `frame-red`). Reemplaza al antiguo cubo 3D CSS (`FrameworksCube.jsx` + `Tooltip3D.jsx`, eliminados).
 
 
 ### `RecentProjectsContainer.jsx`

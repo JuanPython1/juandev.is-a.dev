@@ -45,7 +45,7 @@ Contiene dos [`ButtonProject`](#buttonprojectbuttonprojectjsx): uno a GitHub (í
 
 ## `icons/Expo.jsx`
 
-Ícono SVG de Expo dibujado a mano (componente `SvgExpo`), porque `react-icons` no incluye un logo de Expo. Recibe `fill` y demás props SVG estándar vía spread. Usado en [`FrameworksCube`](05-paginas.md#frameworkscubejsx).
+Ícono SVG de Expo dibujado a mano (componente `SvgExpo`), porque `react-icons` no incluye un logo de Expo. Recibe `fill` y demás props SVG estándar vía spread. Actualmente sin uso (el cubo 3D que lo usaba se reemplazó por la escena ASCII de [`HeroScene`](05-paginas.md#heroscenejsx)).
 
 ## Componentes CSS-only
 
