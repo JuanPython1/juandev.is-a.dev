@@ -16,7 +16,7 @@ Shell visual que envuelve todas las páginas. Estructura:
 </div>
 ```
 
-- El fondo es la escena ASCII animada `fireflies` de `ascii.rest` (`src/components/asciiBackground/AsciiBackground.jsx`, a 15 fps con deriva suave y costo moderado de CPU), en capa fija detrás del contenido (`z-index: 0`, sin eventos de puntero). Como es una pieza de texto, toma el color del tema vía `currentColor` (crema tenue en modo negro, gris-azulado en modo plateado) y el `font-size` se calcula para cubrir todo el viewport. Con `prefers-reduced-motion` la propia librería muestra un fotograma fijo.
+- El fondo es la escena ASCII animada `night-coast` de `ascii.rest` (`src/components/asciiBackground/AsciiBackground.jsx`), en capa fija detrás del contenido (`z-index: 0`, sin eventos de puntero). Como es una pieza con color propio se dibuja en `<canvas>` a pantalla completa (`object-fit: cover`) y va tenue con `opacity` (0.35 en modo negro, 0.18 en modo plateado) para no distraer. Con `prefers-reduced-motion` la propia librería muestra un fotograma fijo.
 - Sobre el fondo va `SideRays` (copiado de React Bits en `src/components/reactbits/SideRays/`, licencia MIT + Commons Clause), una capa fija de rayos de luz WebGL en tonos rojo claro/crema (`z-index: -1`, sin eventos de puntero). Se pausa solo fuera de pantalla y respeta `prefers-reduced-motion`.
 - El `Suspense` interno es lo que permite que cada página cargada con `lazy()` muestre `Loading` mientras se descarga su chunk.
 
