@@ -121,12 +121,12 @@ export default function Trajectory() {
                 ref={markerRef}
                 aria-hidden="true"
                 className="absolute left-[1.375em] md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 overflow-visible"
-                width="18"
+                width="12"
                 height="24"
-                viewBox="-9 -13 18 24"
+                viewBox="-6 -13 12 24"
                 style={{ top: "0%" }}
             >
-                <polygon ref={polygonRef} points="-9,-13 9,-13 0,11" fill="#ffebcd" />
+                <polygon ref={polygonRef} points="-6,-13 6,-13 0,11" fill="#ffebcd" />
             </svg>
 
             {events.map((event, index) => {
