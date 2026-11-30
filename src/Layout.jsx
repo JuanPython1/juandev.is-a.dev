@@ -2,9 +2,7 @@ import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import AsciiBackground from '@/components/asciiBackground/AsciiBackground'
 import SideRays from '@/components/reactbits/SideRays/SideRays'
-import { Suspense } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router-dom'
-import Loading from './Loading'
 
 
 export default function Layout() {
@@ -25,9 +23,7 @@ export default function Layout() {
                 <Nav />
             </header>
 
-            <Suspense fallback={<Loading />}>
-                <Outlet />
-            </Suspense>
+            <Outlet />
 
             <footer className='mt-auto'>
                 <Footer />
