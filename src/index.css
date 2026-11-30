@@ -467,111 +467,126 @@ img {
   animation: aboutNameReveal 0.8s ease forwards;
 }
 
-/* Modo rojo (clase .dark en <html>): fondo gris plateado tipo acuarela y tinta grafito.
+/* Modo rojo (clase .dark en <html>): gris neutro serio y tinta grafito.
    El modo negro (sin .dark) no se toca. Prefijo html.dark para ganar a las utilidades dark: de Tailwind. */
 html.dark .surface-panel {
-  background-color: #d9dde2;
+  background-color: #bdbdbe;
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(118 128 141 / 0.3), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.3), transparent 45%),
-    linear-gradient(160deg, #e7eaee 0%, #d1d6dc 100%);
+    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.5), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgb(120 120 124 / 0.35), transparent 60%),
+    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.22), transparent 45%),
+    linear-gradient(160deg, #c9c9ca 0%, #b0b0b2 100%);
   background-size: auto;
   background-repeat: no-repeat;
 }
 
 html.dark .surface-panel.bg-dot-grid {
   background-image:
-    radial-gradient(circle, rgb(92 124 184 / 0.6) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625)),
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(118 128 141 / 0.3), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.3), transparent 45%),
-    linear-gradient(160deg, #e7eaee 0%, #d1d6dc 100%);
+    radial-gradient(circle, rgb(95 95 100 / 0.55) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625)),
+    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.5), transparent 55%),
+    radial-gradient(ellipse at 82% 88%, rgb(120 120 124 / 0.35), transparent 60%),
+    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.22), transparent 45%),
+    linear-gradient(160deg, #c9c9ca 0%, #b0b0b2 100%);
   background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25), auto, auto, auto, auto;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
 }
 
 html.dark .nav-bar {
-  background-color: rgb(236 239 243 / 0.8);
-  border-color: rgb(120 129 141 / 0.45);
+  background-color: rgb(172 172 175 / 0.9);
+  border-color: rgb(120 120 125 / 0.55);
   box-shadow:
-    0 0.75em 1.75em -0.5em rgb(60 68 80 / 0.25),
-    inset 0 0.0625em 0 rgb(255 255 255 / 0.6);
+    0 0.75em 1.75em -0.5em rgb(30 30 33 / 0.3),
+    inset 0 0.0625em 0 rgb(255 255 255 / 0.5);
 }
 
 html.dark [class*="font_juan"] {
-  color: #2b313a;
+  color: #2b2b2d;
 }
 
 html.dark .text-cream,
 html.dark [class*="text-red-"]:not([class*="/"]),
 html.dark [class*="text-red-100/"] {
-  color: #4a5260;
+  color: #555558;
 }
 
 html.dark .dark\:text-red-500 {
-  color: #3b424d;
+  color: #3a3a3d;
 }
 
-/* Botones y pestañas seleccionadas: plateado pastel con texto grafito */
+/* Botones y pestañas seleccionadas: gris claro con tinta grafito */
 html.dark .dark\:bg-red-300,
-html.dark [class*="dark:bg-red-300/"],
+html.dark [class*="dark:bg-red-300/"] {
+  background-color: #d4d4d4;
+  color: #2b2b2d;
+}
+
+/* Contenedor del icono seleccionado en el nav: un poco más oscuro */
 html.dark .nav-bar .nav-indicator {
-  background-color: #cdd5de;
-  color: #2b313a;
+  background-color: #a3a3a6;
+  color: #1c1c1e;
 }
 
 /* Pestañas no seleccionadas */
 html.dark .dark\:bg-brick {
-  background-color: #c3c9d1;
+  background-color: #aeaeaf;
 }
 
 /* Insignia de bloqueo */
 html.dark .dark\:bg-red-400,
 html.dark .dark\:bg-red-500 {
-  background-color: #4a5260;
-  color: #f4f6f8;
+  background-color: #555558;
+  color: #f4f4f4;
 }
 
 html.dark .dark\:hover\:bg-red-400:hover,
 html.dark .hover\:bg-red-300:hover {
-  background-color: #b5bdc7;
+  background-color: #bcbcbc;
 }
 
 html.dark .frame-red,
 html.dark [class*="border-red-"]:not([class*="/"]),
 html.dark .philosophy-block {
-  border-color: #8a93a0;
+  border-color: #838387;
 }
 
 html.dark .animate-project-selector-progress {
-  background-color: #4a5260;
+  background-color: #555558;
 }
 
 html.dark .icon-brick-toggle {
-  color: #4a5260;
+  color: #434346;
 }
 
 html.dark .icon-brick-toggle:hover {
-  color: #2b313a;
+  color: #1c1c1e;
+}
+
+/* Nav: iconos base más visibles y hover/active en tinta casi negra */
+html.dark .nav-bar .text-cream {
+  color: #434346;
+}
+
+html.dark .nav-bar a:hover,
+html.dark .nav-bar a[aria-current="page"] {
+  color: #1c1c1e;
 }
 
 html.dark .bg-red-300 {
-  background-color: #cdd5de;
+  background-color: #d4d4d4;
 }
 
 html.dark .bg-zinc-700 {
-  background-color: #c3c9d1;
+  background-color: #aeaeaf;
 }
 
 html.dark .bg-zinc-600 {
-  background-color: #8a93a0;
+  background-color: #838387;
 }
 
 html.dark .hover\:bg-zinc-600:hover {
-  background-color: #b5bdc7;
+  background-color: #bcbcbc;
 }
 
 html.dark .ascii-bg {
-  color: #3b424d;
+  color: #434346;
 }
