@@ -4,9 +4,22 @@ import { useTranslation } from "react-i18next";
 import { IoGitBranchOutline } from "react-icons/io5";
 import { MdOutlineArrowOutward, MdOutlineOpenInFull, MdClose, MdArrowBack, MdArrowForward } from "react-icons/md";
 import { Ascii } from "ascii.rest/react";
-import { tvStatic } from "ascii.rest/pieces";
 import { cn } from "@/lib/utils";
 import ButtonProject from "@components/buttonProject/ButtonProject";
+
+// Un solo spinner de terminal (|/-\), grande y legible sobre la imagen.
+const SPINNER_FRAMES = ["|", "/", "-", "\\"];
+const miniSpinner = {
+    meta: {
+        name: "mini spinner",
+        category: "ui",
+        note: "a single loading spinner",
+        cols: 1,
+        rows: 1,
+        fps: 8,
+    },
+    default: () => (t) => SPINNER_FRAMES[Math.floor(t * 8) % SPINNER_FRAMES.length],
+};
 
 const AUTO_ADVANCE_MS = 8000;
 
@@ -15,7 +28,6 @@ const ContainerProject_Recent = ({ Projects }) => {
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [theme, setTheme] = useState(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const [fade, setFade] = useState(false);
-    const [direction, setDirection] = useState(1);
     const [autoPlay, setAutoPlay] = useState(true);
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [restartTick, setRestartTick] = useState(0);
@@ -43,12 +55,13 @@ const ContainerProject_Recent = ({ Projects }) => {
         if (!autoPlay || isLightboxOpen || total <= 1) return;
 
         const timer = setTimeout(() => {
-            setDirection(1);
             setFade(true);
             setTimeout(() => {
                 setSelectedIndex((prev) => (prev + 1) % total);
+            }, 1200);
+            setTimeout(() => {
                 setFade(false);
-            }, 280);
+            }, 2000);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
@@ -208,31 +221,21 @@ const ContainerProject_Recent = ({ Projects }) => {
         setRestartTick((tick) => tick + 1);
         const next = (index + total) % total;
         if (next === selectedIndex) return;
-        setDirection(
-            next === (selectedIndex + 1) % total
-                ? 1
-                : next === (selectedIndex - 1 + total) % total
-                    ? -1
-                    : (next > selectedIndex ? 1 : -1)
-        );
         setFade(true);
         setTimeout(() => {
             setSelectedIndex(next);
+        }, 1200);
+        setTimeout(() => {
             setFade(false);
-        }, 280);
+        }, 2000);
     };
-
-    const slideClass = fade
-        ? (direction > 0 ? "is-out" : "is-out-left")
-        : "";
 
     return (
         <>
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "spotlight project-switch surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto",
-                        slideClass
+                        "spotlight surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
                     )}
                 >
                     <button
@@ -256,14 +259,13 @@ const ContainerProject_Recent = ({ Projects }) => {
                             <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
                         </span>
                         {fade && (
-                            <span className="absolute inset-0 overflow-hidden flex items-center justify-center bg-charcoal/40">
+                            <span className="absolute inset-0 flex items-center justify-center bg-charcoal/50 text-cream">
                                 <Ascii
-                                    piece={tvStatic}
+                                    piece={miniSpinner}
                                     style={{
-                                        fontSize: "0.8em",
+                                        fontSize: "2.5em",
                                         margin: 0,
-                                        lineHeight: 1.2,
-                                        whiteSpace: "pre",
+                                        lineHeight: 1,
                                         fontFamily: "ui-monospace, monospace",
                                     }}
                                 />
@@ -271,7 +273,10 @@ const ContainerProject_Recent = ({ Projects }) => {
                         )}
                     </button>
 
-                    <div className="flex flex-col gap-[0.5em] min-w-0 flex-1">
+                    <div className={cn(
+                        "flex flex-col gap-[0.5em] min-w-0 flex-1 transition-opacity duration-300",
+                        fade && "opacity-0"
+                    )}>
                         <h3
                             className="font_juan_title_projects text-[1em] truncate"
                             title={t(`projects.items.${activeProject.id}.title`)}
