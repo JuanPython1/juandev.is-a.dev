@@ -402,7 +402,7 @@ const ContainerProject_Recent = ({ Projects }) => {
 
             {isLightboxOpen && createPortal(
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 backdrop-blur-sm p-[1.5em] overflow-y-auto"
+                    className="project-lightbox fixed inset-0 z-50 flex items-center justify-center bg-charcoal/90 backdrop-blur-sm p-[1.5em] overflow-y-auto"
                     onClick={() => setIsLightboxOpen(false)}
                 >
                     <button
@@ -427,10 +427,10 @@ const ContainerProject_Recent = ({ Projects }) => {
                             />
                         </div>
                         <div className="flex flex-col items-center text-center gap-[1em]">
-                            <h2 className="font_juan_title_projects text-[1.5em]">
+                            <h2 className="project-lightbox-title font_juan_title_projects text-[1.5em]">
                                 {t(`projects.items.${activeProject.id}.title`)}
                             </h2>
-                            <p className="text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">
+                            <p className="project-lightbox-desc text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">
                                 {t(`projects.items.${activeProject.id}.description`)}
                             </p>
                             <div className="flex flex-row gap-[0.5em]">

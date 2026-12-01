@@ -601,3 +601,19 @@ html.dark .hover\:bg-zinc-600:hover {
 html.dark .ascii-bg {
   color: #848cb5;
 }
+
+/* Lightbox de proyectos recientes en Tokio Day: fondo claro papel como el
+   resto del modo tokio, con tinta tokio (#1f2335 / #565a6e). Sin rosado. */
+html.dark .project-lightbox {
+  background-color: rgb(225 226 231 / 0.96);
+}
+
+html.dark .project-lightbox .project-lightbox-title,
+html.dark .project-lightbox .project-lightbox-title[class*="font_juan"] {
+  color: #1f2335;
+}
+
+html.dark .project-lightbox .project-lightbox-desc,
+html.dark .project-lightbox .project-lightbox-desc[class*="text-red-"]:not([class*="/"]) {
+  color: #565a6e;
+}
