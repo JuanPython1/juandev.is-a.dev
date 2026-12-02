@@ -81,7 +81,7 @@ export default function Nav() {
         // rail vertical a la izquierda en PC, centrado y separado del contenido
         <nav
             ref={navRef}
-            className="flex fixed z-10 surface-panel nav-bar rounded-[0.5em] flex-row items-center gap-[0.75em] bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 py-[0.4375em] px-[0.875em] max-w-[calc(100vw-2rem)] [font-size:var(--zoom-scale)] md:flex-col md:bottom-auto md:left-[max(2.5rem,calc((100vw-40*var(--zoom-scale))/2-5rem))] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:gap-[0.625em] md:py-[0.625em] md:px-[0.4375em] md:[font-size:calc(var(--zoom-scale)*0.8)]"
+            className="flex fixed z-10 surface-panel nav-bar rounded-[0.5em] flex-row items-center gap-[0.75em] bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 py-[0.4375em] px-[0.875em] max-w-[calc(100vw-2rem)] [font-size:var(--zoom-scale)] md:flex-col md:bottom-auto md:left-[max(calc(2.5*var(--zoom-scale)),calc((100vw-40*var(--zoom-scale))/2-3*var(--zoom-scale)))] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:gap-[0.625em] md:py-[0.625em] md:px-[0.4375em] md:[font-size:calc(var(--zoom-scale)*0.8)]"
         >
 
             {/* Links e indicador rojo de la pagina activa */}
