@@ -24,6 +24,13 @@ export function SpotifyPlayerProvider({ children }) {
     const [expanded, setExpanded] = useState(isDesktopDock);
     // true mientras el placeholder de About está visible
     const [inline, setInline] = useState(false);
+    // true desde la primera visita a About: el layer ya no se desmonta
+    // nunca (solo se oculta) para que el iframe no recargue al volver,
+    // esté sonando o no.
+    const [primed, setPrimed] = useState(false);
+    // Clave del iframe: al cerrar se reinicia para detener la música
+    // y que la próxima visita cargue un embed fresco.
+    const [session, setSession] = useState(0);
     // Posición inicial del hueco: solo se usa en el primer render del layer.
     // El seguimiento del scroll se hace por mutación directa del DOM
     // (sin setState por frame) para que no vaya con retraso.
@@ -50,14 +57,16 @@ export function SpotifyPlayerProvider({ children }) {
         setExpanded((v) => !v);
     }, []);
     const deactivate = useCallback(() => {
-        // Cerrar sí detiene la música: desmonta el iframe
+        // Cerrar sí detiene la música: reinicia el iframe y oculta el layer
         playedRef.current = false;
         setActive(false);
         setExpanded(false);
+        setSession((s) => s + 1);
     }, []);
 
     const enterInline = useCallback((rect) => {
         setActive(true);
+        setPrimed(true);
         setInitialRect(rect);
         setInline(true);
     }, []);
@@ -85,6 +94,8 @@ export function SpotifyPlayerProvider({ children }) {
             active,
             expanded,
             inline,
+            primed,
+            session,
             initialRect,
             layerRef,
             activate,
@@ -96,7 +107,7 @@ export function SpotifyPlayerProvider({ children }) {
             enterInline,
             exitInline,
         }),
-        [active, expanded, inline, initialRect, activate, expand, minimize, toggle, deactivate, markPlayed, enterInline, exitInline]
+        [active, expanded, inline, primed, session, initialRect, activate, expand, minimize, toggle, deactivate, markPlayed, enterInline, exitInline]
     );
 
     return (

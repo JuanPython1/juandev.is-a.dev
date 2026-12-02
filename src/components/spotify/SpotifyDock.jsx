@@ -13,7 +13,7 @@ import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./Spotif
  */
 export default function SpotifyDock() {
     const { t } = useTranslation();
-    const { active, expanded, inline, initialRect, layerRef, minimize, expand, toggle, deactivate, markPlayed } =
+    const { active, expanded, inline, primed, session, initialRect, layerRef, minimize, expand, toggle, deactivate, markPlayed } =
         useSpotifyPlayer();
     const iframeRef = useRef(null);
 
@@ -40,11 +40,16 @@ export default function SpotifyDock() {
         }
     }, [inline, layerRef]);
 
-    if (!active) return null;
+    // El layer vive desde la primera visita a About y jamás se desmonta:
+    // fuera de About y sin reproducir solo se oculta (el iframe no recarga
+    // al volver). Antes de la primera visita no existe (sin coste de red).
+    if (!primed) return null;
 
     const isInline = inline && (SPOTIFY_ANCHOR_OK || initialRect);
     // En modo inline el cuerpo siempre va abierto
     const open = expanded || isInline;
+    // Oculto pero montado: ni inline (About) ni dock (sonando)
+    const parked = !active && !inline;
 
     return (
         <div
@@ -53,6 +58,8 @@ export default function SpotifyDock() {
             data-testid="spotify-layer"
             aria-label={t("player.title")}
             className={`fixed z-40 overflow-hidden [font-size:var(--zoom-scale)] ${
+                parked ? "hidden" : ""
+            } ${
                 isInline
                     ? `rounded-[0.5em] spotify-inline-enter${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
                     : `surface-panel nav-bar rounded-[0.75em] bottom-[4.75rem] left-0 right-0 mx-auto md:left-auto md:right-6 md:bottom-6 md:mx-0 motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-out spotify-dock-enter ${
@@ -120,6 +127,7 @@ export default function SpotifyDock() {
                 <div className={isInline ? "" : "w-[min(22rem,calc(100vw-1.5rem))] shrink-0 px-[0.625em] pb-[0.625em]"}>
                     <iframe
                         ref={iframeRef}
+                        key={session}
                         title="Spotify"
                         src={SPOTIFY_TRACK_SRC}
                         width="100%"
