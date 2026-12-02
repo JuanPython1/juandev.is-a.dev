@@ -477,37 +477,33 @@ img {
   animation: aboutNameReveal 0.8s ease forwards;
 }
 
-/* Modo claro papel Tokio Day (clase .dark en <html>): gris papel #e1e2e7
-   con bordes #9aa0b8 y tinta #1f2335.
-   El modo negro (sin .dark) no se toca. Prefijo html.dark para ganar a las utilidades dark: de Tailwind. */
+/* Modo claro (clase .dark en <html>): grises planos neutros, sin
+   degradados ni brillos. La página va en gris claro y las tarjetas
+   anidadas en casi-blanco con sombra suave: se distinguen sin bordes.
+   El modo negro (sin .dark) no se toca. */
 html.dark .surface-panel {
-  background-color: #e1e2e7;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(132 140 181 / 0.18), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.25), transparent 45%),
-    linear-gradient(160deg, #e9e9ed 0%, #d5d6db 100%);
-  background-size: auto;
-  background-repeat: no-repeat;
+  background-color: #e9eaee;
+  background-image: none;
 }
 
 html.dark .surface-panel.bg-dot-grid {
   background-image:
-    radial-gradient(circle, rgb(132 140 181 / 0.5) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625)),
-    radial-gradient(ellipse at 18% 12%, rgb(255 255 255 / 0.6), transparent 55%),
-    radial-gradient(ellipse at 82% 88%, rgb(132 140 181 / 0.18), transparent 60%),
-    radial-gradient(ellipse at 60% 40%, rgb(255 255 255 / 0.25), transparent 45%),
-    linear-gradient(160deg, #e9e9ed 0%, #d5d6db 100%);
-  background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25), auto, auto, auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    radial-gradient(circle, rgb(31 35 53 / 0.10) calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625));
+  background-size: calc(var(--zoom-scale) * 1.25) calc(var(--zoom-scale) * 1.25);
+  background-repeat: repeat;
+}
+
+/* Tarjetas y paneles anidados: casi blancos con sombra suave */
+html.dark .surface-panel .surface-panel {
+  background-color: #f7f7f9;
+  background-image: none;
+  box-shadow: 0 0.125em 0.5em rgb(31 35 53 / 0.07);
 }
 
 html.dark .nav-bar {
-  background-color: rgb(225 226 231 / 0.88);
-  border-color: rgb(154 160 184 / 0.6);
-  box-shadow:
-    0 0.75em 1.75em -0.5em rgb(31 35 53 / 0.25),
-    inset 0 0.0625em 0 rgb(255 255 255 / 0.6);
+  background-color: rgb(247 247 249 / 0.92);
+  border-color: rgb(31 35 53 / 0.1);
+  box-shadow: 0 0.5em 1.25em -0.5em rgb(31 35 53 / 0.18);
 }
 
 html.dark [class*="font_juan"] {
