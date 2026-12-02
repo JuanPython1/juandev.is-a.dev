@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ChevronDown, ChevronUp, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Music, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./SpotifyPlayerContext";
 
@@ -51,10 +51,7 @@ export default function SpotifyDock() {
         >
             {/* Cabecera solo en modo dock; en About se ve solo el embed */}
             <div className={`${isInline ? "hidden" : "flex"} items-center gap-[0.5em] px-[0.875em] py-[0.5em]`}>
-                <span className="relative flex h-[0.6em] w-[0.6em]" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-60" />
-                    <span className="relative inline-flex rounded-full h-[0.6em] w-[0.6em] bg-green-400" />
-                </span>
+                <Music size="1em" className="shrink-0 text-cream" aria-hidden="true" />
                 <p className="flex-1 truncate text-cream text-[0.75em] font-bold">
                     {t("player.title")}
                 </p>
