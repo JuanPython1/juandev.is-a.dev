@@ -164,7 +164,7 @@ export default function WorkExperience() {
                             {selected.tech.map((tech) => (
                                 <span
                                     key={tech}
-                                    className="px-[0.625em] py-[0.1875em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-red-400 dark:text-red-200 text-[0.7em] uppercase tracking-[0.1em]"
+                                    className="px-[0.625em] py-[0.1875em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-red-400 dark:text-red-200 text-[0.75em]"
                                 >
                                     {tech}
                                 </span>
