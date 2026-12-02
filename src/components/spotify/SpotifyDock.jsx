@@ -52,10 +52,10 @@ export default function SpotifyDock() {
             role="region"
             data-testid="spotify-layer"
             aria-label={t("player.title")}
-            className={`fixed z-40 overflow-hidden [font-size:var(--zoom-scale)] ${
+            className={`fixed z-40 overflow-hidden transition-none [font-size:var(--zoom-scale)] ${
                 isInline
-                    ? `rounded-[0.5em] transition-none${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
-                    : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] right-3 md:bottom-6 md:right-6 transition-all duration-300"
+                    ? `rounded-[0.5em]${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
+                    : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] right-3 md:bottom-6 md:right-6 spotify-dock-enter"
             }`}
             style={
                 isInline && !SPOTIFY_ANCHOR_OK && initialRect
