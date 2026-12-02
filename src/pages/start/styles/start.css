@@ -124,6 +124,12 @@
   }
 }
 
+/* La sección de proyectos deja aire arriba al llegar con "Desliza":
+   muestra el divisor 01 y el título completos en vez de cortados. */
+#proyectos {
+  scroll-margin-top: 6em;
+}
+
 /* Cabecera fija del hero: título + subtítulo a la izquierda,
    reloj a la derecha. Sin animaciones ni overlays. */
 .site-topbar {
