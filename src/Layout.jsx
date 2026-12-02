@@ -2,10 +2,19 @@ import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import AsciiBackground from '@/components/asciiBackground/AsciiBackground'
 import SideRays from '@/components/reactbits/SideRays/SideRays'
-import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 
 
 export default function Layout() {
+    const location = useLocation();
+    const direction = location.state?.direction;
+    const enterClass =
+        direction === 'back'
+            ? 'page-enter-back'
+            : direction === 'forward'
+                ? 'page-enter-forward'
+                : 'page-enter';
+
     return (
         <div className="flex flex-col min-h-screen surface-panel">
 
@@ -23,7 +32,9 @@ export default function Layout() {
                 <Nav />
             </header>
 
-            <Outlet />
+            <div key={location.pathname} className={`${enterClass} flex flex-col flex-grow`}>
+                <Outlet />
+            </div>
 
             <footer className='mt-auto'>
                 <Footer />
