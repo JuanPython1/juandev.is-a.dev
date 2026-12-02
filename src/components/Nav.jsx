@@ -21,6 +21,7 @@ export default function Nav() {
     const navigate = useNavigate();
     const navRef = useRef(null);
     const lastNavigate = useRef(0);
+    const lastEdgeNavigate = useRef(0);
     const activeIndex = links.findIndex(link => link.to === location.pathname);
 
     const handleWheel = useCallback((e) => {
@@ -37,7 +38,7 @@ export default function Nav() {
 
         if (nextIndex !== currentIndex) {
             lastNavigate.current = now;
-            navigate(links[nextIndex].to);
+            navigate(links[nextIndex].to, { state: { direction: direction > 0 ? 'forward' : 'back' } });
         }
     }, [location.pathname, navigate]);
 
@@ -45,6 +46,35 @@ export default function Nav() {
         window.addEventListener('wheel', handleWheel, { passive: false });
         return () => window.removeEventListener('wheel', handleWheel);
     }, [handleWheel]);
+
+    // Navegación por bordes de scroll vertical: si se sigue bajando en el
+    // final de la página va a la siguiente ruta; si se sigue subiendo en el
+    // inicio, vuelve a la anterior. Con cooldown para no saltar de más.
+    const handleEdgeWheel = useCallback((e) => {
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX) * 1.5) return;
+        if (document.querySelector('dialog[open]')) return;
+
+        const now = Date.now();
+        if (now - lastEdgeNavigate.current < 1500) return;
+
+        const doc = document.documentElement;
+        const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 48;
+        const atTop = window.scrollY <= 48;
+        const currentIndex = links.findIndex(link => link.to === location.pathname);
+
+        if (e.deltaY > 0 && atBottom && currentIndex !== -1 && currentIndex < links.length - 1) {
+            lastEdgeNavigate.current = now;
+            navigate(links[currentIndex + 1].to, { state: { direction: 'forward' } });
+        } else if (e.deltaY < 0 && atTop && currentIndex > 0) {
+            lastEdgeNavigate.current = now;
+            navigate(links[currentIndex - 1].to, { state: { direction: 'back' } });
+        }
+    }, [location.pathname, navigate]);
+
+    useEffect(() => {
+        window.addEventListener('wheel', handleEdgeWheel, { passive: true });
+        return () => window.removeEventListener('wheel', handleEdgeWheel);
+    }, [handleEdgeWheel]);
 
     return (
         //Componente de Navegacion — dock horizontal abajo en móvil (con safe-area),
