@@ -113,12 +113,13 @@
   },
   "about": {
     "name": "Juan Camilo Rodriguez P.",
-    "bio": "Ingeniero de Sistemas. Ando entre la web, la IA y pensar cómo los modelos imitan al cerebro. Uso esta web para compartir lo que hago y opinar de lo que veo.",
+    "bio": "Intentando cumplir una misión, me gusta analizar y ser crítico de cómo la IA imita al ser humano. Hago pixel art y lamentablemente juego LoL. La calidad no se improvisa.",
     "nowTitle": "Ahora",
     "now": "Levantando Popul y conociendo contactos.",
     "stackTitle": "Stack actual",
     "stack": "Nuxt, React, Express, Go, PostgreSQL, MongoDB y Docker. Uso Claude Code y Opencode para orquestar lo repetitivo con DevOps y salir a producción más rápido.",
     "outsideTitle": "Fuera del código",
+  "musicTitle": "En repeat",
     "outside": [
       "Pixel art",
       "LoL"
