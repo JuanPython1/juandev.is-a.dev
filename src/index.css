@@ -38,8 +38,10 @@
     background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
   }
 
-  /* Fondo ASCII animado (AsciiBackground): cielo propio de estrellas
-     pequeñas a pantalla completa, a intensidad completa. */
+  /* Fondo ASCII animado (AsciiBackground): cielo de estrellas solo en
+     laterales, header y footer. El centro queda limpio para el texto:
+     unión de una máscara horizontal (laterales) y una vertical
+     (franjas superior e inferior). */
   .ascii-bg {
     position: fixed;
     inset: 0;
@@ -51,6 +53,15 @@
     pointer-events: none;
     user-select: none;
     color: #ffebcd;
+    opacity: 0.9;
+    -webkit-mask-image:
+      linear-gradient(to right, black 0%, black 14%, transparent 26%, transparent 74%, black 86%, black 100%),
+      linear-gradient(to bottom, black 0%, black 10%, transparent 24%, transparent 82%, black 92%, black 100%);
+    -webkit-mask-composite: source-over;
+    mask-image:
+      linear-gradient(to right, black 0%, black 14%, transparent 26%, transparent 74%, black 86%, black 100%),
+      linear-gradient(to bottom, black 0%, black 10%, transparent 24%, transparent 82%, black 92%, black 100%);
+    mask-composite: add;
   }
 
   .ascii-bg pre {
