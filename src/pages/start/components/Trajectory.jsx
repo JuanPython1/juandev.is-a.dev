@@ -123,10 +123,8 @@ export default function Trajectory() {
                 ref={markerRef}
                 aria-hidden="true"
                 className="absolute left-[1.375em] md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 overflow-visible"
-                width="12"
-                height="24"
                 viewBox="-6 -13 12 24"
-                style={{ top: "0%" }}
+                style={{ top: "0%", width: "0.8em", height: "1.6em" }}
             >
                 <polygon ref={polygonRef} points="-6,-13 6,-13 0,11" fill="#ffebcd" />
             </svg>
