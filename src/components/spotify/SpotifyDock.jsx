@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Music, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./SpotifyPlayerContext";
@@ -16,6 +16,13 @@ export default function SpotifyDock() {
     const { active, expanded, inline, primed, session, initialRect, layerRef, minimize, expand, toggle, deactivate, markPlayed } =
         useSpotifyPlayer();
     const iframeRef = useRef(null);
+    // El iframe nace en blanco hasta que Spotify pinta: se muestra un
+    // skeleton oscuro y el embed entra con fundido al cargar.
+    const [loaded, setLoaded] = useState(false);
+    // Al cerrar (nueva sesión = iframe nuevo) vuelve el skeleton
+    useEffect(() => {
+        setLoaded(false);
+    }, [session]);
 
     // El embed no expone su estado: si el usuario lo toca, el iframe toma
     // el foco (blur en la ventana) y lo damos por sonando para mostrar
@@ -125,18 +132,34 @@ export default function SpotifyDock() {
                 className={isInline ? "" : `w-full justify-end ${open ? "flex" : "hidden"}`}
             >
                 <div className={isInline ? "" : "w-[min(22rem,calc(100vw-1.5rem))] shrink-0 px-[0.625em] pb-[0.625em]"}>
-                    <iframe
-                        ref={iframeRef}
-                        key={session}
-                        title="Spotify"
-                        src={SPOTIFY_TRACK_SRC}
-                        width="100%"
-                        height="152"
-                        frameBorder="0"
-                        loading="lazy"
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        style={{ borderRadius: "0.5em", display: "block" }}
-                    />
+                    <div className="relative w-full" style={{ height: 152 }}>
+                        <iframe
+                            ref={iframeRef}
+                            key={session}
+                            title="Spotify"
+                            src={SPOTIFY_TRACK_SRC}
+                            width="100%"
+                            height="152"
+                            frameBorder="0"
+                            loading="eager"
+                            onLoad={() => setLoaded(true)}
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            className="absolute inset-0 h-full w-full motion-safe:transition-opacity motion-safe:duration-300"
+                            style={{
+                                borderRadius: "0.5em",
+                                opacity: loaded ? 1 : 0,
+                                backgroundColor: "#171717",
+                            }}
+                        />
+                        {!loaded && (
+                            <div
+                                aria-hidden="true"
+                                className="absolute inset-0 flex items-center justify-center rounded-[0.5em] bg-[#171717]"
+                            >
+                                <Music size="1.75em" className="animate-pulse text-cream/40" />
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>
