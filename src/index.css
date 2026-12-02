@@ -712,4 +712,17 @@ html.dark .project-lightbox .project-lightbox-desc[class*="text-red-"]:not([clas
   .spotify-dock-enter {
     animation: spotify-dock-in 0.28s ease-out;
   }
+  /* Entrada inline: mismo enmascarado al volver a About */
+  .spotify-inline-enter {
+    animation: spotify-inline-in 0.18s ease-out;
+  }
+}
+
+@keyframes spotify-inline-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

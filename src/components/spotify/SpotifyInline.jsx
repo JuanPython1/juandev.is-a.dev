@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { SPOTIFY_ANCHOR_OK, useSpotifyPlayer } from "./SpotifyPlayerContext";
 
 /**
@@ -12,7 +12,9 @@ export default function SpotifyInline() {
     const slotRef = useRef(null);
     const { enterInline, exitInline, layerRef } = useSpotifyPlayer();
 
-    useEffect(() => {
+    // useLayoutEffect: la posición se aplica antes de pintar el frame,
+    // así el player nunca aparece un instante en la esquina superior izquierda
+    useLayoutEffect(() => {
         // Con anclaje nativo no hace falta medir ni seguir por JS
         if (SPOTIFY_ANCHOR_OK) {
             enterInline(null);
