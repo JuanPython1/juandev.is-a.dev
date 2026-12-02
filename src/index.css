@@ -422,7 +422,7 @@ body {
 }
 
 .font_juan_framework_trajectory {
-  color: #76d0f6;
+  color: #fca5a5;
   font-size: 1em;
 }
 
@@ -573,6 +573,12 @@ html.dark .nav-bar {
 
 html.dark [class*="font_juan"] {
   color: #1f2335;
+}
+
+/* "Lenguajes básicos" y títulos de herramientas en trayectoria:
+   rosado de marca también en Tokio */
+html.dark .font_juan_framework_trajectory {
+  color: #c04b4b;
 }
 
 html.dark .text-cream,
