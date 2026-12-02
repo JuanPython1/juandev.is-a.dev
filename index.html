@@ -11,6 +11,17 @@
     <link rel="dns-prefetch" href="https://open.spotify.com" />
     <link rel="preconnect" href="https://i.scdn.co" />
     <title>Ing. Juan — juandev.is-a.dev</title>
+    <script>
+      // Tema antes del primer pintado (misma regla que ButtonThemeMode):
+      // evita que la página y las imágenes de proyectos nazcan con el tema
+      // contrario y parpadeen al corregirse.
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        if (t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

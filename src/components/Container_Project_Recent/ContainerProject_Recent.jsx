@@ -26,7 +26,17 @@ const AUTO_ADVANCE_MS = 8000;
 const ContainerProject_Recent = ({ Projects }) => {
     const { t, i18n } = useTranslation();
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const [theme, setTheme] = useState(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    const [theme, setTheme] = useState(() => {
+        // La clase ya viene puesta por el script de index.html; si aún no
+        // está, se deduce con la misma regla de ButtonThemeMode para no
+        // mostrar las imágenes del tema contrario al primer pintado.
+        if (document.documentElement.classList.contains("dark")) return "dark";
+        try {
+            const t = localStorage.getItem("theme") || "light";
+            if (t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches)) return "dark";
+        } catch (e) { /* sin localStorage: se usa el tema por defecto */ }
+        return "light";
+    });
     const [fade, setFade] = useState(false);
     const [pendingIndex, setPendingIndex] = useState(null);
     const [autoPlay, setAutoPlay] = useState(true);
