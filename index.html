@@ -11,8 +11,19 @@
     <link rel="dns-prefetch" href="https://open.spotify.com" />
     <link rel="preconnect" href="https://i.scdn.co" />
     <title>Ing. Juan — juandev.is-a.dev</title>
-    <script type="module" crossorigin src="https://juandev.is-a.dev/assets/index-CRsWTK8_.js"></script>
-    <link rel="stylesheet" crossorigin href="https://juandev.is-a.dev/assets/index-CG4uqldv.css">
+    <script>
+      // Tema antes del primer pintado (misma regla que ButtonThemeMode):
+      // evita que la página y las imágenes de proyectos nazcan con el tema
+      // contrario y parpadeen al corregirse.
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        if (t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="https://juandev.is-a.dev/assets/index-YiJhUe4A.js"></script>
+    <link rel="stylesheet" crossorigin href="https://juandev.is-a.dev/assets/index-CSDZuVl_.css">
   </head>
   <body>
     <div id="root"></div>
