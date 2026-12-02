@@ -27,6 +27,14 @@
     @apply bg-charcoal dark:bg-brick transition-colors duration-500;
   }
 
+  /* Tarjetas anidadas en modo oscuro: apenas más claras que la página
+     con sombra suave, para distinguirlas sin bordes de color.
+     Se excluye el nav, que conserva su fondo translúcido propio. */
+  html:not(.dark) .surface-panel .surface-panel:not(.nav-bar) {
+    background-color: #2c2c2c;
+    box-shadow: 0 0.125em 0.5em rgb(0 0 0 / 0.35);
+  }
+
   /* Patrón de puntos de fondo (Layout, Trajectory card) */
   .bg-dot-grid {
     background-image: radial-gradient(circle, #000 calc(var(--zoom-scale) * 0.0625), transparent calc(var(--zoom-scale) * 0.0625));
