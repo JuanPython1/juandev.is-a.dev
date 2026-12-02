@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
     SiHtml5,
-    SiCss3,
+    SiCss,
     SiJavascript,
     SiTypescript,
     SiReact,
@@ -12,7 +12,7 @@ import {
     SiClaude,
     SiNextdotjs,
     SiSupabase,
-    SiNuxtdotjs,
+    SiNuxt,
     SiExpress,
     SiMongodb,
 } from "react-icons/si";
@@ -21,7 +21,7 @@ import trayectoriaData from "@data/Trajectory.json";
 
 const COMPONENT_ICONS = {
     html: SiHtml5,
-    css: SiCss3,
+    css: SiCss,
     js: SiJavascript,
     ts: SiTypescript,
     react: SiReact,
@@ -32,7 +32,7 @@ const COMPONENT_ICONS = {
     ai: SiClaude,
     nextjs: SiNextdotjs,
     supabase: SiSupabase,
-    nuxt: SiNuxtdotjs,
+    nuxt: SiNuxt,
     express: SiExpress,
     mongodb: SiMongodb,
 };
@@ -144,7 +144,7 @@ export default function Trajectory() {
                         }`}
                     >
                         <article
-                            className={`surface-panel frame-red rounded-[0.5em] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
+                            className={`surface-panel rounded-[0.5em] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
                                 left ? "md:items-end md:text-right" : "md:items-start md:text-left"
                             }`}
                         >
