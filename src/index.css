@@ -678,3 +678,19 @@ html.dark .project-lightbox .project-lightbox-desc,
 html.dark .project-lightbox .project-lightbox-desc[class*="text-red-"]:not([class*="/"]) {
   color: #565a6e;
 }
+
+/* Spotify persistente: el hueco de About es el ancla y el player fijo
+   se pega a él con posicionamiento nativo. El navegador lo sigue al
+   hacer scroll sin JS: cero desfase, cero temblor. */
+.spotify-slot-anchor {
+  anchor-name: --spotify-slot;
+}
+
+@supports (position-anchor: --spotify-slot) {
+  .spotify-layer-anchored {
+    position-anchor: --spotify-slot;
+    top: anchor(top);
+    left: anchor(left);
+    width: anchor-size(width);
+  }
+}

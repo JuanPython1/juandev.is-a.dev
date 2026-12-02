@@ -1,17 +1,24 @@
 import { useEffect, useRef } from "react";
-import { useSpotifyPlayer } from "./SpotifyPlayerContext";
+import { SPOTIFY_ANCHOR_OK, useSpotifyPlayer } from "./SpotifyPlayerContext";
 
 /**
  * Hueco vacío donde estaba el embed original, debajo de "En repeat".
- * El player fijo del Layout se dibuja encima siguiéndolo por mutación
- * directa del DOM (sin setState por frame): así no tiembla ni se retrasa
- * al hacer scroll. En el DOM el iframe nunca se mueve: no se recarga.
+ * El player fijo del Layout se dibuja encima: con anclaje nativo CSS
+ * el navegador lo sigue al hacer scroll sin JS (cero desfase); sin
+ * soporte, se sigue por mutación directa del DOM. En el DOM el iframe
+ * nunca se mueve: no se recarga ni se pausa.
  */
 export default function SpotifyInline() {
     const slotRef = useRef(null);
     const { enterInline, exitInline, layerRef } = useSpotifyPlayer();
 
     useEffect(() => {
+        // Con anclaje nativo no hace falta medir ni seguir por JS
+        if (SPOTIFY_ANCHOR_OK) {
+            enterInline(null);
+            return () => exitInline();
+        }
+
         const measure = () => {
             if (!slotRef.current) return null;
             const r = slotRef.current.getBoundingClientRect();
@@ -43,5 +50,5 @@ export default function SpotifyInline() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
-    return <div ref={slotRef} data-testid="spotify-slot" className="w-full" style={{ height: 152 }} aria-hidden="true" />;
+    return <div ref={slotRef} data-testid="spotify-slot" className="w-full spotify-slot-anchor" style={{ height: 152 }} aria-hidden="true" />;
 }

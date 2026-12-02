@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./SpotifyPlayerContext";
+import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./SpotifyPlayerContext";
 
 /**
  * ÚNICO iframe de Spotify en toda la app. Vive fijo aquí, en el Layout,
@@ -28,7 +28,7 @@ export default function SpotifyDock() {
 
     if (!active) return null;
 
-    const isInline = inline && initialRect;
+    const isInline = inline && (SPOTIFY_ANCHOR_OK || initialRect);
     // En modo inline el cuerpo siempre va abierto
     const open = expanded || isInline;
 
@@ -40,11 +40,11 @@ export default function SpotifyDock() {
             aria-label={t("player.title")}
             className={`fixed z-40 overflow-hidden [font-size:var(--zoom-scale)] ${
                 isInline
-                    ? "rounded-[0.5em] transition-none"
+                    ? `rounded-[0.5em] transition-none${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
                     : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] right-3 md:bottom-6 md:right-6 transition-all duration-300"
             }`}
             style={
-                isInline
+                isInline && !SPOTIFY_ANCHOR_OK && initialRect
                     ? { left: initialRect.left, top: initialRect.top, width: initialRect.width }
                     : undefined
             }

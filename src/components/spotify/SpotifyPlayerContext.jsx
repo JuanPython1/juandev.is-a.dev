@@ -3,6 +3,13 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState } fro
 export const SPOTIFY_TRACK_SRC =
     "https://open.spotify.com/embed/track/5Th66m2GLWVgsVb8pvcR3W?utm_source=generator&theme=0";
 
+// Anclaje nativo por CSS (sin JS): el navegador pega el player al hueco
+// al hacer scroll con cero desfase. Fallback: seguimiento por rAF.
+export const SPOTIFY_ANCHOR_OK =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("position-anchor: --spotify-slot");
+
 const SpotifyPlayerContext = createContext(null);
 
 export function SpotifyPlayerProvider({ children }) {
