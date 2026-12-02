@@ -52,10 +52,12 @@ export default function SpotifyDock() {
             role="region"
             data-testid="spotify-layer"
             aria-label={t("player.title")}
-            className={`fixed z-40 overflow-hidden transition-none [font-size:var(--zoom-scale)] ${
+            className={`fixed z-40 overflow-hidden [font-size:var(--zoom-scale)] ${
                 isInline
                     ? `rounded-[0.5em] spotify-inline-enter${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
-                    : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] left-0 right-0 mx-auto md:left-auto md:right-6 md:bottom-6 md:mx-0 spotify-dock-enter"
+                    : `surface-panel nav-bar rounded-[0.75em] bottom-[4.75rem] left-0 right-0 mx-auto md:left-auto md:right-6 md:bottom-6 md:mx-0 motion-safe:transition-[width] motion-safe:duration-300 motion-safe:ease-out spotify-dock-enter ${
+                          open ? "w-[min(22rem,calc(100vw-1.5rem))]" : "w-[5em]"
+                      }`
             }`}
             style={
                 isInline && !SPOTIFY_ANCHOR_OK && initialRect
@@ -65,15 +67,20 @@ export default function SpotifyDock() {
         >
             {/* Cabecera solo en modo dock; en About se ve solo el embed.
                 Toda la barra es tocable para expandir/minimizar (en mobile
-                es el gesto principal); los botones no propagan el toque. */}
+                es el gesto principal); los botones no propagan el toque.
+                Minimizado solo quedan los iconos: píldora compacta. */}
             <div
                 onClick={toggle}
-                className={`${isInline ? "hidden" : "flex"} items-center gap-[0.5em] px-[0.875em] py-[0.5em] cursor-pointer select-none`}
+                className={`${isInline ? "hidden" : "flex"} items-center gap-[0.5em] px-[0.875em] py-[0.5em] cursor-pointer select-none ${
+                    !open ? "justify-center px-[0.5em]" : ""
+                }`}
             >
                 <Music size="1em" className="shrink-0 text-cream" aria-hidden="true" />
-                <p className="flex-1 truncate text-cream text-[0.75em] font-bold">
-                    {t("player.title")}
-                </p>
+                {open && (
+                    <p className="flex-1 truncate text-cream text-[0.75em] font-bold">
+                        {t("player.title")}
+                    </p>
+                )}
                 <button
                     type="button"
                     onClick={(e) => {
@@ -86,28 +93,31 @@ export default function SpotifyDock() {
                 >
                     {expanded ? <ChevronDown size="1.1em" /> : <ChevronUp size="1.1em" />}
                 </button>
-                <button
-                    type="button"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        deactivate();
-                    }}
-                    aria-label={t("player.close")}
-                    title={t("player.close")}
-                    className="icon-brick-toggle rounded-[0.375em] p-[0.25em] transition-colors"
-                >
-                    <X size="1.1em" />
-                </button>
+                {open && (
+                    <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            deactivate();
+                        }}
+                        aria-label={t("player.close")}
+                        title={t("player.close")}
+                        className="icon-brick-toggle rounded-[0.375em] p-[0.25em] transition-colors"
+                    >
+                        <X size="1.1em" />
+                    </button>
+                )}
             </div>
 
-            {/* El iframe SIEMPRE queda montado: minimizar solo colapsa con CSS */}
+            {/* El iframe SIEMPRE queda montado: minimizar solo encoge el ancho
+                del panel (el contenido va anclado a la derecha y se recorta
+                de izq. a der., sin aplastarse en vertical). En About va a
+                ancho completo del hueco. */}
             <div
                 aria-hidden={!open}
-                className={`transition-all duration-300 ease-out overflow-hidden ${
-                    open ? "max-h-[12rem] opacity-100" : "max-h-0 opacity-0"
-                }`}
+                className={isInline ? "" : `w-full justify-end ${open ? "flex" : "hidden"}`}
             >
-                <div className={isInline ? "" : "px-[0.625em] pb-[0.625em]"}>
+                <div className={isInline ? "" : "w-[min(22rem,calc(100vw-1.5rem))] shrink-0 px-[0.625em] pb-[0.625em]"}>
                     <iframe
                         ref={iframeRef}
                         title="Spotify"
