@@ -31,7 +31,7 @@
     "items": {
       "juandev-website": {
         "title": "juandev website",
-        "description": "This website is more than just a portfolio—it's a dynamic showcase of my skills and projects, built with React and Vite for optimal performance and modern web development practices."
+        "description": "This website is more than just a portfolio: it's a dynamic showcase of my skills and projects, built with React and Vite for optimal performance and modern web development practices."
       },
       "unabase": {
         "title": "VxPro unabase",
@@ -57,9 +57,9 @@
         ]
       },
       "unabase": {
-        "role": "Full Stack Developer — VxPro Project",
+        "role": "Full Stack Developer · VxPro Project",
         "company": "UNABASE SPA",
-        "location": "Remote — Chilean Multinational",
+        "location": "Remote · Chilean Multinational",
         "bullets": [
           "Development of VxPro, film-industry ERP used by Amazon Studios Mexico, Paramount Colombia and Netflix.",
           "Architecture and development with Nuxt, Express.js and MongoDB.",
@@ -68,7 +68,7 @@
         ]
       },
       "usc-comba": {
-        "role": "Web Development Lead — COMBA I+D Research Group",
+        "role": "Web Development Lead · COMBA I+D Research Group",
         "company": "Universidad Santiago de Cali",
         "location": "Cali, Colombia",
         "bullets": [

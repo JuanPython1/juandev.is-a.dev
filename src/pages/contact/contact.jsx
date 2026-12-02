@@ -43,7 +43,7 @@ export default function Contact() {
                 <hr className="border-red-300/40 dark:border-[#565a6e]/60" />
 
                 <p className="text-red-300 dark:text-red-200 text-[0.7em] tracking-[0.3em] uppercase">
-                    連絡 <span className="opacity-60 tracking-[0.2em]">— links</span>
+                    連絡 <span className="opacity-60 tracking-[0.2em]">· links</span>
                 </p>
 
                 <ul className="flex flex-col">

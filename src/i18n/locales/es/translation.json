@@ -59,9 +59,9 @@
         ]
       },
       "unabase": {
-        "role": "Desarrollador Full Stack — Proyecto VxPro",
+        "role": "Desarrollador Full Stack · Proyecto VxPro",
         "company": "UNABASE SPA",
-        "location": "Remoto — Multinacional Chilena",
+        "location": "Remoto · Multinacional Chilena",
         "bullets": [
           "Desarrollo de VxPro, ERP para cine usado por Amazon Studios México, Paramount Colombia y Netflix.",
           "Arquitectura y desarrollo con Nuxt, Express.js y MongoDB.",
@@ -70,7 +70,7 @@
         ]
       },
       "usc-comba": {
-        "role": "Líder de Desarrollo Web — Semillero COMBA I+D",
+        "role": "Líder de Desarrollo Web · Semillero COMBA I+D",
         "company": "Universidad Santiago de Cali",
         "location": "Cali, Colombia",
         "bullets": [
