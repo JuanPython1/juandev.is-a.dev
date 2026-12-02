@@ -13,7 +13,7 @@ import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./Spotif
  */
 export default function SpotifyDock() {
     const { t } = useTranslation();
-    const { active, expanded, inline, initialRect, layerRef, minimize, expand, deactivate, markPlayed } =
+    const { active, expanded, inline, initialRect, layerRef, minimize, expand, toggle, deactivate, markPlayed } =
         useSpotifyPlayer();
     const iframeRef = useRef(null);
 
@@ -55,7 +55,7 @@ export default function SpotifyDock() {
             className={`fixed z-40 overflow-hidden transition-none [font-size:var(--zoom-scale)] ${
                 isInline
                     ? `rounded-[0.5em] spotify-inline-enter${SPOTIFY_ANCHOR_OK ? " spotify-layer-anchored" : ""}`
-                    : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] right-3 md:bottom-6 md:right-6 spotify-dock-enter"
+                    : "surface-panel nav-bar rounded-[0.75em] w-[min(22rem,calc(100vw-1.5rem))] bottom-[4.75rem] left-0 right-0 mx-auto md:left-auto md:right-6 md:bottom-6 md:mx-0 spotify-dock-enter"
             }`}
             style={
                 isInline && !SPOTIFY_ANCHOR_OK && initialRect
@@ -63,15 +63,23 @@ export default function SpotifyDock() {
                     : undefined
             }
         >
-            {/* Cabecera solo en modo dock; en About se ve solo el embed */}
-            <div className={`${isInline ? "hidden" : "flex"} items-center gap-[0.5em] px-[0.875em] py-[0.5em]`}>
+            {/* Cabecera solo en modo dock; en About se ve solo el embed.
+                Toda la barra es tocable para expandir/minimizar (en mobile
+                es el gesto principal); los botones no propagan el toque. */}
+            <div
+                onClick={toggle}
+                className={`${isInline ? "hidden" : "flex"} items-center gap-[0.5em] px-[0.875em] py-[0.5em] cursor-pointer select-none`}
+            >
                 <Music size="1em" className="shrink-0 text-cream" aria-hidden="true" />
                 <p className="flex-1 truncate text-cream text-[0.75em] font-bold">
                     {t("player.title")}
                 </p>
                 <button
                     type="button"
-                    onClick={expanded ? minimize : expand}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        (expanded ? minimize : expand)();
+                    }}
                     aria-label={expanded ? t("player.minimize") : t("player.expand")}
                     title={expanded ? t("player.minimize") : t("player.expand")}
                     className="icon-brick-toggle rounded-[0.375em] p-[0.25em] transition-colors"
@@ -80,7 +88,10 @@ export default function SpotifyDock() {
                 </button>
                 <button
                     type="button"
-                    onClick={deactivate}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        deactivate();
+                    }}
                     aria-label={t("player.close")}
                     title={t("player.close")}
                     className="icon-brick-toggle rounded-[0.375em] p-[0.25em] transition-colors"
