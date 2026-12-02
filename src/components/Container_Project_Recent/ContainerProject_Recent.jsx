@@ -250,7 +250,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "surface-panel rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
+                        "surface-panel rounded-[0.375em] border border-red-300/25 dark:border-red-200/40 p-[1em] sm:p-[1.25em] flex flex-col sm:flex-row gap-[1em] sm:gap-[1.25em] w-full h-auto"
                     )}
                 >
                     <button
@@ -258,13 +258,13 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border-[0.09375em] border-red-300 dark:border-red-200"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border border-red-300/30 dark:border-red-200/40"
                     >
                         <img
                             src={imageSrc}
                             alt={t(`projects.items.${activeProject.id}.title`)}
                             className={cn(
-                                "w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.06]",
+                                "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
                                 fade && "opacity-0"
                             )}
                         />
@@ -272,7 +272,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             aria-hidden="true"
                             className="absolute inset-0 pointer-events-none bg-scanlines"
                         />
-                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-zinc-800/80 dark:bg-zinc-500/70 text-zinc-100 text-[0.65em] tracking-[0.15em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
+                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-zinc-800/80 dark:bg-zinc-500/70 text-zinc-100 text-[0.6em] tracking-[0.2em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
                             {String(selectedIndex + 1).padStart(2, "0")}
                             <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
                         </span>
@@ -297,6 +297,9 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 "flex flex-col gap-[0.5em] transition-opacity duration-300",
                                 fade && "opacity-0"
                             )}>
+                                <p className="text-[0.65em] uppercase tracking-[0.25em] text-cream/60 dark:text-red-200">
+                                    {String(selectedIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                                </p>
                                 <h3
                                     className="font_juan_title_projects text-[1em] truncate"
                                     title={t(`projects.items.${activeProject.id}.title`)}
@@ -376,20 +379,20 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 onClick={() => goTo(index)}
                                 aria-current={index === selectedIndex ? "true" : undefined}
                                 className={cn(
-                                    "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.5em] border-[0.09375em] border-red-300 dark:border-red-200 font_juan_title_projects leading-snug transition-colors duration-300",
+                                    "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.375em] border border-red-300/30 dark:border-red-200/40 font_juan_title_projects leading-snug transition-colors duration-300",
                                     index === selectedIndex
                                         ? "bg-brick dark:bg-red-300"
                                         : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
                                 )}
                             >
-                                <span className="text-[0.7em] tracking-[0.15em] opacity-70">
+                                <span className="text-[0.65em] tracking-[0.2em] opacity-70">
                                     {String(index + 1).padStart(2, "0")}
                                 </span>
-                                <span className="text-[0.8em]">{t(`projects.items.${project.id}.title`)}</span>
+                                <span className="text-[0.8em] tracking-[0.02em]">{t(`projects.items.${project.id}.title`)}</span>
                                 {index === selectedIndex && autoPlay && !isLightboxOpen && pendingIndex === null && (
                                     <span
                                         aria-hidden="true"
-                                        className="absolute left-0 bottom-0 h-[0.1875em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
+                                        className="absolute left-0 bottom-0 h-[0.125em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
                                         style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
                                     />
                                 )}
@@ -429,7 +432,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         className="flex flex-col items-center gap-[1.5em] w-full max-w-[min(90vw,81vh,90em)] my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="w-full aspect-[1.62] rounded-[0.5em] overflow-hidden">
+                        <div className="w-full aspect-[1.62] rounded-[0.375em] overflow-hidden border border-red-300/25 dark:border-red-200/30">
                             <img
                                 src={imageSrc}
                                 alt={t(`projects.items.${activeProject.id}.title`)}
@@ -437,7 +440,10 @@ const ContainerProject_Recent = ({ Projects }) => {
                             />
                         </div>
                         <div className="flex flex-col items-center text-center gap-[1em]">
-                            <h2 className="project-lightbox-title font_juan_title_projects text-[1.5em]">
+                            <p className="text-[0.65em] uppercase tracking-[0.25em] text-cream/60 dark:text-red-200">
+                                {String(selectedIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                            </p>
+                            <h2 className="project-lightbox-title font_juan_title_projects text-[1.25em]">
                                 {t(`projects.items.${activeProject.id}.title`)}
                             </h2>
                             <p className="project-lightbox-desc text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">
