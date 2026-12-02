@@ -66,14 +66,14 @@ export function SpotifyPlayerProvider({ children }) {
     // El iframe NO se mueve en el DOM: no se pausa ni se reinicia.
     // El dock solo aparece si la canción está sonando; si no, el layer
     // se oculta (el embed de About se recrea al volver, en pausa).
-    // En mobile el dock llega minimizado (solo la barra) para no tapar
-    // la pantalla; en desktop llega expandido como antes.
+    // El estado expandido/minimizado se persiste: si lo dejaste colapsado,
+    // vuelve colapsado. El valor inicial (expandido en desktop, píldora en
+    // mobile) solo aplica la primera vez.
     const exitInline = useCallback(() => {
         setInline(false);
         setInitialRect(null);
         if (playedRef.current) {
             setActive(true);
-            setExpanded(isDesktopDock);
         } else {
             setActive(false);
             setExpanded(false);
