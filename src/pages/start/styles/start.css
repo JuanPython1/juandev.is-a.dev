@@ -123,3 +123,63 @@
     opacity: 1;
   }
 }
+
+/* Cabecera fija del hero: título + subtítulo a la izquierda,
+   reloj a la derecha. Sin animaciones ni overlays. */
+.site-topbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1em;
+}
+
+.site-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  text-align: left;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "Iosevka Nerd Font", sans-serif;
+  font-weight: 700;
+  font-size: 1.4em;
+  letter-spacing: 0.02em;
+  color: blanchedalmond;
+}
+
+.site-sub {
+  margin: 0;
+  font-family: "Iosevka Nerd Font", sans-serif;
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+  color: rgb(255 235 205 / 0.75);
+}
+
+.site-clock {
+  flex-shrink: 0;
+  opacity: 0.85;
+  padding-top: 0.2em;
+}
+
+.site-intro {
+  margin: 0;
+  font-family: "Iosevka Nerd Font", sans-serif;
+  font-size: 0.85em;
+  line-height: 1.9;
+  text-align: left;
+  color: rgb(255 235 205 / 0.85);
+}
+
+html.dark .site-title {
+  color: #1f2335;
+}
+
+html.dark .site-sub,
+html.dark .site-intro {
+  color: rgb(31 35 53 / 0.8);
+}

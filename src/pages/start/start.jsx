@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
@@ -18,7 +18,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Start() {
     const { t } = useTranslation();
-    const greetingWords = t('start.greeting').split(' ');
     const pageRef = useRef(null);
 
     useLayoutEffect(() => {
@@ -73,29 +72,23 @@ export default function Start() {
             {/* Contenedor editorial: reloj, hero, divisores y secciones unidos */}
             <div className="max-w-[40em] mx-auto zoom-scale-root">
 
-            <div className="flex justify-start max-w-[40em] mx-auto px-[3em] md:px-[2em] pt-[0.75em] zoom-scale-root text-cream">
-                <Ascii piece={digitalClock} label={t('start.clockLabel')} className="ascii-art" style={{ fontSize: "0.45em" }} />
-            </div>
+            <section className="hero relative flex flex-col gap-[1em] min-w-3 max-w-[40em] pt-[1em] pb-[1.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
 
-            <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] pt-[0.5em] pb-[2em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
-
-                <div className="absolute flex justify-center items-center w-full h-full top-0 left-0">
-                    <h1 className="font_juan_tittle_IngJuan title-animation">
-                        {greetingWords.map((word, index) => (
-                            <Fragment key={index}>
-                                {index > 0 && ' '}
-                                <span className="title-word" style={{ '--i': index }}>{word}</span>
-                            </Fragment>
-                        ))}
-                    </h1>
+                <div className="site-topbar">
+                    <div className="site-head">
+                        <h1 className="site-title">juandev site</h1>
+                        <p className="site-sub">{t('start.tagline')}</p>
+                    </div>
+                    <div className="site-clock text-cream">
+                        <Ascii piece={digitalClock} label={t('start.clockLabel')} className="ascii-art" style={{ fontSize: "0.32em" }} />
+                    </div>
                 </div>
 
-                <div className="flex flex-col gap-[3em] mt-[1.5em] items-center justify-center content-animation">
-                    <p className="font_juan_intro philosophy-block py-[1.25em] px-[0.5em]">
-                        {`"${t('start.intro')}"`}
-                    </p>
-                    <HeroScene />
-                </div>
+                <HeroScene />
+
+                <p className="site-intro">
+                    {t('start.intro')}
+                </p>
 
                 <button
                     type="button"
