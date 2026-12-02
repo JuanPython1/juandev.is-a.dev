@@ -110,7 +110,7 @@ export default function Start() {
             <SectionDivider index={1} />
 
             <section className="reveal section-blur max-w-[40em] zoom-scale-root">
-                <h2 className="text-center font_juan_tittle">{t('experience.sectionTitle')}</h2>
+                <h2 className="w-full text-left font_juan_tittle">{t('experience.sectionTitle')}</h2>
                 <WorkExperience />
             </section>
 
