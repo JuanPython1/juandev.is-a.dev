@@ -23,6 +23,13 @@ export function SpotifyPlayerProvider({ children }) {
     const [initialRect, setInitialRect] = useState(null);
     // Ref al div fijo del player: el placeholder escribe left/top/width aquí
     const layerRef = useRef(null);
+    // true desde que el usuario toca el player (el iframe toma el foco).
+    // Es ref (no estado) para leerlo sin cierres obsoletos al desmontar.
+    const playedRef = useRef(false);
+
+    const markPlayed = useCallback(() => {
+        playedRef.current = true;
+    }, []);
 
     const activate = useCallback(() => {
         setActive(true);
@@ -37,6 +44,7 @@ export function SpotifyPlayerProvider({ children }) {
     }, []);
     const deactivate = useCallback(() => {
         // Cerrar sí detiene la música: desmonta el iframe
+        playedRef.current = false;
         setActive(false);
         setExpanded(false);
     }, []);
@@ -49,11 +57,18 @@ export function SpotifyPlayerProvider({ children }) {
 
     // Al salir de About el player vuela al dock solo con CSS.
     // El iframe NO se mueve en el DOM: no se pausa ni se reinicia.
+    // El dock solo aparece si la canción está sonando; si no, el layer
+    // se oculta (el embed de About se recrea al volver, en pausa).
     const exitInline = useCallback(() => {
         setInline(false);
         setInitialRect(null);
-        setActive(true);
-        setExpanded(true);
+        if (playedRef.current) {
+            setActive(true);
+            setExpanded(true);
+        } else {
+            setActive(false);
+            setExpanded(false);
+        }
     }, []);
 
     const value = useMemo(
@@ -68,10 +83,11 @@ export function SpotifyPlayerProvider({ children }) {
             minimize,
             toggle,
             deactivate,
+            markPlayed,
             enterInline,
             exitInline,
         }),
-        [active, expanded, inline, initialRect, activate, expand, minimize, toggle, deactivate, enterInline, exitInline]
+        [active, expanded, inline, initialRect, activate, expand, minimize, toggle, deactivate, markPlayed, enterInline, exitInline]
     );
 
     return (

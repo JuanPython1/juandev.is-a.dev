@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ChevronDown, ChevronUp, Music, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./SpotifyPlayerContext";
@@ -6,15 +6,29 @@ import { SPOTIFY_ANCHOR_OK, SPOTIFY_TRACK_SRC, useSpotifyPlayer } from "./Spotif
 /**
  * ÚNICO iframe de Spotify en toda la app. Vive fijo aquí, en el Layout,
  * y jamás se desmonta ni se mueve en el DOM al cambiar de ruta:
- * en About se dibuja encima del hueco (posición escrita directo al DOM
- * en cada frame, por eso acompaña al scroll sin retraso) y fuera de About
+ * en About se dibuja encima del hueco (anclaje nativo CSS o seguimiento
+ * directo al DOM, por eso acompaña al scroll sin retraso) y fuera de About
  * vuela al dock abajo-derecha solo con CSS. La canción no se pausa
  * ni se reinicia en segundo plano.
  */
 export default function SpotifyDock() {
     const { t } = useTranslation();
-    const { active, expanded, inline, initialRect, layerRef, minimize, expand, deactivate } =
+    const { active, expanded, inline, initialRect, layerRef, minimize, expand, deactivate, markPlayed } =
         useSpotifyPlayer();
+    const iframeRef = useRef(null);
+
+    // El embed no expone su estado: si el usuario lo toca, el iframe toma
+    // el foco (blur en la ventana) y lo damos por sonando para mostrar
+    // el dock al cambiar de página.
+    useEffect(() => {
+        const onBlur = () => {
+            if (iframeRef.current && document.activeElement === iframeRef.current) {
+                markPlayed();
+            }
+        };
+        window.addEventListener("blur", onBlur);
+        return () => window.removeEventListener("blur", onBlur);
+    }, [markPlayed]);
 
     // Al volver al dock, limpiar los left/top/width escritos durante inline
     // para que manden las clases de posición del dock.
@@ -84,6 +98,7 @@ export default function SpotifyDock() {
             >
                 <div className={isInline ? "" : "px-[0.625em] pb-[0.625em]"}>
                     <iframe
+                        ref={iframeRef}
                         title="Spotify"
                         src={SPOTIFY_TRACK_SRC}
                         width="100%"

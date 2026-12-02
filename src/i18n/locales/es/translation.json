@@ -122,7 +122,7 @@
   "musicTitle": "En repeat",
     "musicButton": "Reproducir mi track",
     "musicPlaying": "Sonando en el dock",
-    "musicHint": "Queda anclado y sigue sonando aunque cambies de página.",
+    "musicHint": "Si está sonando, queda anclado y sigue aunque cambies de página.",
     "outside": [
       "Pixel art",
       "LoL"

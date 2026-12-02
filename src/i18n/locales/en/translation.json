@@ -122,7 +122,7 @@
   "musicTitle": "On repeat",
     "musicButton": "Play my track",
     "musicPlaying": "Playing in the dock",
-    "musicHint": "It stays pinned and keeps playing even if you change pages.",
+    "musicHint": "If it's playing, it stays pinned and keeps going even if you change pages.",
     "outside": [
       "Pixel art",
       "LoL"
