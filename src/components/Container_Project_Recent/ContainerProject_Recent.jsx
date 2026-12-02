@@ -297,7 +297,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 "flex flex-col gap-[0.5em] transition-opacity duration-300",
                                 fade && "opacity-0"
                             )}>
-                                <p className="text-[0.65em] uppercase tracking-[0.25em] text-cream/60 dark:text-red-200">
+                                <p className="text-[0.65em] uppercase tracking-[0.25em] text-red-300 dark:text-red-200">
                                     {String(selectedIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                                 </p>
                                 <h3
@@ -423,7 +423,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(false)}
                         aria-label={t("projects.closeFullscreen")}
                         title={t("projects.closeFullscreen")}
-                        className="fixed top-[1.5em] right-[1.5em] flex items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.5em] bg-brick hover:bg-red-400 dark:bg-red-300 dark:hover:bg-red-400 text-cream"
+                        className="fixed top-[1.5em] right-[1.5em] flex items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.375em] bg-charcoal/60 dark:bg-brick/70 backdrop-blur border border-cream/25 text-cream transition-colors hover:bg-brick dark:hover:bg-red-400"
                     >
                         <MdClose size="1.25em" />
                     </button>
@@ -440,7 +440,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             />
                         </div>
                         <div className="flex flex-col items-center text-center gap-[1em]">
-                            <p className="text-[0.65em] uppercase tracking-[0.25em] text-cream/60 dark:text-red-200">
+                            <p className="text-[0.65em] uppercase tracking-[0.25em] text-red-300 dark:text-red-200">
                                 {String(selectedIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                             </p>
                             <h2 className="project-lightbox-title font_juan_title_projects text-[1.25em]">

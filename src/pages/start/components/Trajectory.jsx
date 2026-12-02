@@ -115,7 +115,7 @@ export default function Trajectory() {
             {/* Línea vertical: rail izquierdo en móvil, centrada en desktop */}
             <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-[1.375em] md:left-1/2 w-[0.1875em] -translate-x-1/2 rounded-full bg-zinc-500/60 dark:bg-[#9aa0b8]/80"
+                className="absolute top-0 bottom-0 left-[1.375em] md:left-1/2 w-px -translate-x-1/2 rounded-full bg-zinc-500/60 dark:bg-[#9aa0b8]/80"
             />
 
             {/* Flecha original que recorre la línea con el scroll (crema → tomate) */}
@@ -142,7 +142,7 @@ export default function Trajectory() {
                         }`}
                     >
                         <article
-                            className={`surface-panel rounded-[0.5em] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
+                            className={`surface-panel rounded-[0.375em] border border-red-300/25 dark:border-red-200/40 p-[1.25em] flex flex-col gap-[0.75em] text-center ${
                                 left ? "md:items-end md:text-right" : "md:items-start md:text-left"
                             }`}
                         >
