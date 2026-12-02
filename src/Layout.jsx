@@ -2,6 +2,8 @@ import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
 import AsciiBackground from '@/components/asciiBackground/AsciiBackground'
 import SideRays from '@/components/reactbits/SideRays/SideRays'
+import SpotifyDock from '@/components/spotify/SpotifyDock'
+import { SpotifyPlayerProvider } from '@/components/spotify/SpotifyPlayerContext'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 
 
@@ -16,6 +18,7 @@ export default function Layout() {
                 : 'page-enter';
 
     return (
+        <SpotifyPlayerProvider>
         <div className="flex flex-col min-h-screen surface-panel">
 
             <AsciiBackground />
@@ -43,7 +46,10 @@ export default function Layout() {
 
             <ScrollRestoration />
 
+            <SpotifyDock />
+
         </div>
+        </SpotifyPlayerProvider>
 
     )
 }

@@ -120,6 +120,9 @@
     "stack": "Nuxt, React, Express, Go, PostgreSQL, MongoDB y Docker. Uso Claude Code y Opencode para orquestar lo repetitivo con DevOps y salir a producción más rápido.",
     "outsideTitle": "Fuera del código",
   "musicTitle": "En repeat",
+    "musicButton": "Reproducir mi track",
+    "musicPlaying": "Sonando en el dock",
+    "musicHint": "Queda anclado y sigue sonando aunque cambies de página.",
     "outside": [
       "Pixel art",
       "LoL"
@@ -153,5 +156,11 @@
   },
   "footer": {
     "copyright": "©{{year}} juandev"
+  },
+  "player": {
+    "title": "En repeat",
+    "minimize": "Minimizar",
+    "expand": "Expandir",
+    "close": "Cerrar y detener"
   }
 }

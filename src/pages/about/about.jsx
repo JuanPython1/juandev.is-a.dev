@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import SpotifyInline from "@/components/spotify/SpotifyInline";
 
 export default function About() {
     const { t } = useTranslation();
@@ -46,16 +47,10 @@ export default function About() {
 
                 <div className="flex flex-col gap-[0.35em]">
                     <h2 className="text-cream text-[1em] font-bold">{t("about.musicTitle")}</h2>
-                    <iframe
-                        title="Spotify"
-                        src="https://open.spotify.com/embed/track/5Th66m2GLWVgsVb8pvcR3W?utm_source=generator&theme=0"
-                        width="100%"
-                        height="152"
-                        frameBorder="0"
-                        loading="lazy"
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        style={{ borderRadius: "0.5em" }}
-                    />
+                    <SpotifyInline />
+                    <p className="text-red-100 dark:text-red-100 text-[0.75em] leading-snug">
+                        {t("about.musicHint")}
+                    </p>
                 </div>
 
                 <p className="text-[0.85em] text-red-100 dark:text-red-100">
