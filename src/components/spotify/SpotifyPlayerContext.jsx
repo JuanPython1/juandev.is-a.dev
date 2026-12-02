@@ -12,9 +12,16 @@ export const SPOTIFY_ANCHOR_OK =
 
 const SpotifyPlayerContext = createContext(null);
 
+// En mobile (menos de 768px) el dock nace minimizado: solo la barra
+// de título, para no tapar el contenido. En desktop nace expandido.
+const isDesktopDock =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(min-width: 768px)").matches;
+
 export function SpotifyPlayerProvider({ children }) {
     const [active, setActive] = useState(false);
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(isDesktopDock);
     // true mientras el placeholder de About está visible
     const [inline, setInline] = useState(false);
     // Posición inicial del hueco: solo se usa en el primer render del layer.
@@ -59,12 +66,14 @@ export function SpotifyPlayerProvider({ children }) {
     // El iframe NO se mueve en el DOM: no se pausa ni se reinicia.
     // El dock solo aparece si la canción está sonando; si no, el layer
     // se oculta (el embed de About se recrea al volver, en pausa).
+    // En mobile el dock llega minimizado (solo la barra) para no tapar
+    // la pantalla; en desktop llega expandido como antes.
     const exitInline = useCallback(() => {
         setInline(false);
         setInitialRect(null);
         if (playedRef.current) {
             setActive(true);
-            setExpanded(true);
+            setExpanded(isDesktopDock);
         } else {
             setActive(false);
             setExpanded(false);
