@@ -117,8 +117,31 @@ export default function Start() {
             <SectionDivider index={2} />
 
             <section className="reveal section-blur max-w-[40em] zoom-scale-root">
-                <h2 className="text-center font_juan_tittle">{t('start.trajectoryTitle')}</h2>
+                <h2 className="w-full text-left font_juan_tittle">{t('start.trajectoryTitle')}</h2>
                 <Trajectory />
+            </section>
+
+            <SectionDivider index={3} />
+
+            <section className="reveal section-blur max-w-[40em] zoom-scale-root">
+                <h2 className="w-full text-left font_juan_tittle">{t('contact.socialsTitle')}</h2>
+                <ul className="socials-list">
+                    <li>
+                        <a className="site-link" href={`mailto:${t('contact.email.value')}`}>
+                            {t('contact.email.label').toLowerCase()}: {t('contact.email.value')}
+                        </a>
+                    </li>
+                    <li>
+                        <a className="site-link" href={`https://github.com/${t('contact.github.value').replace('@', '')}`} target="_blank" rel="noreferrer">
+                            {t('contact.github.label').toLowerCase()}: {t('contact.github.value')}
+                        </a>
+                    </li>
+                    <li>
+                        <a className="site-link" href={`https://www.linkedin.com/in/${t('contact.linkedin.value').replace('@', '')}`} target="_blank" rel="noreferrer">
+                            {t('contact.linkedin.label').toLowerCase()}: {t('contact.linkedin.value')}
+                        </a>
+                    </li>
+                </ul>
             </section>
 
             <div className="flex justify-center pt-[3em] pb-[3em]">
