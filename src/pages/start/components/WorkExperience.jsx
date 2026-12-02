@@ -56,10 +56,10 @@ export default function WorkExperience() {
                     return (
                         <article
                             key={exp.id}
-                            className="relative flex flex-col surface-panel frame-red rounded-[0.5em] p-[1.25em]"
+                            className="relative flex flex-col surface-panel rounded-[0.5em] p-[1.25em]"
                         >
                             {exp.current && (
-                                <span className="absolute -top-[0.75em] right-[1.5em] flex items-center gap-[0.375em] px-[0.75em] py-[0.25em] rounded-full surface-panel frame-red text-cream text-[0.75em]">
+                                <span className="absolute -top-[0.75em] right-[1.5em] flex items-center gap-[0.375em] px-[0.75em] py-[0.25em] rounded-full surface-panel text-cream text-[0.75em]">
                                     <span className="w-[0.5em] h-[0.5em] rounded-full bg-red-400 animate-pulse" />
                                     {t("experience.current")}
                                 </span>
@@ -113,7 +113,7 @@ export default function WorkExperience() {
                 onClose={() => setSelectedId(null)}
             >
                 {selected && (
-                    <div className="surface-panel frame-red rounded-[0.5em] p-[1.5em] flex flex-col gap-[1em] w-[min(94vw,46rem)] max-h-[min(96dvh,60rem)] overflow-y-auto">
+                    <div className="surface-panel rounded-[0.5em] p-[1.5em] flex flex-col gap-[1em] w-[min(94vw,46rem)] max-h-[min(96dvh,60rem)] overflow-y-auto">
                         <div className="flex items-start gap-[0.75em]">
                             <span className="flex shrink-0 items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.5em] bg-brick dark:bg-red-300 text-cream">
                                 {(() => {

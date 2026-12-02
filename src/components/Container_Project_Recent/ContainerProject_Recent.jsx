@@ -240,7 +240,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "surface-panel frame-red rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
+                        "surface-panel rounded-[0.5em] p-[0.75em] flex flex-col sm:flex-row gap-[0.75em] w-full h-auto"
                     )}
                 >
                     <button
@@ -419,7 +419,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         className="flex flex-col items-center gap-[1.5em] w-full max-w-[min(90vw,81vh,90em)] my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="w-full aspect-[1.62] frame-red rounded-[0.5em] overflow-hidden">
+                        <div className="w-full aspect-[1.62] rounded-[0.5em] overflow-hidden">
                             <img
                                 src={imageSrc}
                                 alt={t(`projects.items.${activeProject.id}.title`)}
