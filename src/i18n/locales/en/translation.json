@@ -2,7 +2,9 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "scrollNext": "Scroll again to continue",
+    "scrollPrev": "Scroll again to go back"
   },
   "language": {
     "toggle": "Change language"

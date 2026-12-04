@@ -2,7 +2,9 @@
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "scrollNext": "Desliza de nuevo para continuar",
+    "scrollPrev": "Desliza de nuevo para volver"
   },
   "language": {
     "toggle": "Cambiar idioma"

@@ -1,5 +1,5 @@
-import { BookUser, TentTree, UserSearch } from 'lucide-react';
-import { useCallback, useEffect, useRef } from 'react';
+import { BookUser, Hand, TentTree, UserSearch } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,51 @@ const links = [
 // Tamaño de la caja del botón de icono (padding + icono)
 const BUTTON_SIZE = 2.25;
 
+const EDGE_COOLDOWN_MS = 1500;
+const EDGE_DELTA_THRESHOLD = 30;
+const EDGE_ACCUM_RESET_MS = 280;
+const IS_MAC_DESKTOP = typeof navigator !== 'undefined'
+    && /Macintosh/.test(navigator.userAgent)
+    && (navigator.maxTouchPoints ?? 0) === 0;
+// En Mac el trackpad emite deltas pequeños y continuos; el mouse emite saltos grandes.
+const isMouseLikeWheel = (e) => !IS_MAC_DESKTOP || Math.abs(e.deltaY) >= 50 || e.deltaMode === 1;
+
+function ScrollEdgeHint({ dir }) {
+    const { t } = useTranslation();
+    if (!dir) return null;
+    const isDown = dir === 'down';
+    return (
+        <div
+            className={cn(
+                'fixed left-1/2 -translate-x-1/2 z-10 pointer-events-none',
+                'flex items-center gap-[0.75em] px-[1em] py-[0.7em]',
+                'rounded-[0.85em] border border-red-300/40 dark:border-red-200/25',
+                'bg-charcoal/92 dark:bg-brick/92 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]',
+                'max-w-[calc(100vw-2rem)]',
+                isDown
+                    ? 'bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+6.5rem))] md:bottom-[2.5rem] motion-safe:animate-[scroll-hint-in-up_0.28s_ease-out]'
+                    : 'top-[max(1.25rem,env(safe-area-inset-top)+1.25rem)] md:top-[2rem] motion-safe:animate-[scroll-hint-in-down_0.28s_ease-out]'
+            )}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            <span
+                className={cn(
+                    'shrink-0 text-red-200 dark:text-red-100 motion-reduce:animate-none',
+                    isDown ? 'motion-safe:animate-[scroll-hand-down_1.1s_ease-in-out_infinite]' : 'motion-safe:animate-[scroll-hand-up_1.1s_ease-in-out_infinite]'
+                )}
+                aria-hidden="true"
+            >
+                <Hand size="1.3em" />
+            </span>
+            <p className="text-[0.72em] leading-snug tracking-[0.14em] uppercase text-left font-medium text-cream">
+                {isDown ? t('nav.scrollNext') : t('nav.scrollPrev')}
+            </p>
+        </div>
+    );
+}
+
 export default function Nav() {
     const { t } = useTranslation();
     const location = useLocation();
@@ -22,7 +67,24 @@ export default function Nav() {
     const navRef = useRef(null);
     const lastNavigate = useRef(0);
     const lastEdgeNavigate = useRef(0);
+    const edgeArmRef = useRef(null);
+    const edgeAccumRef = useRef(0);
+    const edgeAccumDirRef = useRef(null);
+    const edgeAccumTimerRef = useRef(null);
+    const edgeGestureLockedRef = useRef(false);
+    const touchStartYRef = useRef(null);
+    const touchStartXRef = useRef(null);
+    const [edgeHint, setEdgeHint] = useState(null);
     const activeIndex = links.findIndex(link => link.to === location.pathname);
+
+    const clearEdgeArm = useCallback(() => {
+        edgeArmRef.current = null;
+        edgeAccumRef.current = 0;
+        edgeAccumDirRef.current = null;
+        edgeGestureLockedRef.current = false;
+        clearTimeout(edgeAccumTimerRef.current);
+        setEdgeHint(null);
+    }, []);
 
     const handleWheel = useCallback((e) => {
         if (Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
@@ -47,38 +109,194 @@ export default function Nav() {
         return () => window.removeEventListener('wheel', handleWheel);
     }, [handleWheel]);
 
-    // Navegación por bordes de scroll vertical: si se sigue bajando en el
-    // final de la página va a la siguiente ruta; si se sigue subiendo en el
-    // inicio, vuelve a la anterior. Con cooldown para no saltar de más.
-    const handleEdgeWheel = useCallback((e) => {
-        if (Math.abs(e.deltaY) < Math.abs(e.deltaX) * 1.5) return;
+    // Navegación por bordes de scroll vertical en 2 pasos:
+    // 1) primer gesto de overscroll al límite muestra un aviso;
+    // 2) segundo gesto de overscroll al límite navega a la vista siguiente/anterior.
+    // Se usa acumulación de delta para que funcione bien con trackpad (inercia/rubber-band).
+    const attemptEdgeNavigate = useCallback((dir) => {
         if (document.querySelector('dialog[open]')) return;
-
-        const now = Date.now();
-        if (now - lastEdgeNavigate.current < 1500) return;
 
         const doc = document.documentElement;
         const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 48;
         const atTop = window.scrollY <= 48;
-        const currentIndex = links.findIndex(link => link.to === location.pathname);
-
-        if (e.deltaY > 0 && atBottom && currentIndex !== -1 && currentIndex < links.length - 1) {
-            lastEdgeNavigate.current = now;
-            navigate(links[currentIndex + 1].to, { state: { direction: 'forward' } });
-        } else if (e.deltaY < 0 && atTop && currentIndex > 0) {
-            lastEdgeNavigate.current = now;
-            navigate(links[currentIndex - 1].to, { state: { direction: 'back' } });
+        const atEdge = dir === 'down' ? atBottom : atTop;
+        if (!atEdge) {
+            if (edgeArmRef.current?.dir === dir) clearEdgeArm();
+            return;
         }
-    }, [location.pathname, navigate]);
+
+        const currentIndex = links.findIndex(link => link.to === location.pathname);
+        const canMove = dir === 'down'
+            ? currentIndex !== -1 && currentIndex < links.length - 1
+            : currentIndex > 0;
+        if (!canMove) return;
+
+        const now = Date.now();
+        const armed = edgeArmRef.current;
+        const sameDirArmed = armed && armed.dir === dir;
+
+        if (!sameDirArmed) {
+            // Primer intento: armar y mostrar aviso (nunca navegar).
+            if (now - lastEdgeNavigate.current < 400) return;
+            edgeArmRef.current = { dir, ts: now };
+            lastEdgeNavigate.current = now;
+            setEdgeHint({ dir });
+            // Bloquear el gesto actual para no confirmar en el mismo movimiento.
+            edgeGestureLockedRef.current = true;
+            clearTimeout(edgeAccumTimerRef.current);
+            edgeAccumTimerRef.current = setTimeout(() => {
+                edgeAccumRef.current = 0;
+                edgeAccumDirRef.current = null;
+                edgeGestureLockedRef.current = false;
+            }, EDGE_ACCUM_RESET_MS);
+            return;
+        }
+
+        // Segundo intento (gesto separado) en el mismo borde: navegar.
+        clearTimeout(edgeAccumTimerRef.current);
+        edgeAccumRef.current = 0;
+        edgeAccumDirRef.current = null;
+        edgeArmRef.current = null;
+        setEdgeHint(null);
+        lastEdgeNavigate.current = now;
+        navigate(links[currentIndex + (dir === 'down' ? 1 : -1)].to, {
+            state: { direction: dir === 'down' ? 'forward' : 'back' },
+        });
+    }, [clearEdgeArm, location.pathname, navigate]);
+
+    const handleEdgeWheel = useCallback((e) => {
+        if (!isMouseLikeWheel(e)) return;
+        if (Math.abs(e.deltaY) < Math.abs(e.deltaX) * 1.5) return;
+
+        const dir = e.deltaY > 0 ? 'down' : 'up';
+        const now = Date.now();
+
+        if (now - lastEdgeNavigate.current < EDGE_COOLDOWN_MS && !edgeArmRef.current) return;
+
+        // Acumular delta por gesto; al soltar/pausar se reinicia.
+        if (edgeAccumDirRef.current !== dir) {
+            edgeAccumRef.current = 0;
+            edgeAccumDirRef.current = dir;
+            edgeGestureLockedRef.current = false;
+        }
+        edgeAccumRef.current += Math.abs(e.deltaY);
+        clearTimeout(edgeAccumTimerRef.current);
+        edgeAccumTimerRef.current = setTimeout(() => {
+            edgeAccumRef.current = 0;
+            edgeAccumDirRef.current = null;
+            edgeGestureLockedRef.current = false;
+        }, EDGE_ACCUM_RESET_MS);
+
+        // Si este gesto ya disparó un paso (armar/navegar), esperar al siguiente gesto.
+        if (edgeGestureLockedRef.current) return;
+        if (edgeAccumRef.current < EDGE_DELTA_THRESHOLD) return;
+
+        // Umbral alcanzado: consumir este gesto y disparar el paso (armar o navegar).
+        edgeAccumRef.current = 0;
+        edgeGestureLockedRef.current = true;
+        attemptEdgeNavigate(dir);
+    }, [attemptEdgeNavigate]);
 
     useEffect(() => {
         window.addEventListener('wheel', handleEdgeWheel, { passive: true });
         return () => window.removeEventListener('wheel', handleEdgeWheel);
     }, [handleEdgeWheel]);
 
+    // Soporte táctil: mismo comportamiento de 2 pasos al deslizar en los bordes.
+    useEffect(() => {
+        const onTouchStart = (e) => {
+            if (e.touches.length !== 1) return;
+            touchStartYRef.current = e.touches[0].clientY;
+            touchStartXRef.current = e.touches[0].clientX;
+        };
+        const onTouchEnd = (e) => {
+            if (touchStartYRef.current === null) return;
+            const endY = e.changedTouches[0]?.clientY;
+            const endX = e.changedTouches[0]?.clientX;
+            const startY = touchStartYRef.current;
+            const startX = touchStartXRef.current;
+            touchStartYRef.current = null;
+            touchStartXRef.current = null;
+            if (typeof endY !== 'number' || typeof endX !== 'number') return;
+            const deltaY = startY - endY;
+            const deltaX = startX - endX;
+            if (Math.abs(deltaX) > Math.abs(deltaY) * 1.2) return;
+            if (Math.abs(deltaY) < 48) return;
+            const now = Date.now();
+            if (now - lastEdgeNavigate.current < EDGE_COOLDOWN_MS && !edgeArmRef.current) return;
+            attemptEdgeNavigate(deltaY > 0 ? 'down' : 'up');
+        };
+        window.addEventListener('touchstart', onTouchStart, { passive: true });
+        window.addEventListener('touchend', onTouchEnd, { passive: true });
+        return () => {
+            window.removeEventListener('touchstart', onTouchStart);
+            window.removeEventListener('touchend', onTouchEnd);
+        };
+    }, [attemptEdgeNavigate]);
+
+    // Armar aviso al llegar al borde y desarmar al alejarse.
+    useEffect(() => {
+        if (IS_MAC_DESKTOP) return;
+        const onScroll = () => {
+            const doc = document.documentElement;
+            const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 48;
+            const atTop = window.scrollY <= 48;
+            const armed = edgeArmRef.current;
+            const currentIndex = links.findIndex(link => link.to === location.pathname);
+
+            if (armed) {
+                if (armed.dir === 'down' && !atBottom) { clearEdgeArm(); return; }
+                if (armed.dir === 'up' && !atTop) { clearEdgeArm(); return; }
+                return;
+            }
+
+            // Primer toque al borde: mostrar aviso.
+            if (atBottom && currentIndex !== -1 && currentIndex < links.length - 1) {
+                edgeArmRef.current = { dir: 'down', ts: Date.now() };
+                setEdgeHint({ dir: 'down' });
+                // Evita que el mismo gesto que llegó al fondo confirme de inmediato.
+                edgeGestureLockedRef.current = true;
+                clearTimeout(edgeAccumTimerRef.current);
+                edgeAccumTimerRef.current = setTimeout(() => {
+                    edgeAccumRef.current = 0;
+                    edgeAccumDirRef.current = null;
+                    edgeGestureLockedRef.current = false;
+                }, EDGE_ACCUM_RESET_MS);
+            } else if (atTop && currentIndex > 0) {
+                edgeArmRef.current = { dir: 'up', ts: Date.now() };
+                setEdgeHint({ dir: 'up' });
+                edgeGestureLockedRef.current = true;
+                clearTimeout(edgeAccumTimerRef.current);
+                edgeAccumTimerRef.current = setTimeout(() => {
+                    edgeAccumRef.current = 0;
+                    edgeAccumDirRef.current = null;
+                    edgeGestureLockedRef.current = false;
+                }, EDGE_ACCUM_RESET_MS);
+            }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [clearEdgeArm, location.pathname]);
+
+    // Al cambiar de vista, limpiar estado.
+    useEffect(() => {
+        clearEdgeArm();
+    }, [location.pathname, clearEdgeArm]);
+
+    useEffect(() => {
+        return () => clearTimeout(edgeAccumTimerRef.current);
+    }, []);
+
     return (
-        //Componente de Navegacion — dock horizontal abajo en móvil (con safe-area),
-        // rail vertical a la izquierda en PC, centrado y separado del contenido
+        <>
+        <ScrollEdgeHint dir={edgeHint?.dir ?? null} />
+        {/* Componente de Navegacion — dock horizontal abajo en móvil (con safe-area),
+        rail vertical a la izquierda en PC, centrado y separado del contenido */}
         <nav
             ref={navRef}
             className="flex fixed z-10 surface-panel nav-bar rounded-[0.5em] flex-row items-center gap-[0.75em] bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 py-[0.4375em] px-[0.875em] max-w-[calc(100vw-2rem)] [font-size:var(--zoom-scale)] md:flex-col md:bottom-auto md:left-[max(calc(2.5*var(--zoom-scale)),calc((100vw-40*var(--zoom-scale))/2-3*var(--zoom-scale)))] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:gap-[0.625em] md:py-[0.625em] md:px-[0.4375em] md:[font-size:calc(var(--zoom-scale)*0.8)]"
@@ -127,5 +345,6 @@ export default function Nav() {
                 <ButtonThemeMode />
             </div>
         </nav>
+        </>
     );
 }
