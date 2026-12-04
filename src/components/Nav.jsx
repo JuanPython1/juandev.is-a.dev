@@ -17,7 +17,8 @@ const BUTTON_SIZE = 2.25;
 
 const EDGE_COOLDOWN_MS = 1500;
 const EDGE_DELTA_THRESHOLD = 30;
-const EDGE_ACCUM_RESET_MS = 280;
+const EDGE_ACCUM_RESET_MS = 120;
+const EDGE_ARM_MIN_MS = 500;
 const IS_MAC_DESKTOP = typeof navigator !== 'undefined'
     && /Macintosh/.test(navigator.userAgent)
     && (navigator.maxTouchPoints ?? 0) === 0;
@@ -152,7 +153,8 @@ export default function Nav() {
             return;
         }
 
-        // Segundo intento (gesto separado) en el mismo borde: navegar.
+        // Segundo intento: dar tiempo a leer el aviso antes de cambiar de vista.
+        if (now - armed.ts < EDGE_ARM_MIN_MS) return;
         clearTimeout(edgeAccumTimerRef.current);
         edgeAccumRef.current = 0;
         edgeAccumDirRef.current = null;
@@ -173,7 +175,18 @@ export default function Nav() {
 
         if (now - lastEdgeNavigate.current < EDGE_COOLDOWN_MS && !edgeArmRef.current) return;
 
-        // Acumular delta por gesto; al soltar/pausar se reinicia.
+        // Mouse wheel: cada tick es un gesto discreto (1 tick = 1 paso).
+        const isDiscrete = Math.abs(e.deltaY) >= 50 || e.deltaMode === 1;
+        if (isDiscrete) {
+            edgeAccumRef.current = 0;
+            edgeAccumDirRef.current = null;
+            edgeGestureLockedRef.current = false;
+            clearTimeout(edgeAccumTimerRef.current);
+            attemptEdgeNavigate(dir);
+            return;
+        }
+
+        // Trackpad (no-Mac): acumular delta por gesto; al soltar/pausar se reinicia.
         if (edgeAccumDirRef.current !== dir) {
             edgeAccumRef.current = 0;
             edgeAccumDirRef.current = dir;
@@ -286,6 +299,7 @@ export default function Nav() {
     // Al cambiar de vista, limpiar estado.
     useEffect(() => {
         clearEdgeArm();
+        lastEdgeNavigate.current = 0;
     }, [location.pathname, clearEdgeArm]);
 
     useEffect(() => {
