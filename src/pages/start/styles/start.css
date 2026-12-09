@@ -124,10 +124,54 @@
   }
 }
 
-/* La sección de proyectos deja aire arriba al llegar con "Desliza":
-   muestra el divisor 01 y el título completos en vez de cortados. */
+/* Ancla de scroll: deja aire arriba al llegar desde "Desliza" */
 #proyectos {
   scroll-margin-top: 6em;
+}
+
+/* Ritmo editorial entre secciones: aire generoso y una línea sutil
+   (no un separador decorado) para marcar el cambio sin cortar la lectura. */
+.start-sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.start-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  justify-content: center;
+  align-items: stretch;
+  padding: 2.75em 3em;
+}
+
+.start-section + .start-section {
+  border-top: 1px solid rgb(255 235 205 / 0.12);
+}
+
+@media (max-width: 768px) {
+  .start-section {
+    gap: 2em;
+    padding: 2.25em 1.5em;
+  }
+}
+
+.start-cta {
+  display: flex;
+  justify-content: center;
+  padding: 1em 3em 3.5em;
+  border-top: 1px solid rgb(255 235 205 / 0.12);
+}
+
+@media (max-width: 768px) {
+  .start-cta {
+    padding: 1em 1.5em 3em;
+  }
+}
+
+html.dark .start-section + .start-section,
+html.dark .start-cta {
+  border-top-color: rgb(31 35 53 / 0.18);
 }
 
 /* Cabecera fija del hero: título + subtítulo a la izquierda,

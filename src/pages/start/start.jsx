@@ -8,7 +8,6 @@ import { MdArrowForward } from "react-icons/md";
 import { Ascii } from "ascii.rest/react";
 import { digitalClock } from "ascii.rest/pieces";
 import HeroScene from "@/pages/start/components/HeroScene.jsx";
-import SectionDivider from "@/pages/start/components/SectionDivider.jsx";
 import RecentProyectsContainer from "@/pages/start/components/RecentProjectsContainer";
 import WorkExperience from "@/pages/start/components/WorkExperience.jsx";
 import Trajectory from "@/pages/start/components/Trajectory.jsx";
@@ -69,10 +68,10 @@ export default function Start() {
     return (
         <main ref={pageRef} className="start-page flex-grow">
 
-            {/* Contenedor editorial: reloj, hero, divisores y secciones unidos */}
+            {/* Contenedor editorial: reloj, hero y secciones con ritmo uniforme */}
             <div className="max-w-[40em] mx-auto zoom-scale-root">
 
-            <section className="hero relative flex flex-col gap-[1em] min-w-3 max-w-[40em] pt-[1em] pb-[1.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden zoom-scale-root">
+            <section className="hero relative flex flex-col gap-[1em] min-w-3 max-w-[40em] pt-[1em] pb-[2.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden">
 
                 <div className="site-topbar">
                     <div className="site-head">
@@ -101,30 +100,26 @@ export default function Start() {
                 </button>
             </section>
 
-            <SectionDivider index={0} />
+            <div className="start-sections">
+                <section id="proyectos" className="reveal start-section">
+                    <RecentProyectsContainer />
+                </section>
 
-            <section id="proyectos" className="reveal section-blur max-w-[40em] zoom-scale-root">
-                <RecentProyectsContainer />
-            </section>
+                <section className="reveal start-section">
+                    <h2 className="w-full text-left font_juan_tittle">{t('experience.sectionTitle')}</h2>
+                    <WorkExperience />
+                </section>
 
-            <SectionDivider index={1} />
+                <section className="reveal start-section">
+                    <h2 className="w-full text-left font_juan_tittle">{t('start.trajectoryTitle')}</h2>
+                    <Trajectory />
+                </section>
+            </div>
 
-            <section className="reveal section-blur max-w-[40em] zoom-scale-root">
-                <h2 className="w-full text-left font_juan_tittle">{t('experience.sectionTitle')}</h2>
-                <WorkExperience />
-            </section>
-
-            <SectionDivider index={2} />
-
-            <section className="reveal section-blur max-w-[40em] zoom-scale-root">
-                <h2 className="w-full text-left font_juan_tittle">{t('start.trajectoryTitle')}</h2>
-                <Trajectory />
-            </section>
-
-            <div className="flex justify-center pt-[3em] pb-[3em]">
+            <div className="start-cta">
                 <Link
                     to="/about"
-                    className="group flex items-center gap-[0.75em] px-[0.5em] py-[1em] text-cream text-[0.8em] tracking-[0.35em] uppercase underline underline-offset-[0.5em] decoration-1 opacity-80 transition-all duration-300 hover:opacity-100"
+                    className="group inline-flex items-center gap-[0.75em] px-[0.5em] py-[0.75em] text-cream text-[0.8em] tracking-[0.35em] uppercase underline underline-offset-[0.5em] decoration-red-300/60 dark:decoration-red-200/50 opacity-85 transition-all duration-300 hover:opacity-100"
                 >
                     {t('nav.about')}
                     <MdArrowForward size="1.125em" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-[0.375em]" />
