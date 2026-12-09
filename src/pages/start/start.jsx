@@ -119,7 +119,7 @@ export default function Start() {
             <div className="start-cta">
                 <Link
                     to="/about"
-                    className="group inline-flex items-center gap-[0.75em] px-[0.5em] py-[0.75em] text-cream text-[0.8em] tracking-[0.35em] uppercase underline underline-offset-[0.5em] decoration-red-300/60 dark:decoration-red-200/50 opacity-85 transition-all duration-300 hover:opacity-100"
+                    className="group inline-flex items-center gap-[0.75em] px-[0.5em] py-[0.75em] text-cream text-[0.8em] tracking-[0.35em] uppercase underline underline-offset-[0.5em] decoration-red-300/60 dark:decoration-[#c04b4b]/80 opacity-85 transition-all duration-300 hover:opacity-100"
                 >
                     {t('nav.about')}
                     <MdArrowForward size="1.125em" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-[0.375em]" />
