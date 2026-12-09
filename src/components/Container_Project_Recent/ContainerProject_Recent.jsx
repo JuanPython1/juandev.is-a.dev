@@ -255,12 +255,12 @@ const ContainerProject_Recent = ({ Projects }) => {
                             alt={t(`projects.items.${activeProject.id}.title`)}
                             className={cn(
                                 "w-full h-full object-cover transition-[transform,opacity,filter] duration-500 ease-out group-hover:scale-[1.015]",
-                                fade ? "opacity-0 scale-[1.01] blur-[1px]" : "opacity-100 scale-100 blur-0"
+                                fade ? "opacity-0 scale-[1.01]" : "opacity-100 scale-100"
                             )}
                         />
                         <span
                             aria-hidden="true"
-                            className="absolute inset-0 pointer-events-none bg-scanlines opacity-60"
+                            className="absolute inset-0 pointer-events-none bg-scanlines opacity-0"
                         />
                         <span
                             aria-hidden="true"
