@@ -240,7 +240,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "surface-panel rounded-[0.375em] border border-red-300/25 dark:border-red-200/40 p-[1em] sm:p-[1.25em] flex flex-col sm:flex-row gap-[1em] sm:gap-[1.25em] w-full h-auto"
+                        "surface-panel rounded-[0.375em] shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1em] sm:p-[1.25em] flex flex-col sm:flex-row gap-[1em] sm:gap-[1.25em] w-full h-auto"
                     )}
                 >
                     <button
@@ -248,7 +248,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border border-red-300/25 dark:border-red-200/35 bg-charcoal/40"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] bg-charcoal/40 shadow-[inset_0_0_0_1px_rgba(255,235,205,0.06)]"
                     >
                         <img
                             src={imageSrc}
