@@ -541,6 +541,20 @@ img {
   animation-fill-mode: forwards;
 }
 
+/* Indicador de cambio de proyecto: barrido sutil (no spinner típico) */
+@keyframes project-tab-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+.animate-project-tab-sweep {
+  animation: project-tab-sweep 0.52s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* About — philosophy block */
 .philosophy-block {
   @apply border-t-[0.0625em] border-b-[0.0625em] border-red-300 dark:border-red-200;

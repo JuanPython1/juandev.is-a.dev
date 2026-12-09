@@ -3,23 +3,8 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { IoGitBranchOutline } from "react-icons/io5";
 import { MdOutlineArrowOutward, MdOutlineOpenInFull, MdClose, MdArrowBack, MdArrowForward } from "react-icons/md";
-import { Ascii } from "ascii.rest/react";
 import { cn } from "@/lib/utils";
 import ButtonProject from "@components/buttonProject/ButtonProject";
-
-// Un solo spinner de terminal (|/-\), grande y legible sobre la imagen.
-const SPINNER_FRAMES = ["|", "/", "-", "\\"];
-const miniSpinner = {
-    meta: {
-        name: "mini spinner",
-        category: "ui",
-        note: "a single loading spinner",
-        cols: 1,
-        rows: 1,
-        fps: 8,
-    },
-    default: () => (t) => SPINNER_FRAMES[Math.floor(t * 8) % SPINNER_FRAMES.length],
-};
 
 const AUTO_ADVANCE_MS = 8000;
 
@@ -62,19 +47,33 @@ const ContainerProject_Recent = ({ Projects }) => {
         return () => observer.disconnect();
     }, []);
 
+    const transitionTo = (nextIndex) => {
+        if (nextIndex === selectedIndex) return;
+        setFade(true);
+        setPendingIndex(nextIndex);
+        setTimeout(() => {
+            setSelectedIndex(nextIndex);
+        }, 220);
+        setTimeout(() => {
+            setFade(false);
+            setPendingIndex(null);
+        }, 520);
+    };
+
     useEffect(() => {
         if (!autoPlay || isLightboxOpen || total <= 1) return;
 
         const timer = setTimeout(() => {
+            const next = (selectedIndex + 1) % total;
             setFade(true);
-            setPendingIndex((selectedIndex + 1) % total);
+            setPendingIndex(next);
             setTimeout(() => {
-                setSelectedIndex((prev) => (prev + 1) % total);
-            }, 600);
+                setSelectedIndex(next);
+            }, 220);
             setTimeout(() => {
                 setFade(false);
                 setPendingIndex(null);
-            }, 1000);
+            }, 520);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
@@ -233,16 +232,7 @@ const ContainerProject_Recent = ({ Projects }) => {
         setAutoPlay(false);
         setRestartTick((tick) => tick + 1);
         const next = (index + total) % total;
-        if (next === selectedIndex) return;
-        setFade(true);
-        setPendingIndex(next);
-        setTimeout(() => {
-            setSelectedIndex(next);
-        }, 600);
-        setTimeout(() => {
-            setFade(false);
-            setPendingIndex(null);
-        }, 1000);
+        transitionTo(next);
     };
 
     return (
@@ -258,73 +248,51 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border border-red-300/30 dark:border-red-200/40"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] border border-red-300/25 dark:border-red-200/35 bg-charcoal/40"
                     >
                         <img
                             src={imageSrc}
                             alt={t(`projects.items.${activeProject.id}.title`)}
                             className={cn(
-                                "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
-                                fade && "opacity-0"
+                                "w-full h-full object-cover transition-[transform,opacity,filter] duration-500 ease-out group-hover:scale-[1.015]",
+                                fade ? "opacity-0 scale-[1.01] blur-[1px]" : "opacity-100 scale-100 blur-0"
                             )}
                         />
                         <span
                             aria-hidden="true"
-                            className="absolute inset-0 pointer-events-none bg-scanlines"
+                            className="absolute inset-0 pointer-events-none bg-scanlines opacity-60"
                         />
-                        <span className="absolute left-[0.375em] bottom-[0.375em] bg-zinc-800/80 dark:bg-zinc-500/70 text-zinc-100 text-[0.6em] tracking-[0.2em] px-[0.4em] py-[0.1em] rounded-[0.25em]">
-                            {String(selectedIndex + 1).padStart(2, "0")}
-                            <span className="opacity-60">/{String(total).padStart(2, "0")}</span>
-                        </span>
-                        {fade && (
-                            <span className="absolute inset-0 flex items-center justify-center text-cream drop-shadow-[0_0_0.5em_rgb(0_0_0/0.6)]">
-                                <Ascii
-                                    piece={miniSpinner}
-                                    style={{
-                                        fontSize: "2.5em",
-                                        margin: 0,
-                                        lineHeight: 1,
-                                        fontFamily: "ui-monospace, monospace",
-                                    }}
-                                />
-                            </span>
-                        )}
+                        <span
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-gradient-to-t from-charcoal/45 via-transparent to-transparent opacity-70"
+                        />
+                        <span
+                            aria-hidden="true"
+                            className={cn(
+                                "absolute left-0 top-0 h-[2px] bg-red-300/80 dark:bg-red-200/80 transition-[width,opacity] duration-300 ease-out",
+                                fade ? "w-full opacity-100" : "w-0 opacity-0"
+                            )}
+                        />
                     </button>
 
                     <div className="flex flex-col gap-[0.5em] min-w-0 flex-1">
-                        <div className="relative flex flex-col gap-[0.5em]">
+                        <div className="relative flex flex-col gap-[0.6em]">
                             <div className={cn(
-                                "flex flex-col gap-[0.5em] transition-opacity duration-300",
-                                fade && "opacity-0"
+                                "flex flex-col gap-[0.6em] transition-[opacity,transform] duration-400 ease-out",
+                                fade ? "opacity-0 translate-y-[0.2em]" : "opacity-100 translate-y-0"
                             )}>
-                                <p className="text-[0.65em] uppercase tracking-[0.25em] text-red-300 dark:text-red-200">
-                                    {String(selectedIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                                </p>
                                 <h3
-                                    className="font_juan_title_projects text-[1em] truncate"
+                                    className="font_juan_title_projects text-[1.05em] leading-tight truncate pr-[0.25em]"
                                     title={t(`projects.items.${activeProject.id}.title`)}
                                 >
                                     {t(`projects.items.${activeProject.id}.title`)}
                                 </h3>
-                                <div ref={descRef} className="h-[10em] sm:h-[9em] overflow-y-auto pr-[0.5em]">
-                                    <p className="text-red-400 dark:text-red-200 text-[0.8em] leading-relaxed">
+                                <div ref={descRef} className="h-[10.5em] sm:h-[9.5em] overflow-y-auto pr-[0.5em]">
+                                    <p className="text-red-400/90 dark:text-red-200/90 text-[0.82em] leading-[1.75]">
                                         {t(`projects.items.${activeProject.id}.description`)}
                                     </p>
                                 </div>
                             </div>
-                            {fade && (
-                                <span className="absolute inset-0 flex items-center justify-center text-cream">
-                                    <Ascii
-                                        piece={miniSpinner}
-                                        style={{
-                                            fontSize: "2em",
-                                            margin: 0,
-                                            lineHeight: 1,
-                                            fontFamily: "ui-monospace, monospace",
-                                        }}
-                                    />
-                                </span>
-                            )}
                         </div>
                         <div className="flex flex-row items-center justify-between gap-[0.5em] mt-auto">
                             <div className="flex flex-row gap-[0.5em]">
@@ -372,43 +340,43 @@ const ContainerProject_Recent = ({ Projects }) => {
 
                 {total > 1 && (
                     <div className="flex flex-row flex-wrap justify-center gap-[0.5em]">
-                        {Projects.map((project, index) => (
-                            <button
-                                key={project.id}
-                                type="button"
-                                onClick={() => goTo(index)}
-                                aria-current={index === selectedIndex ? "true" : undefined}
-                                className={cn(
-                                    "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.375em] border border-red-300/30 dark:border-red-200/40 font_juan_title_projects leading-snug transition-colors duration-300",
-                                    index === selectedIndex
-                                        ? "bg-brick dark:bg-red-300"
-                                        : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
-                                )}
-                            >
-                                <span className="text-[0.65em] tracking-[0.2em] opacity-70">
-                                    {String(index + 1).padStart(2, "0")}
-                                </span>
-                                <span className="text-[0.8em] tracking-[0.02em]">{t(`projects.items.${project.id}.title`)}</span>
-                                {index === selectedIndex && autoPlay && !isLightboxOpen && pendingIndex === null && (
-                                    <span
-                                        aria-hidden="true"
-                                        className="absolute left-0 bottom-0 h-[0.125em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
-                                        style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
-                                    />
-                                )}
-                                {index === pendingIndex && (
-                                    <Ascii
-                                        piece={miniSpinner}
-                                        style={{
-                                            fontSize: "1em",
-                                            margin: 0,
-                                            lineHeight: 1,
-                                            fontFamily: "ui-monospace, monospace",
-                                        }}
-                                    />
-                                )}
-                            </button>
-                        ))}
+                        {Projects.map((project, index) => {
+                            const isPending = index === pendingIndex;
+                            return (
+                                <button
+                                    key={project.id}
+                                    type="button"
+                                    onClick={() => goTo(index)}
+                                    aria-current={index === selectedIndex ? "true" : undefined}
+                                    className={cn(
+                                        "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.375em] border border-red-300/30 dark:border-red-200/40 font_juan_title_projects leading-snug transition-colors duration-300",
+                                        index === selectedIndex
+                                            ? "bg-brick dark:bg-red-300"
+                                            : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
+                                    )}
+                                >
+                                    <span className="text-[0.65em] tracking-[0.2em] opacity-70">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                    <span className="text-[0.8em] tracking-[0.02em]">{t(`projects.items.${project.id}.title`)}</span>
+                                    {index === selectedIndex && autoPlay && !isLightboxOpen && !isPending && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute left-0 bottom-0 h-[0.125em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
+                                            style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
+                                        />
+                                    )}
+                                    {isPending && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute inset-x-0 bottom-0 h-[0.125em] bg-red-300/25 dark:bg-red-200/25"
+                                        >
+                                            <span className="block h-full w-1/3 bg-red-300/90 dark:bg-red-200/90 animate-project-tab-sweep" />
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
                     </div>
                 )}
             </div>
