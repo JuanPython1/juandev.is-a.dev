@@ -69,7 +69,7 @@ export default function WorkExperience() {
                                 <span className="flex shrink-0 items-center justify-center w-[2em] h-[2em] rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 text-cream">
                                     <Icon size="1em" />
                                 </span>
-                                <p className="text-[0.65em] uppercase tracking-[0.2em] text-red-300 dark:text-red-200 truncate">
+                                <p className="text-[0.65em] uppercase tracking-[0.2em] text-red-300 dark:text-[#c04b4b] truncate">
                                     {exp.period}
                                 </p>
                             </div>
@@ -78,12 +78,12 @@ export default function WorkExperience() {
                                 <h3 className="font_juan_title_projects leading-snug text-balance">
                                     {t(`experience.items.${exp.id}.role`)}
                                 </h3>
-                                <p className="text-red-400 dark:text-red-200 text-[0.875em] font-semibold truncate">
+                                <p className="text-red-400 dark:text-[#c04b4b] text-[0.875em] font-semibold truncate">
                                     {t(`experience.items.${exp.id}.company`)}
                                 </p>
                             </div>
 
-                            <p className="flex items-center gap-[0.5em] mt-[0.5em] text-red-400 dark:text-red-200 text-[0.8em]">
+                            <p className="flex items-center gap-[0.5em] mt-[0.5em] text-red-400 dark:text-[#c04b4b] text-[0.8em]">
                                 <IoLocationOutline size="1em" className="shrink-0 text-cream" />
                                 <span className="truncate">{t(`experience.items.${exp.id}.location`)}</span>
                             </p>
@@ -123,7 +123,7 @@ export default function WorkExperience() {
                                 <h2 id="exp-dialog-title" className="font_juan_title_projects leading-snug">
                                     {t(`experience.items.${selected.id}.role`)}
                                 </h2>
-                                <p className="text-red-400 dark:text-red-200 text-[0.875em] font-semibold">
+                                <p className="text-red-400 dark:text-[#c04b4b] text-[0.875em] font-semibold">
                                     {t(`experience.items.${selected.id}.company`)}
                                 </p>
                             </div>
@@ -140,7 +140,7 @@ export default function WorkExperience() {
                             </form>
                         </div>
 
-                        <div className="flex flex-col gap-[0.25em] text-red-400 dark:text-red-200 text-[0.8em]">
+                        <div className="flex flex-col gap-[0.25em] text-red-400 dark:text-[#c04b4b] text-[0.8em]">
                             <p className="flex items-center gap-[0.5em]">
                                 <IoCalendarOutline size="1em" className="shrink-0 text-cream" />
                                 {selected.period}
@@ -151,10 +151,10 @@ export default function WorkExperience() {
                             </p>
                         </div>
 
-                        <ul className="flex flex-col gap-[0.5em] text-red-400 dark:text-red-200 text-[0.875em] text-left">
+                        <ul className="flex flex-col gap-[0.5em] text-red-400 dark:text-[#c04b4b] text-[0.875em] text-left">
                             {t(`experience.items.${selected.id}.bullets`, { returnObjects: true }).map((bullet, index) => (
                                 <li key={index} className="flex gap-[0.5em]">
-                                    <span aria-hidden="true" className="mt-[0.65em] h-px w-[0.75em] shrink-0 bg-red-300/70 dark:bg-red-200/70" />
+                                    <span aria-hidden="true" className="mt-[0.65em] h-px w-[0.75em] shrink-0 bg-red-300/70 dark:bg-[#c04b4b]/70" />
                                     <span>{bullet}</span>
                                 </li>
                             ))}
@@ -164,7 +164,7 @@ export default function WorkExperience() {
                             {selected.tech.map((tech) => (
                                 <span
                                     key={tech}
-                                    className="px-[0.625em] py-[0.1875em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-red-400 dark:text-red-200 text-[0.75em]"
+                                    className="px-[0.625em] py-[0.1875em] rounded-[0.15em] border border-red-300/40 dark:border-[#c04b4b]/45 text-cream/85 dark:text-[#c04b4b] text-[0.75em]"
                                 >
                                     {tech}
                                 </span>
