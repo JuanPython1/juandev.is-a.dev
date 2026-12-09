@@ -1,29 +1,28 @@
 {
-  "Projects": [
+  "ProjectsRecent": [
     {
-      "ProjectsRecent": [
-        {
-          "id": "juandev-website",
-          "img": "./imgProjects/pageSrJuan/pageSrjuan.webp",
-          "imgLight": "./imgProjects/pageSrJuan/pageSrjuanLight.webp",
-          "github": "https://github.com/JuanPython1/juandev.is-a.dev",
-          "deploy": "https://juandev.is-a.dev/"
-        },
-        {
-          "id": "unabase",
-          "img": "./imgProjects/unabase/unabase.webp",
-          "imgLight": "./imgProjects/unabase/unabaseLight.webp",
-          "github": "private",
-          "deploy": "private"
-        },
-        {
-          "id": "precioDeColombia",
-          "img": "./imgProjects/precioDeColombia/precioDeColombia.webp",
-          "imgLight": "./imgProjects/precioDeColombia/precioDeColombiaLight.webp",
-          "github": "private",
-          "deploy": "https://el-precio-de-colombia.forjadelcibercafe.workers.dev/"
-        }
-      ]
+      "id": "juandev-website",
+      "img": "./imgProjects/pageSrJuan/pageSrjuan.webp",
+      "imgLight": "./imgProjects/pageSrJuan/pageSrjuanLight.webp",
+      "github": "https://github.com/JuanPython1/juandev.is-a.dev",
+      "deploy": "https://juandev.is-a.dev/",
+      "tech": ["React", "Vite", "Tailwind CSS", "i18next"]
+    },
+    {
+      "id": "unabase",
+      "img": "./imgProjects/unabase/unabase.webp",
+      "imgLight": "./imgProjects/unabase/unabaseLight.webp",
+      "github": "private",
+      "deploy": "private",
+      "tech": ["Nuxt 3", "Express.js", "MongoDB", "Tailwind CSS"]
+    },
+    {
+      "id": "precioDeColombia",
+      "img": "./imgProjects/precioDeColombia/precioDeColombia.webp",
+      "imgLight": "./imgProjects/precioDeColombia/precioDeColombiaLight.webp",
+      "github": "private",
+      "deploy": "https://el-precio-de-colombia.forjadelcibercafe.workers.dev/",
+      "tech": ["React", "Cloudflare Workers", "Wompi"]
     }
   ]
 }

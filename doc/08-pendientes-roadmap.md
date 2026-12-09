@@ -23,7 +23,7 @@ Lista consolidada de todo lo que falta o está incompleto, ordenada por priorida
 11. **Nombres de imagen claro/oscuro potencialmente invertidos** entre `Projects.json` (`img`/`imgLight`) y las props del componente (`Image`/`ImageLight`) — confirmar cuál imagen corresponde a cada tema y corregir si hay error ([04-componentes.md](04-componentes.md#container_project_recentcontainerproject_recentjsx)).
 12. **`README.md` de la raíz desactualizado** respecto a la estructura real: menciona `src/App.js` y una carpeta `styles/` que ya no existen (el entry point real es `main.jsx` + `Layout.jsx`, y los estilos están distribuidos por componente/página, no centralizados).
 13. **`vite.config.js` con `base` como URL absoluta** (`'https://juandev.is-a.dev'`) en vez de una ruta relativa — confirmar que no genera problemas de resolución de assets antes de tocarlo, ya que el sitio está en producción ([07-configuracion-build.md](07-configuracion-build.md#vite--viteconfigjs)).
-14. **Estructura anidada innecesaria en `Projects.json`** (`Projects[0].ProjectsRecent[]` en vez de un array plano) ([06-datos.md](06-datos.md#qué-falta)).
+14. ~~**Estructura anidada innecesaria en `Projects.json`**~~ — ✅ **Completada** (ahora es un array plano `ProjectsRecent[]`).
 15. **`activeIndex * 63` hardcodeado en `Nav.jsx`** para posicionar el indicador de ruta activa — frágil si se agrega/quita un link ([04-componentes.md](04-componentes.md#navjsx)).
 
 ## 🟢 Sin definir / arquitectura futura

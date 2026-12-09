@@ -8,21 +8,18 @@ No hay backend ni CMS: todo el contenido dinámico de la UI viene de dos archivo
 
 Consumido por [`RecentProjectsContainer`](05-paginas.md#recentprojectscontainerjsx).
 
-Estructura (anidada innecesariamente en un array de un solo elemento — `Projects[0].ProjectsRecent`):
+Estructura (array plano):
 
 ```json
 {
-  "Projects": [
+  "ProjectsRecent": [
     {
-      "ProjectsRecent": [
-        {
-          "id": "string (clave usada para buscar title/description en las traducciones i18n)",
-          "img": "ruta a imagen (tema claro)",
-          "imgLight": "ruta a imagen (tema oscuro)",
-          "github": "url",
-          "deploy": "url"
-        }
-      ]
+      "id": "string (clave usada para buscar title/description en las traducciones i18n)",
+      "img": "ruta a imagen (tema oscuro, por defecto)",
+      "imgLight": "ruta a imagen (tema claro)",
+      "github": "url",
+      "deploy": "url",
+      "tech": ["string"]
     }
   ]
 }

@@ -4,7 +4,7 @@ import ProjectsRecentsLocal from "@data/Projects.json";
 
 export default function ProyectContainer() {
     const { t } = useTranslation();
-    const projects = ProjectsRecentsLocal.Projects.flatMap((group) => group.ProjectsRecent);
+    const projects = ProjectsRecentsLocal.ProjectsRecent;
 
     return (
         <>
