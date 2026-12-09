@@ -269,7 +269,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         <span
                             aria-hidden="true"
                             className={cn(
-                                "absolute left-0 top-0 h-[2px] bg-red-300/80 dark:bg-red-200/80 transition-[width,opacity] duration-300 ease-out",
+                                "absolute left-0 top-0 h-[2px] bg-red-300/80 dark:bg-[#c04b4b] transition-[width,opacity] duration-300 ease-out",
                                 fade ? "w-full opacity-100" : "w-0 opacity-0"
                             )}
                         />
@@ -288,7 +288,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     {t(`projects.items.${activeProject.id}.title`)}
                                 </h3>
                                 <div ref={descRef} className="h-[10.5em] sm:h-[9.5em] overflow-y-auto pr-[0.5em]">
-                                    <p className="text-red-400/90 dark:text-red-200/90 text-[0.82em] leading-[1.75]">
+                                    <p className="text-red-400/90 dark:text-[#c04b4b] text-[0.82em] leading-[1.75]">
                                         {t(`projects.items.${activeProject.id}.description`)}
                                     </p>
                                 </div>
@@ -369,9 +369,9 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     {isPending && (
                                         <span
                                             aria-hidden="true"
-                                            className="absolute inset-x-0 bottom-0 h-[0.125em] bg-red-300/25 dark:bg-red-200/25"
+                                            className="absolute inset-x-0 bottom-0 h-[0.125em] bg-red-300/25 dark:bg-[#c04b4b]/25"
                                         >
-                                            <span className="block h-full w-1/3 bg-red-300/90 dark:bg-red-200/90 animate-project-tab-sweep" />
+                                            <span className="block h-full w-1/3 bg-red-300/90 dark:bg-[#c04b4b] animate-project-tab-sweep" />
                                         </span>
                                     )}
                                 </button>
@@ -414,7 +414,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             <h2 className="project-lightbox-title font_juan_title_projects text-[1.25em]">
                                 {t(`projects.items.${activeProject.id}.title`)}
                             </h2>
-                            <p className="project-lightbox-desc text-red-400 dark:text-red-200 text-[1em] max-w-[35em] mx-auto">
+                            <p className="project-lightbox-desc text-red-400 dark:text-[#c04b4b] text-[1em] max-w-[35em] mx-auto">
                                 {t(`projects.items.${activeProject.id}.description`)}
                             </p>
                             <div className="flex flex-row gap-[0.5em]">
