@@ -133,7 +133,7 @@ export default function WorkExperience() {
                                     autoFocus
                                     aria-label={t("experience.close")}
                                     title={t("experience.close")}
-                                    className="flex items-center justify-center w-[2em] h-[2em] rounded-[0.375em] bg-charcoal/60 dark:bg-brick/70 backdrop-blur border border-cream/25 text-cream transition-colors hover:bg-brick dark:hover:bg-red-400"
+                                    className="flex items-center justify-center w-[2em] h-[2em] rounded-[0.15em] border border-cream/20 dark:border-[#c04b4b]/35 text-cream transition-all duration-200 hover:bg-red-300/15 hover:border-cream/40 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
                                 >
                                     <MdClose size="1em" aria-hidden="true" />
                                 </button>
