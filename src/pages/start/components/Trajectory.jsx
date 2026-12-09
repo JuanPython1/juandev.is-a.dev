@@ -142,7 +142,7 @@ export default function Trajectory() {
                         }`}
                     >
                         <article
-                            className={`surface-panel rounded-[0.375em] shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
+                            className={`surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1.25em] flex flex-col gap-[0.75em] text-center ${
                                 left ? "md:items-end md:text-right" : "md:items-start md:text-left"
                             }`}
                         >

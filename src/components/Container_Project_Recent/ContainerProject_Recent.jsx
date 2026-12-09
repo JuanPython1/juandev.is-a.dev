@@ -240,7 +240,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             <div className="flex flex-col gap-[0.75em] w-full">
                 <article
                     className={cn(
-                        "surface-panel rounded-[0.375em] shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1em] sm:p-[1.25em] flex flex-col sm:flex-row gap-[1em] sm:gap-[1.25em] w-full h-auto"
+                        "surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1em] sm:p-[1.25em] flex flex-col sm:flex-row gap-[1em] sm:gap-[1.25em] w-full h-auto"
                     )}
                 >
                     <button
@@ -248,7 +248,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.25em] bg-charcoal/40 shadow-[inset_0_0_0_1px_rgba(255,235,205,0.06)]"
+                        className="group relative block w-full sm:w-[20em] shrink-0 aspect-[1.62] sm:self-center overflow-hidden rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 bg-charcoal/40"
                     >
                         <img
                             src={imageSrc}
@@ -294,7 +294,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex flex-row items-center justify-between gap-[0.5em] mt-auto">
+                        <div className="flex flex-row items-center justify-between gap-[0.75em] mt-auto pt-[0.25em]">
                             <div className="flex flex-row gap-[0.5em]">
                                 <ButtonProject url={activeProject.github}>
                                     <IoGitBranchOutline size="1.125em" />
@@ -305,13 +305,13 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     </ButtonProject>
                                 )}
                             </div>
-                            <div className="flex flex-row gap-[0.375em]">
+                            <div className="flex flex-row gap-[0.5em]">
                                 <button
                                     type="button"
                                     onClick={() => setIsLightboxOpen(true)}
                                     aria-label={t("projects.viewFullscreen")}
                                     title={t("projects.viewFullscreen")}
-                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                    className="flex items-center justify-center w-[1.5em] h-[1.5em] rounded-[0.15em] border border-red-300/40 dark:border-[#c04b4b]/45 text-cream transition-all duration-200 hover:bg-red-300/15 hover:border-red-300/70 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
                                 >
                                     <MdOutlineOpenInFull size="1em" />
                                 </button>
@@ -320,7 +320,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     onClick={() => goTo(selectedIndex - 1)}
                                     aria-label={t("projects.prev")}
                                     title={t("projects.prev")}
-                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                    className="flex items-center justify-center w-[1.5em] h-[1.5em] rounded-[0.15em] border border-red-300/40 dark:border-[#c04b4b]/45 text-cream transition-all duration-200 hover:bg-red-300/15 hover:border-red-300/70 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
                                 >
                                     <MdArrowBack size="1em" />
                                 </button>
@@ -329,7 +329,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     onClick={() => goTo(selectedIndex + 1)}
                                     aria-label={t("projects.next")}
                                     title={t("projects.next")}
-                                    className="flex items-center justify-center w-[1.75em] h-[1.75em] rounded-full border-[0.0625em] border-red-300 dark:border-red-200 text-cream transition-colors duration-300 hover:bg-red-300 hover:text-zinc-900 dark:hover:bg-red-400 dark:hover:text-zinc-900"
+                                    className="flex items-center justify-center w-[1.5em] h-[1.5em] rounded-[0.15em] border border-red-300/40 dark:border-[#c04b4b]/45 text-cream transition-all duration-200 hover:bg-red-300/15 hover:border-red-300/70 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
                                 >
                                     <MdArrowForward size="1em" />
                                 </button>
@@ -349,10 +349,10 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     onClick={() => goTo(index)}
                                     aria-current={index === selectedIndex ? "true" : undefined}
                                     className={cn(
-                                        "relative overflow-hidden flex items-center gap-[0.5em] px-[0.75em] py-[0.375em] min-h-[2em] rounded-[0.375em] border border-red-300/30 dark:border-red-200/40 font_juan_title_projects leading-snug transition-colors duration-300",
+                                        "relative overflow-hidden flex items-center gap-[0.6em] px-[0.85em] h-[2.25em] rounded-[0.15em] border font_juan_title_projects leading-none transition-all duration-200",
                                         index === selectedIndex
-                                            ? "bg-brick dark:bg-red-300"
-                                            : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400"
+                                            ? "bg-brick dark:bg-red-300 border-red-300/30 dark:border-[#c04b4b]/30"
+                                            : "bg-charcoal dark:bg-brick hover:bg-red-300 dark:hover:bg-red-400 border-red-300/20 dark:border-[#c04b4b]/25"
                                     )}
                                 >
                                     <span className="text-[0.65em] tracking-[0.2em] opacity-70">
@@ -391,7 +391,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(false)}
                         aria-label={t("projects.closeFullscreen")}
                         title={t("projects.closeFullscreen")}
-                        className="fixed top-[1.5em] right-[1.5em] flex items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.375em] bg-charcoal/60 dark:bg-brick/70 backdrop-blur border border-cream/25 text-cream transition-colors hover:bg-brick dark:hover:bg-red-400"
+                        className="fixed top-[1.5em] right-[1.5em] flex items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.15em] bg-charcoal/60 dark:bg-brick/70 backdrop-blur border border-cream/20 text-cream transition-all duration-200 hover:bg-red-300/15 hover:border-cream/40"
                     >
                         <MdClose size="1.25em" />
                     </button>
@@ -400,7 +400,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         className="flex flex-col items-center gap-[1.5em] w-full max-w-[min(90vw,81vh,90em)] my-auto"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="w-full aspect-[1.62] rounded-[0.375em] overflow-hidden border border-red-300/25 dark:border-red-200/30">
+                        <div className="w-full aspect-[1.62] rounded-[0.15em] overflow-hidden border border-cream/10 dark:border-[#9aa0b8]/20">
                             <img
                                 src={imageSrc}
                                 alt={t(`projects.items.${activeProject.id}.title`)}
