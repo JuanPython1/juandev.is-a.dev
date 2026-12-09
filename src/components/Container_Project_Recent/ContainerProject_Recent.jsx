@@ -286,7 +286,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                 <img
                                     src={imageSrc}
                                     alt={t(`projects.items.${activeProject.id}.title`)}
-                                    className="w-full h-full object-cover"
+                                    className="w-full h-full object-contain bg-charcoal/40 dark:bg-brick/20"
                                 />
                             </div>
                             <div className="flex flex-col items-center text-center gap-[1em]">
