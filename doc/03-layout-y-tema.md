@@ -16,8 +16,8 @@ Shell visual que envuelve todas las páginas. Estructura:
 </div>
 ```
 
-- El fondo es un cielo propio de estrellas (`src/components/asciiBackground/skyPiece.js`, hecho con el kit de `ascii.rest`: `stars({ density: "sparse" })` de 180x90 a velocidad lenta, en el color de cada tema), renderizado por `AsciiBackground.jsx` en capa fija detrás del contenido (`z-index: 0`, sin eventos de puntero) a 15 fps. Con `prefers-reduced-motion` la propia librería muestra un fotograma fijo.
-- Sobre el fondo va `SideRays` (copiado de React Bits en `src/components/reactbits/SideRays/`, licencia MIT + Commons Clause), una capa fija de rayos de luz WebGL en tonos rojo claro/crema (`z-index: -1`, sin eventos de puntero). Se pausa solo fuera de pantalla y respeta `prefers-reduced-motion`.
+- El fondo es sereno: una rejilla de puntos fina y tenue en capa fija detrás del contenido (`.page-bg` en `src/index.css`, `z-index: 0`, sin eventos de puntero), visible solo en laterales, header y footer con el centro limpio para el texto. Estática, sin animación.
+- Sobre el fondo va `SideRays` (copiado de React Bits en `src/components/reactbits/SideRays/`, licencia MIT + Commons Clause), una capa fija de rayos de luz WebGL en tonos rojo claro/crema a intensidad baja (`intensity={0.7}`, `opacity={0.28}`), sin eventos de puntero. Se pausa solo fuera de pantalla y respeta `prefers-reduced-motion`.
 - El `Suspense` interno es lo que permite que cada página cargada con `lazy()` muestre `Loading` mientras se descarga su chunk.
 
 ## `Loading.jsx`

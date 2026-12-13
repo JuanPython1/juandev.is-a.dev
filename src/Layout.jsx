@@ -1,6 +1,5 @@
 import Footer from '@/components/Footer'
 import Nav from '@/components/Nav'
-import AsciiBackground from '@/components/asciiBackground/AsciiBackground'
 import SideRays from '@/components/reactbits/SideRays/SideRays'
 import SpotifyDock from '@/components/spotify/SpotifyDock'
 import { SpotifyPlayerProvider } from '@/components/spotify/SpotifyPlayerContext'
@@ -21,13 +20,13 @@ export default function Layout() {
         <SpotifyPlayerProvider>
         <div className="flex flex-col min-h-screen surface-panel">
 
-            <AsciiBackground />
+            <div className="page-bg" aria-hidden="true" />
             <SideRays
                 className="side-rays-bg"
                 rayColor1="#fca5a5"
                 rayColor2="#ffebcd"
-                intensity={1.5}
-                opacity={0.5}
+                intensity={0.7}
+                opacity={0.28}
             />
 
             <div className="page-content flex flex-col flex-grow min-h-screen">

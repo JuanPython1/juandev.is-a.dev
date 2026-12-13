@@ -117,9 +117,12 @@ const floorBoards = {
     meta: {
         name: "ascii floor boards", category: "scenes",
         note: "floor boards shaded in the misty forest palette",
-        cols: 128, rows: 40, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
+        // 64 filas: el canvas (ancho/2) debe superar los 7em de
+        // profundidad del piso tambien en pantallas angostas; las
+        // filas visibles no cambian (la veta usa coordenadas absolutas).
+        cols: 128, rows: 64, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
     },
-    default: () => halftoneFrame(128, 40, (x, y, t) => {
+    default: () => halftoneFrame(128, 64, (x, y, t) => {
         // tablones como los de la pared frontal: tono por pieza, veta a
         // lo largo, juntas de testero y luz derramada desde el fondo,
         // con el claro de sol alineado bajo el sol de la escena (73%)
@@ -158,21 +161,27 @@ const woodPiece = (cols, rows, vertical, name, litEnd = false) => ({
         return c;
     }, 0.05, true),
 });
-// 140 filas: con 110, el canvas del poste de borde (0.9em sobre un alto
-// de 12em) medía 9.9em y dejaba la franja de abajo sin píxeles de madera.
-const woodPostLeft = woodPiece(10, 140, true, "ascii wood post", true);
-const woodPostRight = woodPiece(10, 140, true, "ascii wood post", false);
+// 150 filas: el canvas del poste de borde (0.9em) mide 13.5em y cubre
+// el alto de la habitacion (13em); con menos dejaba la franja de abajo
+// sin pixeles de madera.
+const woodPostLeft = woodPiece(10, 150, true, "ascii wood post", true);
+const woodPostRight = woodPiece(10, 150, true, "ascii wood post", false);
 const woodBeam = woodPiece(160, 6, false, "ascii wood beam");
-const woodCeiling = woodPiece(160, 20, false, "ascii wood ceiling");
+// 72 filas: el canvas debe cubrir los 7em de profundidad del techo aun
+// en el frente mas angosto; con 20 se quedaba corto y se veia el fondo.
+const woodCeiling = woodPiece(160, 72, false, "ascii wood ceiling");
 
 export default function HeroScene() {
     return (
         <div className="hero-scene w-full">
             {/* Habitación japonesa en 3D (CSS preserve-3d): paredes shoji a los
                 lados, piso de madera y la escena ASCII como vista exterior
-                al fondo, sin marco de cuadro. */}
-            <div className="relative h-[15em] [perspective:900px]">
-                <div className="hero-tilt relative mx-auto mt-[1.5em] h-[12em] w-[72%] [transform-style:preserve-3d]">
+                al fondo, sin marco de cuadro. La habitación va centrada en
+                su contenedor con aire arriba y abajo: el borde que viene
+                hacia el espectador se proyecta mas alla del plano frontal,
+                y ese margen evita que roce el titulo o el intro. */}
+            <div className="relative h-[17em] [perspective:1200px]">
+                <div className="hero-tilt relative mx-auto mt-[2em] h-[13em] w-[84%] [transform-style:preserve-3d]">
                     <div aria-hidden="true" className="absolute inset-y-0 -inset-x-[1%] bg-[linear-gradient(#3a2a1c,#241a10)]" />
 
                     <div className="absolute inset-y-0 -inset-x-[1%] overflow-hidden">
@@ -216,7 +225,7 @@ export default function HeroScene() {
 
                     <div
                         aria-hidden="true"
-                        className="absolute left-0 top-0 h-[5em] w-full origin-top overflow-hidden bg-[#171310] [transform:rotateX(90deg)]"
+                        className="absolute left-0 top-0 h-[7em] w-full origin-top overflow-hidden bg-[#171310] [transform:rotateX(90deg)]"
                     >
                         <Ascii piece={woodCeiling} label="" style={{ width: "100%", display: "block" }} />
                         <div className="absolute inset-0 bg-black/30" />
@@ -228,6 +237,16 @@ export default function HeroScene() {
                     >
                         <Ascii piece={floorBoards} label="" style={{ width: "100%", display: "block" }} />
                     </div>
+
+                    {/* Chaflanes de union: tiras en diagonal de 45° que
+                        encajan el techo y el piso con las paredes laterales
+                        a lo largo de los 7em de profundidad. Sin sobresalir
+                        de la silueta: unen un borde con el otro por dentro
+                        y la linea de union queda tapada. */}
+                    <div aria-hidden="true" className="absolute left-[0.35em] top-0 h-[0.5em] w-[7em] origin-top-left bg-[#0e1512] shadow-[inset_0_0_0.25em_rgba(0,0,0,0.55)] [transform:rotateZ(45deg)_rotateY(-90deg)]" />
+                    <div aria-hidden="true" className="absolute left-[calc(100%-0.35em)] top-0 h-[0.5em] w-[7em] origin-top-left bg-[#0e1512] shadow-[inset_0_0_0.25em_rgba(0,0,0,0.55)] [transform:rotateZ(-45deg)_rotateY(-90deg)]" />
+                    <div aria-hidden="true" className="absolute left-[0.35em] top-full h-[0.5em] w-[7em] origin-top-left bg-[#0e1512] shadow-[inset_0_0_0.25em_rgba(0,0,0,0.55)] [transform:rotateZ(135deg)_rotateY(-90deg)]" />
+                    <div aria-hidden="true" className="absolute left-[calc(100%-0.35em)] top-full h-[0.5em] w-[7em] origin-top-left bg-[#0e1512] shadow-[inset_0_0_0.25em_rgba(0,0,0,0.55)] [transform:rotateZ(-135deg)_rotateY(-90deg)]" />
                 </div>
             </div>
         </div>

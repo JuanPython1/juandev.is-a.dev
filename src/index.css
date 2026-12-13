@@ -46,22 +46,18 @@
     background-image: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px);
   }
 
-  /* Fondo ASCII animado (AsciiBackground): cielo de estrellas solo en
-     laterales, header y footer. El centro queda limpio para el texto:
-     unión de una máscara horizontal (laterales) y una vertical
-     (franjas superior e inferior). */
-  .ascii-bg {
+  /* Fondo de página sereno (Layout): rejilla de puntos fina y tenue,
+     solo en laterales, header y footer. El centro queda limpio para el
+     texto: unión de una máscara horizontal (laterales) y una vertical
+     (franjas superior e inferior). Estático, sin animación. */
+  .page-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     pointer-events: none;
     user-select: none;
-    color: #ffebcd;
-    opacity: 0.9;
+    background-image: radial-gradient(circle, rgb(255 235 205 / 0.06) 1px, transparent 1.6px);
+    background-size: 28px 28px;
     -webkit-mask-image:
       linear-gradient(to right, black 0%, black 14%, transparent 26%, transparent 74%, black 86%, black 100%),
       linear-gradient(to bottom, black 0%, black 10%, transparent 24%, transparent 82%, black 92%, black 100%);
@@ -70,16 +66,6 @@
       linear-gradient(to right, black 0%, black 14%, transparent 26%, transparent 74%, black 86%, black 100%),
       linear-gradient(to bottom, black 0%, black 10%, transparent 24%, transparent 82%, black 92%, black 100%);
     mask-composite: add;
-  }
-
-  .ascii-bg pre {
-    margin: 0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "ascii.rest mono", monospace;
-    font-size: max(calc(100vw / 108), calc(100vh / 108));
-    line-height: 1.2;
-    letter-spacing: 0;
-    white-space: pre;
-    font-variant-ligatures: none;
   }
 
   /* Sombra del Nav en unidades relativas a --zoom-scale: shadow-sm de Tailwind
@@ -734,8 +720,8 @@ html.dark .hover\:bg-zinc-600:hover {
   background-color: #d5d6db;
 }
 
-html.dark .ascii-bg {
-  color: #848cb5;
+html.dark .page-bg {
+  background-image: radial-gradient(circle, rgb(31 35 53 / 0.08) 1px, transparent 1.6px);
 }
 
 /* Lightbox de proyectos recientes en Tokio Day: fondo claro papel como el
