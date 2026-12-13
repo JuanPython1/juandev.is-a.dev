@@ -246,43 +246,50 @@ const ContainerProject_Recent = ({ Projects }) => {
                     </div>
 
                 {total > 1 && (
-                    <div className="flex flex-row flex-wrap justify-center gap-[0.25em] bg-transparent -mt-[0.25em] md:hidden">
-                        {Projects.map((project, index) => {
-                            const isPending = index === pendingIndex;
-                            const isActive = index === selectedIndex;
-                            return (
-                                <button
-                                    key={project.id}
-                                    type="button"
-                                    onClick={() => goTo(index)}
-                                    aria-current={isActive ? "true" : undefined}
-                                    className={cn(
-                                        "relative flex items-center gap-[0.3em] px-[0.5em] h-[1.5em] text-[0.62em] font_juan_title_projects leading-none transition-all duration-200 border-t border-x border-cream/10 dark:border-[#9aa0b8]/20 rounded-b-[0.15em]",
-                                        isActive
-                                            ? "surface-panel text-cream -mt-px z-10 border-t-0 shadow-[0_-0.25em_0.5em_-0.25em_rgba(0,0,0,0.35)]"
-                                            : "bg-transparent hover:bg-charcoal/30 dark:hover:bg-brick/30 text-cream/70 border-t"
-                                    )}
-                                >
-                                    <span className="text-[0.65em] tracking-[0.2em] opacity-70">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </span>
-                                    <span className="text-[0.8em] tracking-[0.02em]">{t(`projects.items.${project.id}.title`)}</span>
-                                    {index === selectedIndex && autoPlay && !isLightboxOpen && !isPending && (
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute left-0 bottom-0 h-[0.09375em] bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
-                                            style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
-                                        />
-                                    )}
-                                    {isPending && (
-                                        <span
-                                            aria-hidden="true"
-                                            className="absolute inset-x-0 bottom-0 h-[0.09375em] bg-cream/50 dark:bg-white/50 animate-pulse"
-                                        />
-                                    )}
-                                </button>
-                            );
-                        })}
+                    <div className="flex items-center gap-[0.4em] px-[1em] -mt-[0.25em] md:hidden">
+                        <div className="min-w-0 flex-1 overflow-x-auto py-[0.25em]">
+                            <div className="flex w-max min-w-full items-stretch gap-[0.4em] px-[0.25em]">
+                            {Projects.map((project, index) => {
+                                const isPending = index === pendingIndex;
+                                const isActive = index === selectedIndex;
+                                return (
+                                    <button
+                                        key={project.id}
+                                        type="button"
+                                        onClick={() => goTo(index)}
+                                        aria-label={t(`projects.items.${project.id}.title`)}
+                                        aria-current={isActive ? "true" : undefined}
+                                        className={cn(
+                                            "relative flex flex-1 min-w-[5.5em] aspect-square flex-col items-center justify-center gap-[0.25em] px-[0.4em] py-[0.4em] rounded-[0.15em] border leading-tight text-center transition-all duration-200",
+                                            isActive
+                                                ? "border-red-300/60 dark:border-[#c04b4b]/60 bg-red-300/10 dark:bg-[#c04b4b]/10 text-cream"
+                                                : "border-cream/15 dark:border-[#9aa0b8]/25 text-cream/60 hover:text-cream"
+                                        )}
+                                    >
+                                        <span className="text-[0.65em] tracking-[0.2em] opacity-60">
+                                            {String(index + 1).padStart(2, "0")}
+                                        </span>
+                                        <span className="text-[0.8em] leading-[1.15] line-clamp-2">
+                                            {t(`projects.items.${project.id}.title`)}
+                                        </span>
+                                        {index === selectedIndex && autoPlay && !isLightboxOpen && !isPending && (
+                                            <span
+                                                aria-hidden="true"
+                                                className="absolute left-[0.3em] right-[0.3em] bottom-[0.2em] h-[0.125em] rounded-full bg-cream/80 dark:bg-white/80 animate-project-selector-progress"
+                                                style={{ animationDuration: `${AUTO_ADVANCE_MS}ms` }}
+                                            />
+                                        )}
+                                        {isPending && (
+                                            <span
+                                                aria-hidden="true"
+                                                className="absolute left-[0.3em] right-[0.3em] bottom-[0.2em] h-[0.125em] rounded-full bg-cream/50 dark:bg-white/50 animate-pulse"
+                                            />
+                                        )}
+                                    </button>
+                                );
+                            })}
+                            </div>
+                        </div>
                     </div>
                 )}
                   </div>
