@@ -8,7 +8,7 @@ export default function ProyectContainer() {
 
     return (
         <>
-            <h2 className="w-full text-left font_juan_tittle">
+            <h2 className="scroll-title w-full text-left font_juan_tittle">
                 {t('projects.recentTitle')}
             </h2>
 

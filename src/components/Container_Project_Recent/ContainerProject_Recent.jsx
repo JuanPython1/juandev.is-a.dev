@@ -125,7 +125,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         onClick={() => setIsLightboxOpen(true)}
                         aria-label={t("projects.viewFullscreen")}
                         title={t("projects.viewFullscreen")}
-                        className="group relative block w-full aspect-[16/9] overflow-hidden bg-charcoal/40"
+                        className="media-wipe group relative block w-full aspect-[16/9] overflow-hidden bg-charcoal/40"
                     >
                         <img
                             src={imageSrc}
@@ -152,7 +152,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                         </span>
                     </button>
 
-                    <div className="flex flex-col gap-[1em] p-[1.25em] sm:p-[1.5em]">
+                    <div className="flex flex-col gap-[1.25em] p-[1.25em] sm:p-[1.5em]">
                         <div
                             className={cn(
                                 "flex flex-col gap-[0.5em] transition-[opacity,transform] duration-400 ease-out",
@@ -202,7 +202,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             </div>
                         )}
 
-                        <div className="flex flex-row items-center justify-between gap-[0.75em] border-t border-cream/10 dark:border-[#9aa0b8]/20 pt-[1em]">
+                        <div className="flex flex-row items-center justify-between gap-[0.75em] border-t border-cream/10 dark:border-[#9aa0b8]/20 pt-[1.25em]">
                         <div className="flex flex-row gap-[0.5em]">
                             <ButtonProject url={activeProject.github}>
                                 <IoGitBranchOutline size="1.125em" />

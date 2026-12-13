@@ -49,14 +49,14 @@ export default function WorkExperience() {
 
     return (
         <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.25em] w-full items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.5em] w-full items-stretch">
                 {experiences.map((exp) => {
                     const Icon = TYPE_ICON[exp.type] ?? MdWork;
 
                     return (
                         <article
                             key={exp.id}
-                            className="relative flex flex-col surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1.25em]"
+                            className="relative flex flex-col surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.5em_1.5em_-0.5em_rgba(0,0,0,0.45)] dark:shadow-[0_0.25em_1em_rgba(31,35,53,0.08)] p-[1.25em] transition-all duration-300 hover:shadow-[0_1em_2em_-0.5em_rgba(0,0,0,0.55)] dark:hover:shadow-[0_0.5em_1.5em_rgba(31,35,53,0.14)]"
                         >
                             {exp.current && (
                                 <span className="absolute -top-[0.75em] right-[1.5em] flex items-center gap-[0.375em] px-[0.75em] py-[0.25em] rounded-[0.15em] surface-panel shadow-[0_0.25em_0.75em_rgba(0,0,0,0.35)] dark:shadow-[0_0.125em_0.5em_rgba(31,35,53,0.1)] text-cream text-[0.7em] uppercase tracking-[0.15em]">
@@ -74,7 +74,7 @@ export default function WorkExperience() {
                                 </p>
                             </div>
 
-                            <div className="flex flex-col gap-[0.125em] mt-[0.75em] min-w-0">
+                            <div className="flex flex-col gap-[0.125em] mt-[1em] min-w-0">
                                 <h3 className="font_juan_title_projects leading-snug text-balance">
                                     {t(`experience.items.${exp.id}.role`)}
                                 </h3>
@@ -88,7 +88,7 @@ export default function WorkExperience() {
                                 <span className="truncate">{t(`experience.items.${exp.id}.location`)}</span>
                             </p>
 
-                            <div className="mt-auto pt-[0.875em]">
+                            <div className="mt-auto pt-[1.25em]">
                                 <button
                                     type="button"
                                     onClick={() => setSelectedId(exp.id)}
