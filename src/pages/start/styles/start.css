@@ -271,3 +271,60 @@ html.dark .site-sub,
 html.dark .site-intro {
   color: rgb(31 35 53 / 0.8);
 }
+
+/* Pared de rejilla japonesa (shoji) detrás del cuadro del hero:
+   papel cálido con celosía de madera; en oscuro va tenue a propósito
+   para no pelear con la escena. Se desplaza con parallax propio. */
+.shoji-wall {
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 0.42), transparent 14%, transparent 86%, rgb(0 0 0 / 0.42)),
+    repeating-linear-gradient(to right, transparent 0 0.95em, rgb(8 14 12 / 0.55) 0.95em 1.04em),
+    repeating-linear-gradient(to bottom, transparent 0 0.95em, rgb(8 14 12 / 0.55) 0.95em 1.04em),
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.09) 0 0.14em, transparent 0.14em 2.2em, rgb(0 0 0 / 0.3) 2.2em 2.34em, rgb(0 0 0 / 0.5) 2.34em 2.4em),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 0.18em, transparent 0.18em 0.42em, rgb(0 0 0 / 0.05) 0.42em 0.5em, transparent 0.5em 0.8em),
+    repeating-linear-gradient(to right, #33473f 0 2.4em, #2b3d36 2.4em 4.8em, #364c43 4.8em 7.2em, #27362f 7.2em 9.6em),
+    linear-gradient(165deg, rgb(51 71 63 / 0.55), rgb(34 48 44 / 0.55) 70%);
+  box-shadow: inset 0 0 2.5em rgb(0 0 0 / 0.45);
+}
+
+html.dark .shoji-wall {
+  background:
+    linear-gradient(to right, rgb(14 22 18 / 0.3), transparent 14%, transparent 86%, rgb(14 22 18 / 0.3)),
+    repeating-linear-gradient(to right, transparent 0 0.95em, rgb(14 22 18 / 0.5) 0.95em 1.04em),
+    repeating-linear-gradient(to bottom, transparent 0 0.95em, rgb(14 22 18 / 0.5) 0.95em 1.04em),
+    repeating-linear-gradient(to right, rgb(255 255 255 / 0.1) 0 0.14em, transparent 0.14em 2.2em, rgb(0 0 0 / 0.28) 2.2em 2.34em, rgb(0 0 0 / 0.45) 2.34em 2.4em),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 0.18em, transparent 0.18em 0.42em, rgb(0 0 0 / 0.04) 0.42em 0.5em, transparent 0.5em 0.8em),
+    repeating-linear-gradient(to right, #43584e 0 2.4em, #3a4d44 2.4em 4.8em, #485f54 4.8em 7.2em, #33453d 7.2em 9.6em),
+    linear-gradient(165deg, rgb(67 88 78 / 0.5), rgb(51 69 61 / 0.5) 70%);
+  box-shadow: inset 0 0 2.5em rgb(40 28 16 / 0.3);
+}
+
+/* Paredes laterales: superficie completa en ASCII (celosía dibujada
+   con caracteres) sobre fondo oscuro plano. */
+.shoji-side {
+  background: #101714;
+  box-shadow: inset 0 0 2em rgb(0 0 0 / 0.5);
+}
+
+html.dark .shoji-side {
+  background: #1a2420;
+  box-shadow: inset 0 0 2em rgb(0 0 0 / 0.35);
+}
+
+/* Piso de madera pulida de la habitación (primer plano del entorno) */
+.room-floor {
+  background: #161511;
+  box-shadow:
+    inset 0 0.35em 0.6em rgb(255 255 255 / 0.12),
+    inset 0 1em 1.5em rgb(0 0 0 / 0.3);
+  border-top: 1px solid rgb(23 16 8 / 0.7);
+}
+
+html.dark .room-floor {
+  background: #262219;
+  box-shadow:
+    inset 0 0.35em 0.6em rgb(255 255 255 / 0.18),
+    inset 0 1em 1.5em rgb(60 40 20 / 0.22);
+  border-top-color: rgb(90 64 32 / 0.6);
+}
+

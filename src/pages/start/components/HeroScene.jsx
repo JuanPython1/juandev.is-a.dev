@@ -1,11 +1,206 @@
 import { Ascii } from "ascii.rest/react";
 import { mistyForest } from "ascii.rest/pieces";
 
+// Paleta exacta de misty-forest (32 colores) para que el entorno
+// comparte el mismo medio que la escena central.
+const PALETTE = [
+    "#fffbea", "#fff0c8", "#fbe2a6", "#f2c97e", "#e0a95e", "#b9834a",
+    "#e4ebe6", "#cbe0dc", "#a8d2d0", "#86c0c2", "#68a7ac", "#4f8c93", "#3b7078",
+    "#557570", "#456761", "#365952", "#2a4a44", "#1f3c37", "#172f2b", "#11231f",
+    "#a4a35a", "#8a8f4c", "#6d7440", "#4d5530", "#7a5a3a", "#5b4532",
+    "#a9c3cc", "#8eadb8", "#6f93a2", "#53798a", "#3d6172", "#2b4a5a",
+];
+const PINE = [0.12, 0.24, 0.22];
+const PINELIGHT = [0.33, 0.49, 0.46];
+const FOG = [0.8, 0.88, 0.86];
+const BARK = [0.48, 0.35, 0.23];
+const MOSS = [0.64, 0.64, 0.35];
+const SUN = [0.95, 0.79, 0.49];
+const DOTS = " ·•●";
+const COVER = [0, 0.3, 0.6, 1];
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => v / 16 - 0.47);
+const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const mix = (a, b, k) => a + (b - a) * k;
+const hex = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255);
+const PRGB = PALETTE.map(hex);
+const hash2 = (x, y) => {
+    let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+const nearest = (r, g, b) => {
+    let best = 0, bd = 1e9;
+    for (let i = 0; i < PRGB.length; i++) {
+        const dr = PRGB[i][0] - r, dg = PRGB[i][1] - g, db = PRGB[i][2] - b;
+        const d = 0.3 * dr * dr + 0.5 * dg * dg + 0.2 * db * db;
+        if (d < bd) (bd = d), (best = i);
+    }
+    return best;
+};
+
+// Halftone como misty-forest: nivel de brillo + dither Bayer -> punto,
+// color -> entrada de paleta más cercana escalada para cubrir el punto.
+function halftoneFrame(cols, rows, shade, lift, unscaled = false) {
+    return (t, { color } = {}) => {
+        const out = new Array(cols * rows);
+        for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+                const k = y * cols + x;
+                const [cr, cg, cb] = shade(x, y, t);
+                const peak = Math.max(cr, cg, cb, 1e-4);
+                const level = clamp(lift + (1 - lift) * Math.pow(peak, 0.9) * 0.95);
+                const step = Math.max(0, Math.min(3, Math.round(level * 3 + BAYER[(y & 3) * 4 + (x & 3)])));
+                out[k] = DOTS[step];
+                if (color) {
+                    if (unscaled) {
+                        // Madera/pared oscura: el punto conserva su color
+                        // real (oscuro), sin amplificar como en la niebla.
+                        color[k] = nearest(cr, cg, cb);
+                    } else {
+                        const want = step ? Math.min(1, (level + 0.06) / COVER[step]) : 0;
+                        const sc = (0.3 + 0.7 * want) / peak;
+                        color[k] = nearest(clamp(cr * sc), clamp(cg * sc), clamp(cb * sc));
+                    }
+                }
+            }
+        }
+        const lines = [];
+        for (let y = 0; y < rows; y++) lines.push(out.slice(y * cols, (y + 1) * cols).join(""));
+        return lines.join("\n");
+    };
+}
+
+// Paredes en ASCII con el mismo estilo de madera de los postes:
+// tablones verticales vetados oscuros; la luz de la abertura solo
+// acaricia el borde cercano. backAtRight espeja el resplandor.
+const makeShojiWall = (backAtRight) => ({
+    meta: {
+        name: "ascii wood wall", category: "scenes",
+        note: "dark wood board wall shaded in the misty forest palette",
+        cols: 40, rows: 80, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
+    },
+    default: () => halftoneFrame(40, 80, (x, y, t) => {
+        const v = y / 79;
+        const board = Math.floor(x / 10);
+        let b = 0.08 + (hash2(board, 7) - 0.5) * 0.07 + (hash2(x, 3) - 0.5) * 0.05;
+        const u = backAtRight ? x / 39 : 1 - x / 39;
+        // Una sola fuente de luz (la abertura): resplandor junto a ella
+        // y una banda de niebla que deriva lento, como en la pieza.
+        const mist = Math.exp(-(((v - (0.52 + 0.03 * Math.sin(t * 0.4))) / 0.1) ** 2));
+        b += Math.exp(-(1 - u) * 5) * 0.3 + mist * 0.16;
+        if (x % 10 === 0) b *= 0.3;
+        let c = PINE.map((p, i) => mix(p, PINELIGHT[i], clamp(b * 2.0)));
+        if (u > 0.85) c = c.map((v2, i) => mix(v2, SUN[i], ((u - 0.85) / 0.15) * 0.35));
+        if (v > 0.78) c = c.map((v2) => v2 * 0.75);
+        return c;
+    }, 0.25, true),
+});
+const shojiWallLeft = makeShojiWall(false);
+const shojiWallRight = makeShojiWall(true);
+
+// Piso en ASCII: tablones front-to-back con veta y un claro de sol cálido.
+const floorBoards = {
+    meta: {
+        name: "ascii floor boards", category: "scenes",
+        note: "floor boards shaded in the misty forest palette",
+        cols: 128, rows: 40, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
+    },
+    default: () => halftoneFrame(128, 40, (x, y, t) => {
+        // tablones como los de la pared frontal: tono por pieza, veta a
+        // lo largo, juntas de testero y luz derramada desde el fondo,
+        // con el claro de sol alineado bajo el sol de la escena (73%)
+        const board = Math.floor(x / 26);
+        let b = 0.09 + Math.exp(-y / 14) * 0.08 + (hash2(board, 7) - 0.5) * 0.06 + (hash2(x, 3) - 0.5) * 0.05;
+        if (x % 26 === 0) b *= 0.3;
+        if ((y + board * 6) % 15 === 14) b *= 0.5;
+        let c = PINE.map((p, i) => mix(p, MOSS[i], clamp(b * 1.7)));
+        const glow = Math.exp(-Math.hypot(x - 93, (y - 32) * 2.2) / 36) * 0.55 * (0.9 + 0.1 * Math.sin(t * 0.7));
+        c = c.map((v, i) => mix(v, SUN[i], glow));
+        return c;
+    }, 0.25, true),
+};
+
+// Madera en ASCII para postes, viga y alféizar: veta a lo largo de la
+// pieza, luz en un canto pulido y sombra en el opuesto.
+const woodPiece = (cols, rows, vertical, name, litEnd = false) => ({
+    meta: {
+        name, category: "scenes",
+        note: "ascii wood grain shaded in the misty forest palette",
+        cols, rows, cell: 1, fps: 0, ground: "#090f0e", palette: PALETTE,
+    },
+    default: () => halftoneFrame(cols, rows, (x, y) => {
+        const along = vertical ? x : y;
+        const last = vertical ? cols - 1 : rows - 1;
+        const litEdge = litEnd ? last : 0;
+        const darkEdge = litEnd ? 0 : last;
+        let b = 0.1 + (hash2(along, vertical ? 3 : 9) - 0.5) * 0.12 + (hash2(x, y) - 0.5) * 0.03;
+        if (along === litEdge) b += 0.3;
+        if (along === darkEdge) b *= 0.35;
+        return PINE.map((p, i) => mix(p, BARK[i], clamp(b * 2.2)));
+    }, 0.05, true),
+});
+const woodPostLeft = woodPiece(10, 110, true, "ascii wood post", true);
+const woodPostRight = woodPiece(10, 110, true, "ascii wood post", false);
+const woodBeam = woodPiece(160, 6, false, "ascii wood beam");
+const woodCeiling = woodPiece(160, 20, false, "ascii wood ceiling");
+
 export default function HeroScene() {
     return (
         <div className="hero-scene w-full">
-            <div className="surface-panel rounded-[0.5em] overflow-hidden w-full">
-                <Ascii piece={mistyForest} style={{ width: "100%", display: "block" }} />
+            {/* Habitación japonesa en 3D (CSS preserve-3d): paredes shoji a los
+                lados, piso de madera y la escena ASCII como vista exterior
+                al fondo, sin marco de cuadro. */}
+            <div className="relative h-[15em] [perspective:900px]">
+                <div className="hero-tilt relative mx-auto mt-[1.5em] h-[12em] w-[72%] [transform-style:preserve-3d]">
+                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(#3a2a1c,#241a10)]" />
+
+                    <div className="absolute inset-0 overflow-hidden">
+                        <Ascii piece={mistyForest} style={{ width: "100%", display: "block" }} />
+                    </div>
+
+                    <div aria-hidden="true" className="absolute inset-y-0 left-[15%] w-[1.4em] overflow-hidden shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-y-0 right-[15%] w-[1.4em] overflow-hidden shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-x-0 top-[9%] h-[0.9em] overflow-hidden shadow-[0_0.35em_0.5em_rgba(0,0,0,0.4)]">
+                        <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[15%] h-[0.8em] overflow-hidden shadow-[0_0.2em_0.4em_rgba(0,0,0,0.4)]">
+                        <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+
+                    <div
+                        aria-hidden="true"
+                        className="shoji-side absolute left-0 top-0 h-full w-[7em] origin-left overflow-hidden [transform:rotateY(-90deg)]"
+                    >
+                        <Ascii piece={shojiWallLeft} label="" style={{ width: "100%", display: "block" }} />
+                        <div className="absolute inset-0 [background:linear-gradient(to_right,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
+                    </div>
+                    <div
+                        aria-hidden="true"
+                        className="shoji-side absolute right-0 top-0 h-full w-[7em] origin-right overflow-hidden [transform:rotateY(90deg)]"
+                    >
+                        <Ascii piece={shojiWallRight} label="" style={{ width: "100%", display: "block" }} />
+                        <div className="absolute inset-0 [background:linear-gradient(to_left,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
+                    </div>
+
+                    <div
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 h-[5em] w-full origin-top overflow-hidden bg-[#171310] [transform:rotateX(90deg)]"
+                    >
+                        <Ascii piece={woodCeiling} label="" style={{ width: "100%", display: "block" }} />
+                        <div className="absolute inset-0 bg-black/30" />
+                    </div>
+
+                    <div
+                        aria-hidden="true"
+                        className="room-floor absolute bottom-0 left-0 h-[7em] w-full origin-bottom overflow-hidden [transform:rotateX(-90deg)]"
+                    >
+                        <Ascii piece={floorBoards} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+                </div>
             </div>
         </div>
     );

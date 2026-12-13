@@ -99,6 +99,7 @@ export default function Start() {
                     scrub: true,
                 },
             });
+
         }, pageRef);
 
         return () => ctx.revert();
