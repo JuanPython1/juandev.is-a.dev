@@ -99,6 +99,9 @@
   html {
     scrollbar-width: thin;
     scrollbar-color: theme('colors.red.300') theme('colors.charcoal');
+    /* Gutter siempre reservado: la columna centrada no se corre cuando
+       aparece la barra al montar el contenido. */
+    scrollbar-gutter: stable;
   }
   html.dark {
     scrollbar-color: theme('colors.red.200') theme('colors.charcoal');
@@ -313,49 +316,6 @@
 .page-content {
   position: relative;
   z-index: 1;
-}
-
-/* Transición entre páginas: solo fundido, sin desplazamiento. Un
-   translate sobre el contenedor obliga a re-rasterizar la escena 3D
-   del hero como textura durante la entrada (en Safari se ve como
-   bloques), aunque no haya canvas ASCII de por medio. */
-@keyframes page-in-up {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes page-in-down {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes page-in-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .page-enter-forward {
-    animation: page-in-up 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
-  }
-  .page-enter-back {
-    animation: page-in-down 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
-  }
-  .page-enter {
-    animation: page-in-fade 0.3s ease-out;
-  }
 }
 
 /* Indicador del nav con rebote suave */

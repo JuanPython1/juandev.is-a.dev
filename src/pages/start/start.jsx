@@ -22,18 +22,8 @@ export default function Start() {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         const ctx = gsap.context(() => {
-            // Entrada del hero al cargar: focus-pull cinematográfico
-            // (borroso -> nítido) en cascada, como los créditos de cine.
-            gsap.from(".hero-anim", {
-                y: 16,
-                opacity: 0,
-                filter: "blur(8px)",
-                duration: 1.2,
-                ease: "power3.out",
-                stagger: 0.15,
-                clearProps: "filter",
-            });
-
+            // Sin animación de entrada en el hero: el HTML aparece tal
+            // cual, nada de blur/fundido que se vea como reposicionamiento.
             gsap.utils.toArray("section.reveal").forEach((section) => {
                 gsap.from(section, {
                     y: 90,
@@ -113,7 +103,7 @@ export default function Start() {
 
             <section className="hero relative flex flex-col gap-[1.5em] min-w-3 max-w-[40em] mt-[2em] md:mt-[3em] pt-[2em] pb-[3.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden">
 
-                <div className="site-topbar hero-anim">
+                <div className="site-topbar">
                     <div className="site-head">
                         <h1 className="site-title">juandev site</h1>
                         <p className="site-sub">{t('start.tagline')}</p>
@@ -129,7 +119,7 @@ export default function Start() {
                     comprimida por la perspectiva) se ven arrastrarse. */}
                 <HeroScene />
 
-                <p className="site-intro hero-anim">
+                <p className="site-intro">
                     {t('start.intro')}
                 </p>
             </section>

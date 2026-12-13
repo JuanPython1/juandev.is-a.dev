@@ -233,6 +233,10 @@ html.dark .start-cta::before {
   flex-shrink: 0;
   opacity: 0.85;
   padding-top: 0.2em;
+  /* Alto reservado: el <pre> del reloj nace vacio (11 filas x 0.32em x
+     1.2 de interlineado = 4.22em) y al montar el texto empujaba la
+     escena hacia abajo. Con la reserva, nada se mueve al aparecer. */
+  min-height: 4.25em;
 }
 
 .site-intro {

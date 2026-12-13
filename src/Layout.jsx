@@ -8,13 +8,6 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 
 export default function Layout() {
     const location = useLocation();
-    const direction = location.state?.direction;
-    const enterClass =
-        direction === 'back'
-            ? 'page-enter-back'
-            : direction === 'forward'
-                ? 'page-enter-forward'
-                : 'page-enter';
 
     return (
         <SpotifyPlayerProvider>
@@ -34,7 +27,7 @@ export default function Layout() {
                 <Nav />
             </header>
 
-            <div key={location.pathname} className={`${enterClass} flex flex-col flex-grow`}>
+            <div key={location.pathname} className="flex flex-col flex-grow">
                 <Outlet />
             </div>
 

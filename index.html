@@ -7,6 +7,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#242424" />
+    <link rel="preload" href="/fonts/IosevkaNerdFont-Italic.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Fondo antes de que monte React: sin esto el primer pintado es
+         blanco y luego salta al tema de la página. */
+      html { background-color: #242424; }
+      html.dark { background-color: #e9eaee; }
+    </style>
     <link rel="preconnect" href="https://open.spotify.com" />
     <link rel="dns-prefetch" href="https://open.spotify.com" />
     <link rel="preconnect" href="https://i.scdn.co" />
