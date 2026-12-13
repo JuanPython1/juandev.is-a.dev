@@ -554,6 +554,14 @@ img {
   animation: project-tab-sweep 0.52s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Carrusel automático de tags (ContainerProject_Recent): el track lleva
+   el set duplicado y se desplaza -50% para un bucle sin salto. */
+@keyframes tags-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* About — philosophy block */
 .philosophy-block {
   @apply border-t-[0.0625em] border-b-[0.0625em] border-red-300 dark:border-red-200;
