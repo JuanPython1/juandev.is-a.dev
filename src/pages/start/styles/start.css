@@ -124,7 +124,7 @@
   }
 }
 
-/* Ancla de scroll: deja aire arriba al llegar desde "Desliza" */
+/* Ancla de scroll: deja aire arriba al llegar a proyectos */
 #proyectos {
   scroll-margin-top: 6em;
 }
@@ -207,7 +207,7 @@ html.dark .start-cta {
   font-family: "Iosevka Nerd Font", sans-serif;
   font-size: 0.9em;
   letter-spacing: 0.04em;
-  color: rgb(255 235 205 / 0.75);
+  color: rgb(254 226 226 / 0.75);
 }
 
 .site-clock {
@@ -222,11 +222,30 @@ html.dark .start-cta {
   font-size: 0.85em;
   line-height: 1.9;
   text-align: left;
-  color: rgb(255 235 205 / 0.85);
+  color: rgb(254 226 226 / 0.85);
+}
+
+/* Texto de cuerpo de Start en modo oscuro (charcoal): rosado red-100
+   (#fee2e2), como los párrafos de About/Contact. Los títulos siguen en
+   crema, igual que los h1/h2 de About/Contact en oscuro. En Tokio sigue
+   mandando la regla global html.dark [class*=font_juan] (tinta #1f2335). */
+.start-page .font_juan_text_trajectory {
+  color: #fee2e2;
 }
 
 html.dark .site-title {
-  color: #1f2335;
+  color: #565a6e;
+}
+
+/* Títulos de Start en Tokio: mismo gris que los títulos de About/Contact
+   (text-cream -> #565a6e en index.css). Solo titulares h1-h3; el texto
+   de cuerpo conserva su tinta y el título de proyecto sobre imagen
+   (blanco con !text-white) no se toca. */
+html.dark .start-page h2.font_juan_tittle,
+html.dark .start-page h2.font_juan_title_projects,
+html.dark .start-page h3.font_juan_title_projects,
+html.dark .start-page h3.font_juan_tittle_trajectory {
+  color: #565a6e;
 }
 
 html.dark .site-sub,

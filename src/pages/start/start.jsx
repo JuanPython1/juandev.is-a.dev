@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { IoChevronDown } from "react-icons/io5";
 import { MdArrowForward } from "react-icons/md";
 import { Ascii } from "ascii.rest/react";
 import { digitalClock } from "ascii.rest/pieces";
@@ -37,14 +36,6 @@ export default function Start() {
                 });
             });
 
-            gsap.to(".scroll-hint", {
-                y: 10,
-                duration: 0.9,
-                repeat: -1,
-                yoyo: true,
-                ease: "sine.inOut",
-            });
-
             gsap.to(".hero-scene", {
                 scale: 0.94,
                 opacity: 0.35,
@@ -61,17 +52,13 @@ export default function Start() {
         return () => ctx.revert();
     }, []);
 
-    const scrollToProjects = () => {
-        document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth" });
-    };
-
     return (
         <main ref={pageRef} className="start-page flex-grow">
 
             {/* Contenedor editorial: reloj, hero y secciones con ritmo uniforme */}
             <div className="max-w-[40em] mx-auto zoom-scale-root">
 
-            <section className="hero relative flex flex-col gap-[1em] min-w-3 max-w-[40em] pt-[1em] pb-[2.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden">
+            <section className="hero relative flex flex-col gap-[1em] min-w-3 max-w-[40em] mt-[2em] md:mt-[3em] pt-[2em] pb-[2.5em] px-[3em] md:px-[2em] mx-auto overflow-hidden">
 
                 <div className="site-topbar">
                     <div className="site-head">
@@ -88,16 +75,6 @@ export default function Start() {
                 <p className="site-intro">
                     {t('start.intro')}
                 </p>
-
-                <button
-                    type="button"
-                    onClick={scrollToProjects}
-                    aria-label={t('start.scrollHint')}
-                    className="scroll-hint self-center flex flex-col items-center gap-[0.25em] mt-[1.5em] text-red-300 dark:text-red-200 hover:text-cream transition-colors text-[0.75em] tracking-[0.2em] uppercase"
-                >
-                    {t('start.scrollHint')}
-                    <IoChevronDown size="1.5em" aria-hidden="true" />
-                </button>
             </section>
 
             <div className="start-sections">
