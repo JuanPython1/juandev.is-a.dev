@@ -86,12 +86,15 @@ const makeShojiWall = (backAtRight) => ({
         const u = backAtRight ? x / 39 : 1 - x / 39;
         // Una sola fuente de luz (la abertura): resplandor junto a ella
         // y una banda de niebla que deriva lento, como en la pieza.
-        const mist = Math.exp(-(((v - (0.52 + 0.03 * Math.sin(t * 0.4))) / 0.1) ** 2));
-        b += Math.exp(-(1 - u) * 5) * 0.3 + mist * 0.16;
+        const mist = Math.exp(-(((v - (0.52 + 0.08 * Math.sin(t * 0.45))) / 0.1) ** 2));
+        b += Math.exp(-(1 - u) * 5) * 0.3 + mist * 0.22 + Math.sin(x * 0.35 + y * 0.18 - t * 1.2) * 0.045;
         if (x % 10 === 0) b *= 0.3;
         let c = PINE.map((p, i) => mix(p, PINELIGHT[i], clamp(b * 2.0)));
         if (u > 0.85) c = c.map((v2, i) => mix(v2, SUN[i], ((u - 0.85) / 0.15) * 0.35));
         if (v > 0.78) c = c.map((v2) => v2 * 0.75);
+        // Respiro cálido: el tinte oscila lento como luz entre niebla
+        const warmth = 0.5 + 0.5 * Math.sin(t * 0.5 + v * 2);
+        c = c.map((v2, i) => mix(v2, [0.62, 0.55, 0.38][i], warmth * 0.18));
         return c;
     }, 0.25, true),
 });
@@ -114,7 +117,7 @@ const floorBoards = {
         if (x % 26 === 0) b *= 0.3;
         if ((y + board * 6) % 15 === 14) b *= 0.5;
         let c = PINE.map((p, i) => mix(p, MOSS[i], clamp(b * 1.7)));
-        const glow = Math.exp(-Math.hypot(x - 93, (y - 32) * 2.2) / 36) * 0.55 * (0.9 + 0.1 * Math.sin(t * 0.7));
+        const glow = Math.exp(-Math.hypot(x - (93 + 6 * Math.sin(t * 0.3)), (y - 32) * 2.2) / 36) * 0.62 * (0.8 + 0.35 * Math.sin(t * 0.7));
         c = c.map((v, i) => mix(v, SUN[i], glow));
         return c;
     }, 0.25, true),
@@ -126,17 +129,22 @@ const woodPiece = (cols, rows, vertical, name, litEnd = false) => ({
     meta: {
         name, category: "scenes",
         note: "ascii wood grain shaded in the misty forest palette",
-        cols, rows, cell: 1, fps: 0, ground: "#090f0e", palette: PALETTE,
+        cols, rows, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
     },
-    default: () => halftoneFrame(cols, rows, (x, y) => {
+    default: () => halftoneFrame(cols, rows, (x, y, t) => {
         const along = vertical ? x : y;
         const last = vertical ? cols - 1 : rows - 1;
         const litEdge = litEnd ? last : 0;
         const darkEdge = litEnd ? 0 : last;
         let b = 0.1 + (hash2(along, vertical ? 3 : 9) - 0.5) * 0.12 + (hash2(x, y) - 0.5) * 0.03;
-        if (along === litEdge) b += 0.3;
+        if (along === litEdge) b += 0.3 + Math.sin(t * 0.7 + along * 0.2) * 0.08;
         if (along === darkEdge) b *= 0.35;
-        return PINE.map((p, i) => mix(p, BARK[i], clamp(b * 2.2)));
+        let c = PINE.map((p, i) => mix(p, BARK[i], clamp(b * 2.2)));
+        if (along === litEdge) {
+            const warm = 0.35 * (0.5 + 0.5 * Math.sin(t * 0.7 + along * 0.2));
+            c = c.map((v2, i) => mix(v2, SUN[i], warm));
+        }
+        return c;
     }, 0.05, true),
 });
 const woodPostLeft = woodPiece(10, 110, true, "ascii wood post", true);
