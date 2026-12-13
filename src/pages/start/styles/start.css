@@ -276,6 +276,26 @@ html.dark .site-intro {
   color: rgb(31 35 53 / 0.8);
 }
 
+/* Experiencia laboral en Tokio: sin esto, las reglas globales aplastan
+   los rojos de empresa/periodo/ubicacion al mismo gris del resto y las
+   tarjetas pierden la jerarquia de color. El rojo de marca vuelve como
+   acento (un punto mas profundo que #c04b4b para el texto chico) y los
+   iconos crema pasan a la tinta tokio fuerte. */
+html.dark body .work-exp [class*="text-red-400"],
+html.dark body .work-exp [class*="text-red-300"] {
+  color: #a83a3a;
+}
+
+html.dark body .work-exp .text-cream {
+  color: #343b58;
+}
+
+/* Roles en tarjeta un escalon bajo el titular generico (1.15em): menos
+   masa, titulos parejos en dos lineas. El modal conserva su jerarquia. */
+.work-exp article .font_juan_title_projects {
+  font-size: 1em;
+}
+
 /* Pared de rejilla japonesa (shoji) detrás del cuadro del hero:
    papel cálido con celosía de madera; en oscuro va tenue a propósito
    para no pelear con la escena. Se desplaza con parallax propio. */

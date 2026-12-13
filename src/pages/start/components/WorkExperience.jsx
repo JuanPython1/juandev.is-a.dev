@@ -49,7 +49,7 @@ export default function WorkExperience() {
 
     return (
         <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.5em] w-full items-stretch">
+            <div className="work-exp grid grid-cols-1 md:grid-cols-2 gap-[1.5em] w-full items-stretch">
                 {experiences.map((exp) => {
                     const Icon = TYPE_ICON[exp.type] ?? MdWork;
 
@@ -69,13 +69,13 @@ export default function WorkExperience() {
                                 <span className="flex shrink-0 items-center justify-center w-[2em] h-[2em] rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 text-cream">
                                     <Icon size="1em" />
                                 </span>
-                                <p className="text-[0.65em] uppercase tracking-[0.2em] text-red-300 dark:text-[#c04b4b] truncate">
+                                <p className="text-[0.68em] uppercase tracking-[0.14em] text-cream/60 dark:text-[#565a6e] truncate">
                                     {exp.period}
                                 </p>
                             </div>
 
-                            <div className="flex flex-col gap-[0.125em] mt-[1em] min-w-0">
-                                <h3 className="font_juan_title_projects leading-snug text-balance">
+                            <div className="flex flex-col gap-[0.125em] mt-[0.85em] min-w-0">
+                                <h3 className="font_juan_title_projects leading-snug text-balance line-clamp-2">
                                     {t(`experience.items.${exp.id}.role`)}
                                 </h3>
                                 <p className="text-red-400 dark:text-[#c04b4b] text-[0.875em] font-semibold truncate">
@@ -83,8 +83,8 @@ export default function WorkExperience() {
                                 </p>
                             </div>
 
-                            <p className="flex items-center gap-[0.5em] mt-[0.5em] text-red-400 dark:text-[#c04b4b] text-[0.8em]">
-                                <IoLocationOutline size="1em" className="shrink-0 text-cream" />
+                            <p className="flex items-center gap-[0.5em] mt-[0.5em] text-cream/65 dark:text-[#565a6e] text-[0.8em]">
+                                <IoLocationOutline size="1em" className="shrink-0" />
                                 <span className="truncate">{t(`experience.items.${exp.id}.location`)}</span>
                             </p>
 
@@ -93,7 +93,7 @@ export default function WorkExperience() {
                                     type="button"
                                     onClick={() => setSelectedId(exp.id)}
                                     aria-haspopup="dialog"
-                                    className="flex w-full items-center justify-center gap-[0.375em] rounded-[0.2em] border border-red-300/40 dark:border-[#c04b4b]/45 px-[0.75em] py-[0.5em] text-cream text-[0.72em] uppercase tracking-[0.14em] transition-all duration-200 hover:bg-red-300/15 hover:border-red-300/70 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
+                                    className="flex w-full items-center justify-center gap-[0.375em] rounded-[0.2em] border border-red-300/40 dark:border-[#c04b4b]/45 px-[0.75em] py-[0.5em] text-cream text-[0.72em] uppercase tracking-[0.12em] transition-all duration-200 hover:bg-red-300/15 hover:border-red-300/70 dark:hover:bg-[#c04b4b]/10 dark:hover:border-[#c04b4b]/70 hover:text-cream"
                                 >
                                     {t("experience.showMore")}
                                 </button>
@@ -111,7 +111,7 @@ export default function WorkExperience() {
                 onClose={() => setSelectedId(null)}
             >
                 {selected && (
-                    <div className="surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.75em_2em_-0.5em_rgba(0,0,0,0.55)] dark:shadow-[0_0.5em_1.5em_rgba(31,35,53,0.12)] p-[1.5em] flex flex-col gap-[1em] w-[min(94vw,46rem)] max-h-[min(96dvh,60rem)] overflow-y-auto">
+                    <div className="work-exp surface-panel rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 shadow-[0_0.75em_2em_-0.5em_rgba(0,0,0,0.55)] dark:shadow-[0_0.5em_1.5em_rgba(31,35,53,0.12)] p-[1.5em] flex flex-col gap-[1em] w-[min(94vw,46rem)] max-h-[min(96dvh,60rem)] overflow-y-auto">
                         <div className="flex items-start gap-[0.75em]">
                             <span className="flex shrink-0 items-center justify-center w-[2.5em] h-[2.5em] rounded-[0.15em] border border-cream/10 dark:border-[#9aa0b8]/20 text-cream">
                                 {(() => {
@@ -140,18 +140,18 @@ export default function WorkExperience() {
                             </form>
                         </div>
 
-                        <div className="flex flex-col gap-[0.25em] text-red-400 dark:text-[#c04b4b] text-[0.8em]">
+                        <div className="flex flex-col gap-[0.25em] text-cream/65 dark:text-[#565a6e] text-[0.8em]">
                             <p className="flex items-center gap-[0.5em]">
-                                <IoCalendarOutline size="1em" className="shrink-0 text-cream" />
+                                <IoCalendarOutline size="1em" className="shrink-0" />
                                 {selected.period}
                             </p>
                             <p className="flex items-center gap-[0.5em]">
-                                <IoLocationOutline size="1em" className="shrink-0 text-cream" />
+                                <IoLocationOutline size="1em" className="shrink-0" />
                                 {t(`experience.items.${selected.id}.location`)}
                             </p>
                         </div>
 
-                        <ul className="flex flex-col gap-[0.5em] text-red-400 dark:text-[#c04b4b] text-[0.875em] text-left">
+                        <ul className="flex flex-col gap-[0.5em] text-cream/85 dark:text-[#343b58] text-[0.875em] leading-relaxed text-left">
                             {t(`experience.items.${selected.id}.bullets`, { returnObjects: true }).map((bullet, index) => (
                                 <li key={index} className="flex gap-[0.5em]">
                                     <span aria-hidden="true" className="mt-[0.65em] h-px w-[0.75em] shrink-0 bg-red-300/70 dark:bg-[#c04b4b]/70" />
