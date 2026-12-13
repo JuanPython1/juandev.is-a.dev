@@ -152,10 +152,17 @@ export default function HeroScene() {
                 al fondo, sin marco de cuadro. */}
             <div className="relative h-[15em] [perspective:900px]">
                 <div className="hero-tilt relative mx-auto mt-[1.5em] h-[12em] w-[72%] [transform-style:preserve-3d]">
-                    <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(#3a2a1c,#241a10)]" />
+                    <div aria-hidden="true" className="absolute inset-y-0 -inset-x-[1%] bg-[linear-gradient(#3a2a1c,#241a10)]" />
 
-                    <div className="absolute inset-0 overflow-hidden">
+                    <div className="absolute inset-y-0 -inset-x-[1%] overflow-hidden">
                         <Ascii piece={mistyForest} style={{ width: "100%", display: "block" }} />
+                    </div>
+
+                    <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[0.9em] overflow-hidden shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[0.9em] overflow-hidden shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />
                     </div>
 
                     <div aria-hidden="true" className="absolute inset-y-0 left-[15%] w-[1.4em] overflow-hidden shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
