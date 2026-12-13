@@ -139,13 +139,6 @@ const ContainerProject_Recent = ({ Projects }) => {
                         />
                         <span
                             aria-hidden="true"
-                            className={cn(
-                                "absolute left-0 top-0 h-[2px] w-full bg-cream/80 dark:bg-[#c04b4b] transition-opacity duration-300 ease-out",
-                                fade ? "opacity-100" : "opacity-0"
-                            )}
-                        />
-                        <span
-                            aria-hidden="true"
                             className="absolute right-[0.625em] top-[0.625em] flex items-center justify-center w-[1.75em] h-[1.75em] rounded-[0.15em] bg-charcoal/70 backdrop-blur-sm border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                         >
                             <MdOutlineOpenInFull size="0.9em" />
