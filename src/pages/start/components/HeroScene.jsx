@@ -180,8 +180,8 @@ export default function HeroScene() {
                 su contenedor con aire arriba y abajo: el borde que viene
                 hacia el espectador se proyecta mas alla del plano frontal,
                 y ese margen evita que roce el titulo o el intro. */}
-            <div className="relative h-[17em] [perspective:1200px]">
-                <div className="hero-tilt relative mx-auto mt-[2em] h-[13em] w-[84%] [transform-style:preserve-3d]">
+            <div className="relative h-[15.5em] [perspective:1200px]">
+                <div className="hero-tilt relative mx-auto mt-[1.25em] h-[13em] w-[84%] [transform-style:preserve-3d]">
                     <div aria-hidden="true" className="absolute inset-y-0 -inset-x-[1%] bg-[linear-gradient(#3a2a1c,#241a10)]" />
 
                     {/* Placeholder con el ground de la pieza: la caja ya
