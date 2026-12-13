@@ -90,11 +90,15 @@ const makeShojiWall = (backAtRight) => ({
         b += Math.exp(-(1 - u) * 5) * 0.3 + mist * 0.22 + Math.sin(x * 0.35 + y * 0.18 - t * 1.2) * 0.045;
         if (x % 10 === 0) b *= 0.3;
         let c = PINE.map((p, i) => mix(p, PINELIGHT[i], clamp(b * 2.0)));
-        if (u > 0.85) c = c.map((v2, i) => mix(v2, SUN[i], ((u - 0.85) / 0.15) * 0.35));
+        // El sol y el warmth se apagan hacia el piso: si el tinte dorado
+        // llegara claro hasta abajo, el punto quedaría chico y disperso
+        // (motas claras sobre el fondo), no madera sólida como el frente.
+        const lowFade = 1 - clamp((v - 0.7) / 0.3) * 0.85;
+        if (u > 0.85) c = c.map((v2, i) => mix(v2, SUN[i], ((u - 0.85) / 0.15) * 0.35 * lowFade));
         if (v > 0.78) c = c.map((v2) => v2 * 0.75);
         // Respiro cálido: el tinte oscila lento como luz entre niebla
         const warmth = 0.5 + 0.5 * Math.sin(t * 0.5 + v * 2);
-        c = c.map((v2, i) => mix(v2, [0.62, 0.55, 0.38][i], warmth * 0.18));
+        c = c.map((v2, i) => mix(v2, [0.62, 0.55, 0.38][i], warmth * 0.18 * lowFade));
         return c;
     }, 0.25, true),
 });
@@ -147,8 +151,10 @@ const woodPiece = (cols, rows, vertical, name, litEnd = false) => ({
         return c;
     }, 0.05, true),
 });
-const woodPostLeft = woodPiece(10, 110, true, "ascii wood post", true);
-const woodPostRight = woodPiece(10, 110, true, "ascii wood post", false);
+// 140 filas: con 110, el canvas del poste de borde (0.9em sobre un alto
+// de 12em) medía 9.9em y dejaba la franja de abajo sin píxeles de madera.
+const woodPostLeft = woodPiece(10, 140, true, "ascii wood post", true);
+const woodPostRight = woodPiece(10, 140, true, "ascii wood post", false);
 const woodBeam = woodPiece(160, 6, false, "ascii wood beam");
 const woodCeiling = woodPiece(160, 20, false, "ascii wood ceiling");
 
@@ -188,14 +194,14 @@ export default function HeroScene() {
 
                     <div
                         aria-hidden="true"
-                        className="shoji-side absolute left-0 top-0 h-full w-[7em] origin-left overflow-hidden [transform:rotateY(-90deg)]"
+                        className="shoji-side absolute left-0 top-0 h-full w-[7em] origin-left overflow-hidden bg-[#090f0e] [transform:rotateY(-90deg)]"
                     >
                         <Ascii piece={shojiWallLeft} label="" style={{ width: "100%", display: "block" }} />
                         <div className="absolute inset-0 [background:linear-gradient(to_right,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
                     </div>
                     <div
                         aria-hidden="true"
-                        className="shoji-side absolute right-0 top-0 h-full w-[7em] origin-right overflow-hidden [transform:rotateY(90deg)]"
+                        className="shoji-side absolute right-0 top-0 h-full w-[7em] origin-right overflow-hidden bg-[#090f0e] [transform:rotateY(90deg)]"
                     >
                         <Ascii piece={shojiWallRight} label="" style={{ width: "100%", display: "block" }} />
                         <div className="absolute inset-0 [background:linear-gradient(to_left,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
