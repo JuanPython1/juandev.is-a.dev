@@ -261,7 +261,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                         aria-label={t(`projects.items.${project.id}.title`)}
                                         aria-current={isActive ? "true" : undefined}
                                         className={cn(
-                                            "relative flex flex-1 min-w-[5.5em] aspect-square flex-col items-center justify-center gap-[0.25em] px-[0.4em] py-[0.4em] rounded-[0.15em] border leading-tight text-center transition-all duration-200",
+                                            "relative flex flex-1 min-w-[5.5em] aspect-square overflow-hidden flex-col items-center justify-center gap-[0.25em] px-[0.4em] py-[0.4em] rounded-[0.15em] border leading-tight text-center transition-all duration-200",
                                             isActive
                                                 ? "border-red-300/60 dark:border-[#c04b4b]/60 bg-red-300/10 dark:bg-[#c04b4b]/10 text-cream"
                                                 : "border-cream/15 dark:border-[#9aa0b8]/25 text-cream/60 hover:text-cream"
@@ -307,7 +307,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                                     onClick={() => goTo(index)}
                                     aria-current={isActive ? "true" : undefined}
                                     className={cn(
-                                        "relative flex flex-1 flex-col items-center justify-center gap-[0.35em] px-[0.75em] py-[0.75em] text-[0.8em] font_juan_title_projects leading-tight text-center transition-all duration-200 border-b border-cream/10 dark:border-[#9aa0b8]/20 last:border-b-0",
+                                        "relative flex flex-1 flex-col overflow-hidden items-center justify-center gap-[0.35em] px-[0.75em] py-[0.75em] text-[0.8em] font_juan_title_projects leading-tight text-center transition-all duration-200 border-b border-cream/10 dark:border-[#9aa0b8]/20 last:border-b-0",
                                         isActive
                                             ? "bg-red-300/10 dark:bg-[#c04b4b]/10 text-cream"
                                             : "text-cream/60 hover:text-cream hover:bg-red-300/5 dark:hover:bg-[#c04b4b]/5"

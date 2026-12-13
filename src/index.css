@@ -526,11 +526,15 @@ img {
 /** contenedor de proyectos **/
 
 @keyframes projectSelectorProgress {
+  /* scaleX (no width): la barra vive entre left/right del botón; con
+     width al 100% se pasaba del borde por el desplazamiento izquierdo. */
   from {
-    width: 0%;
+    transform: scaleX(0);
+    transform-origin: left;
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
+    transform-origin: left;
   }
 }
 
