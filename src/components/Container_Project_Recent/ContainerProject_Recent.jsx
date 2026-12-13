@@ -7,6 +7,10 @@ import { cn } from "@/lib/utils";
 import ButtonProject from "@components/buttonProject/ButtonProject";
 
 const AUTO_ADVANCE_MS = 8000;
+// Duración del fundido imagen/texto: el cambio de imagen ocurre justo
+// al terminar de desvanecerse (antes duraba 700ms y el cambio a los
+// 160ms se veía como un destello).
+const FADE_MS = 300;
 
 const ContainerProject_Recent = ({ Projects }) => {
     const { t, i18n } = useTranslation();
@@ -36,7 +40,7 @@ const ContainerProject_Recent = ({ Projects }) => {
             setTimeout(() => {
                 setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
                 setFade(false);
-            }, 70);
+            }, FADE_MS);
         });
 
         observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
@@ -50,31 +54,35 @@ const ContainerProject_Recent = ({ Projects }) => {
         setPendingIndex(nextIndex);
         setTimeout(() => {
             setSelectedIndex(nextIndex);
-        }, 160);
+        }, FADE_MS);
         setTimeout(() => {
             setFade(false);
             setPendingIndex(null);
-        }, 320);
+        }, FADE_MS + 30);
     };
 
     useEffect(() => {
         if (!autoPlay || isLightboxOpen || total <= 1) return;
 
         const timer = setTimeout(() => {
-            const next = (selectedIndex + 1) % total;
-            setFade(true);
-            setPendingIndex(next);
-            setTimeout(() => {
-                setSelectedIndex(next);
-            }, 160);
-            setTimeout(() => {
-                setFade(false);
-                setPendingIndex(null);
-            }, 320);
+            transitionTo((selectedIndex + 1) % total);
         }, AUTO_ADVANCE_MS);
 
         return () => clearTimeout(timer);
+        // transitionTo se recrea en cada render; basta selectedIndex
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [autoPlay, isLightboxOpen, selectedIndex, total]);
+
+    // Precarga de las demás capturas (ambos temas) para que el cambio
+    // no se vea a medio cargar.
+    useEffect(() => {
+        Projects.forEach((project) => {
+            const img = new Image();
+            img.src = project.img;
+            const imgLight = new Image();
+            imgLight.src = project.imgLight;
+        });
+    }, [Projects]);
 
     // La descripción tiene alto fijo con scroll interno: al cambiar de
     // proyecto se reinicia para leerla desde arriba.
@@ -133,7 +141,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                             loading="eager"
                             decoding="async"
                             className={cn(
-                                "w-full h-full object-contain bg-charcoal/40 dark:bg-brick/20 transition-opacity duration-700 ease-out",
+                                "w-full h-full object-contain bg-charcoal/40 dark:bg-brick/20 transition-opacity duration-300 ease-out",
                                 fade ? "opacity-0" : "opacity-100"
                             )}
                         />
@@ -148,7 +156,7 @@ const ContainerProject_Recent = ({ Projects }) => {
                     <div className="flex flex-col gap-[1.25em] p-[1.25em] sm:p-[1.5em]">
                         <div
                             className={cn(
-                                "flex flex-col gap-[0.5em] transition-[opacity,transform] duration-400 ease-out",
+                                "flex flex-col gap-[0.5em] transition-[opacity,transform] duration-300 ease-out",
                                 fade ? "opacity-0 translate-y-[0.25em]" : "opacity-100 translate-y-0"
                             )}
                         >
