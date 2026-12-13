@@ -71,9 +71,12 @@ function halftoneFrame(cols, rows, shade, lift, unscaled = false) {
 }
 
 // Paredes en ASCII con el mismo estilo de madera de los postes:
-// tablones verticales vetados oscuros; la luz de la abertura solo
-// acaricia el borde cercano. backAtRight espeja el resplandor.
-const makeShojiWall = (backAtRight) => ({
+// tablones verticales vetados oscuros. El sol apunta hacia la izquierda:
+// su amarillo va en una banda a media pared, cargado a la izquierda y
+// apenas un poco a la derecha (sunStrength), y no llega a los bordes
+// porque la pared frontal tapa esa luz junto a ella.
+// backAtRight orienta la banda según el lado de la pared.
+const makeShojiWall = (backAtRight, sunStrength) => ({
     meta: {
         name: "ascii wood wall", category: "scenes",
         note: "dark wood board wall shaded in the misty forest palette",
@@ -84,26 +87,30 @@ const makeShojiWall = (backAtRight) => ({
         const board = Math.floor(x / 10);
         let b = 0.08 + (hash2(board, 7) - 0.5) * 0.07 + (hash2(x, 3) - 0.5) * 0.05;
         const u = backAtRight ? x / 39 : 1 - x / 39;
-        // Una sola fuente de luz (la abertura): resplandor junto a ella
+        // Banda del sol a media pared (u≈0.62), lejos de ambos bordes;
+        // la fuerza la pone sunStrength: izquierda plena, derecha apenas.
+        const sunBand = Math.exp(-(((u - 0.62) / 0.25) ** 2)) * sunStrength;
+        // Una sola fuente de luz (la abertura): resplandor en la banda
         // y una banda de niebla que deriva lento, como en la pieza.
         const mist = Math.exp(-(((v - (0.52 + 0.08 * Math.sin(t * 0.45))) / 0.1) ** 2));
-        b += Math.exp(-(1 - u) * 5) * 0.3 + mist * 0.22 + Math.sin(x * 0.35 + y * 0.18 - t * 1.2) * 0.045;
+        b += sunBand * 0.3 + mist * 0.22 + Math.sin(x * 0.35 + y * 0.18 - t * 1.2) * 0.045;
         if (x % 10 === 0) b *= 0.3;
         let c = PINE.map((p, i) => mix(p, PINELIGHT[i], clamp(b * 2.0)));
         // El sol y el warmth se apagan hacia el piso: si el tinte dorado
         // llegara claro hasta abajo, el punto quedaría chico y disperso
         // (motas claras sobre el fondo), no madera sólida como el frente.
         const lowFade = 1 - clamp((v - 0.7) / 0.3) * 0.85;
-        if (u > 0.85) c = c.map((v2, i) => mix(v2, SUN[i], ((u - 0.85) / 0.15) * 0.35 * lowFade));
+        c = c.map((v2, i) => mix(v2, SUN[i], sunBand * 0.45 * lowFade));
         if (v > 0.78) c = c.map((v2) => v2 * 0.75);
-        // Respiro cálido: el tinte oscila lento como luz entre niebla
+        // Respiro cálido: el tinte oscila lento como luz entre niebla,
+        // solo dentro de la banda del sol (nada de amarillo en los bordes).
         const warmth = 0.5 + 0.5 * Math.sin(t * 0.5 + v * 2);
-        c = c.map((v2, i) => mix(v2, [0.62, 0.55, 0.38][i], warmth * 0.18 * lowFade));
+        c = c.map((v2, i) => mix(v2, [0.62, 0.55, 0.38][i], warmth * 0.18 * lowFade * sunBand));
         return c;
     }, 0.25, true),
 });
-const shojiWallLeft = makeShojiWall(false);
-const shojiWallRight = makeShojiWall(true);
+const shojiWallLeft = makeShojiWall(false, 1);
+const shojiWallRight = makeShojiWall(true, 0.3);
 
 // Piso en ASCII: tablones front-to-back con veta y un claro de sol cálido.
 const floorBoards = {
@@ -197,14 +204,14 @@ export default function HeroScene() {
                         className="shoji-side absolute left-0 top-0 h-full w-[7em] origin-left overflow-hidden bg-[#090f0e] [transform:rotateY(-90deg)]"
                     >
                         <Ascii piece={shojiWallLeft} label="" style={{ width: "100%", display: "block" }} />
-                        <div className="absolute inset-0 [background:linear-gradient(to_right,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
+                        <div className="absolute inset-0 [background:linear-gradient(to_right,transparent_8%,rgba(255,214,150,0.2)_38%,transparent_72%,rgba(0,0,0,0.35))]" />
                     </div>
                     <div
                         aria-hidden="true"
                         className="shoji-side absolute right-0 top-0 h-full w-[7em] origin-right overflow-hidden bg-[#090f0e] [transform:rotateY(90deg)]"
                     >
                         <Ascii piece={shojiWallRight} label="" style={{ width: "100%", display: "block" }} />
-                        <div className="absolute inset-0 [background:linear-gradient(to_left,rgba(255,214,150,0.18),transparent_45%,rgba(0,0,0,0.35))]" />
+                        <div className="absolute inset-0 [background:linear-gradient(to_right,rgba(0,0,0,0.35),transparent_28%,rgba(255,214,150,0.07)_62%,transparent_92%)]" />
                     </div>
 
                     <div
