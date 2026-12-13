@@ -123,9 +123,11 @@ export default function Start() {
                     </div>
                 </div>
 
-                <div className="hero-anim">
-                    <HeroScene />
-                </div>
+                {/* Sin hero-anim a proposito: el blur + desplazamiento de
+                    la entrada obliga a re-rasterizar el canvas 3D cada
+                    fotograma y los puntos del piso (textura densa y
+                    comprimida por la perspectiva) se ven arrastrarse. */}
+                <HeroScene />
 
                 <p className="site-intro hero-anim">
                     {t('start.intro')}

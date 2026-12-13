@@ -315,28 +315,25 @@
   z-index: 1;
 }
 
-/* Transición entre páginas: la entrante se desliza siguiendo el gesto
-   (adelante entra desde abajo, atrás desde arriba). Sin estado de
-   dirección, fundido neutro. Solo con movimiento permitido. */
+/* Transición entre páginas: solo fundido, sin desplazamiento. Un
+   translate sobre el contenedor obliga a re-rasterizar la escena 3D
+   del hero como textura durante la entrada (en Safari se ve como
+   bloques), aunque no haya canvas ASCII de por medio. */
 @keyframes page-in-up {
   from {
     opacity: 0;
-    transform: translateY(2em);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes page-in-down {
   from {
     opacity: 0;
-    transform: translateY(-2em);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 

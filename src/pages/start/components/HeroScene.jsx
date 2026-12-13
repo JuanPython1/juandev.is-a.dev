@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Ascii } from "ascii.rest/react";
 import { mistyForest } from "ascii.rest/pieces";
 
@@ -117,12 +118,12 @@ const floorBoards = {
     meta: {
         name: "ascii floor boards", category: "scenes",
         note: "floor boards shaded in the misty forest palette",
-        // 64 filas: el canvas (ancho/2) debe superar los 7em de
-        // profundidad del piso tambien en pantallas angostas; las
-        // filas visibles no cambian (la veta usa coordenadas absolutas).
-        cols: 128, rows: 64, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
+        // 58 filas: el canvas debe superar los 7em de profundidad del
+        // piso tambien en pantallas angostas; las filas visibles no
+        // cambian (la veta usa coordenadas absolutas).
+        cols: 128, rows: 58, cell: 1, fps: 12, ground: "#090f0e", palette: PALETTE,
     },
-    default: () => halftoneFrame(128, 64, (x, y, t) => {
+    default: () => halftoneFrame(128, 58, (x, y, t) => {
         // tablones como los de la pared frontal: tono por pieza, veta a
         // lo largo, juntas de testero y luz derramada desde el fondo,
         // con el claro de sol alineado bajo el sol de la escena (73%)
@@ -172,6 +173,22 @@ const woodBeam = woodPiece(160, 6, false, "ascii wood beam");
 const woodCeiling = woodPiece(160, 72, false, "ascii wood ceiling");
 
 export default function HeroScene() {
+    // La escena central se monta al instante; el resto de la madera se
+    // difiere a tiempo idle. Cada canvas dibuja su primer fotograma
+    // completo de forma sincrona (~57k celdas entre los 10): si montan
+    // todos en el mismo flush, el primer pintado espera a todos y el
+    // ASCII "tarda en cargar" (se ven solo los fondos planos). Sin
+    // cargando: los paneles ya llevan su fondo oscuro.
+    const [warm, setWarm] = useState(false);
+    useEffect(() => {
+        if (window.requestIdleCallback) {
+            const id = window.requestIdleCallback(() => setWarm(true), { timeout: 250 });
+            return () => window.cancelIdleCallback(id);
+        }
+        const id = setTimeout(() => setWarm(true), 60);
+        return () => clearTimeout(id);
+    }, []);
+
     return (
         <div className="hero-scene w-full">
             {/* Habitación japonesa en 3D (CSS preserve-3d): paredes shoji a los
@@ -188,38 +205,38 @@ export default function HeroScene() {
                         <Ascii piece={mistyForest} style={{ width: "100%", display: "block" }} />
                     </div>
 
-                    <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[0.9em] overflow-hidden shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
-                        <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[0.9em] overflow-hidden bg-[#090f0e] shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        {warm && <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
-                    <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[0.9em] overflow-hidden shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
-                        <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-y-0 right-0 w-[0.9em] overflow-hidden bg-[#090f0e] shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        {warm && <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
 
-                    <div aria-hidden="true" className="absolute inset-y-0 left-[15%] w-[1.4em] overflow-hidden shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
-                        <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-y-0 left-[15%] w-[1.4em] overflow-hidden bg-[#090f0e] shadow-[0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        {warm && <Ascii piece={woodPostLeft} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
-                    <div aria-hidden="true" className="absolute inset-y-0 right-[15%] w-[1.4em] overflow-hidden shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
-                        <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-y-0 right-[15%] w-[1.4em] overflow-hidden bg-[#090f0e] shadow-[-0.2em_0_0.4em_rgba(0,0,0,0.35)]">
+                        {warm && <Ascii piece={woodPostRight} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
-                    <div aria-hidden="true" className="absolute inset-x-0 top-[9%] h-[0.9em] overflow-hidden shadow-[0_0.35em_0.5em_rgba(0,0,0,0.4)]">
-                        <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-x-0 top-[9%] h-[0.9em] overflow-hidden bg-[#090f0e] shadow-[0_0.35em_0.5em_rgba(0,0,0,0.4)]">
+                        {warm && <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
-                    <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[15%] h-[0.8em] overflow-hidden shadow-[0_0.2em_0.4em_rgba(0,0,0,0.4)]">
-                        <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />
+                    <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[15%] h-[0.8em] overflow-hidden bg-[#090f0e] shadow-[0_0.2em_0.4em_rgba(0,0,0,0.4)]">
+                        {warm && <Ascii piece={woodBeam} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
 
                     <div
                         aria-hidden="true"
                         className="shoji-side absolute left-0 top-0 h-full w-[7em] origin-left overflow-hidden bg-[#090f0e] [transform:rotateY(-90deg)]"
                     >
-                        <Ascii piece={shojiWallLeft} label="" style={{ width: "100%", display: "block" }} />
+                        {warm && <Ascii piece={shojiWallLeft} label="" style={{ width: "100%", display: "block" }} />}
                         <div className="absolute inset-0 [background:linear-gradient(to_right,transparent_8%,rgba(255,214,150,0.2)_38%,transparent_72%,rgba(0,0,0,0.35))]" />
                     </div>
                     <div
                         aria-hidden="true"
                         className="shoji-side absolute right-0 top-0 h-full w-[7em] origin-right overflow-hidden bg-[#090f0e] [transform:rotateY(90deg)]"
                     >
-                        <Ascii piece={shojiWallRight} label="" style={{ width: "100%", display: "block" }} />
+                        {warm && <Ascii piece={shojiWallRight} label="" style={{ width: "100%", display: "block" }} />}
                         <div className="absolute inset-0 [background:linear-gradient(to_right,rgba(0,0,0,0.35),transparent_28%,rgba(255,214,150,0.07)_62%,transparent_92%)]" />
                     </div>
 
@@ -227,7 +244,7 @@ export default function HeroScene() {
                         aria-hidden="true"
                         className="absolute left-0 top-0 h-[7em] w-full origin-top overflow-hidden bg-[#171310] [transform:rotateX(90deg)]"
                     >
-                        <Ascii piece={woodCeiling} label="" style={{ width: "100%", display: "block" }} />
+                        {warm && <Ascii piece={woodCeiling} label="" style={{ width: "100%", display: "block" }} />}
                         <div className="absolute inset-0 bg-black/30" />
                     </div>
 
@@ -235,7 +252,7 @@ export default function HeroScene() {
                         aria-hidden="true"
                         className="room-floor absolute bottom-0 left-0 h-[7em] w-full origin-bottom overflow-hidden [transform:rotateX(-90deg)]"
                     >
-                        <Ascii piece={floorBoards} label="" style={{ width: "100%", display: "block" }} />
+                        {warm && <Ascii piece={floorBoards} label="" style={{ width: "100%", display: "block" }} />}
                     </div>
 
                     {/* Chaflanes de union: tiras en diagonal de 45° que
