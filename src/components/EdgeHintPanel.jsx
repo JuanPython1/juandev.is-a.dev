@@ -1,4 +1,5 @@
 import { Hand } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
@@ -15,6 +16,19 @@ const PANEL_HEIGHT = 'h-[10rem]';
 export default function EdgeHintPanel({ dir, open }) {
     const { t } = useTranslation();
     const isDown = dir === 'down';
+
+    // Al cerrar, el contenido se mantiene montado mientras el panel se
+    // colapsa (animacion inversa) y se desmonta al terminar: sin esto el
+    // mensaje desaparecia de golpe y solo se veia la franja vacia cerrar.
+    const [contentMounted, setContentMounted] = useState(open);
+    useEffect(() => {
+        if (open) {
+            setContentMounted(true);
+            return;
+        }
+        const timer = setTimeout(() => setContentMounted(false), 300);
+        return () => clearTimeout(timer);
+    }, [open]);
 
     return (
         <div
@@ -35,10 +49,12 @@ export default function EdgeHintPanel({ dir, open }) {
                         'border-red-300/40 dark:border-red-200/25 bg-charcoal/92 dark:bg-brick/92 backdrop-blur-md',
                         // Unica diferencia entre bordes: la costura del lado
                         // que da al contenido (dentro de los mismos 10rem).
-                        isDown ? 'border-t' : 'border-b'
+                        isDown ? 'border-t' : 'border-b',
+                        'transition-opacity duration-200',
+                        open ? 'opacity-100' : 'opacity-0'
                     )}
                 >
-                    {open && (
+                    {contentMounted && (
                         <>
                             <span
                                 className={cn(
