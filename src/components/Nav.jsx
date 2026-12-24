@@ -1,4 +1,4 @@
-import { BookUser, Hand, TentTree, UserSearch } from 'lucide-react';
+import { BookUser, TentTree, UserSearch } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -19,49 +19,20 @@ const EDGE_COOLDOWN_MS = 1500;
 const EDGE_DELTA_THRESHOLD = 30;
 const EDGE_ACCUM_RESET_MS = 120;
 const EDGE_ARM_MIN_MS = 500;
+// Sin aviso armado, el borde inferior es el fondo real (tolerancia corta).
+// Con el aviso abierto, el panel bajo el footer crece el documento 10rem
+// (160px) igual que el de arriba empuja el contenido: la tolerancia amplia
+// solo aplica en ese estado para que el aviso no se desarme solo ni el
+// segundo gesto se pierda mientras el Layout desplaza al fondo.
+const EDGE_BOTTOM_TOLERANCE_PX = 48;
+const EDGE_OPEN_BOTTOM_TOLERANCE_PX = 176;
 const IS_MAC_DESKTOP = typeof navigator !== 'undefined'
     && /Macintosh/.test(navigator.userAgent)
     && (navigator.maxTouchPoints ?? 0) === 0;
 // En Mac el trackpad emite deltas pequeños y continuos; el mouse emite saltos grandes.
 const isMouseLikeWheel = (e) => !IS_MAC_DESKTOP || Math.abs(e.deltaY) >= 50 || e.deltaMode === 1;
 
-function ScrollEdgeHint({ dir }) {
-    const { t } = useTranslation();
-    if (!dir) return null;
-    const isDown = dir === 'down';
-    return (
-        <div
-            className={cn(
-                'fixed left-1/2 -translate-x-1/2 z-10 pointer-events-none',
-                'flex items-center gap-[0.75em] px-[1em] py-[0.7em]',
-                'rounded-[0.85em] border border-red-300/40 dark:border-red-200/25',
-                'bg-charcoal/92 dark:bg-brick/92 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]',
-                'max-w-[calc(100vw-2rem)]',
-                isDown
-                    ? 'bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+6.5rem))] md:bottom-[2.5rem] motion-safe:animate-[scroll-hint-in-up_0.28s_ease-out]'
-                    : 'top-[max(1.25rem,env(safe-area-inset-top)+1.25rem)] md:top-[2rem] motion-safe:animate-[scroll-hint-in-down_0.28s_ease-out]'
-            )}
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-        >
-            <span
-                className={cn(
-                    'shrink-0 text-red-200 dark:text-red-100 motion-reduce:animate-none',
-                    isDown ? 'motion-safe:animate-[scroll-hand-down_1.1s_ease-in-out_infinite]' : 'motion-safe:animate-[scroll-hand-up_1.1s_ease-in-out_infinite]'
-                )}
-                aria-hidden="true"
-            >
-                <Hand size="1.3em" />
-            </span>
-            <p className="text-[0.72em] leading-snug tracking-[0.14em] uppercase text-left font-medium text-cream">
-                {isDown ? t('nav.scrollNext') : t('nav.scrollPrev')}
-            </p>
-        </div>
-    );
-}
-
-export default function Nav() {
+export default function Nav({ onEdgeHintChange }) {
     const { t } = useTranslation();
     const location = useLocation();
     const navigate = useNavigate();
@@ -76,6 +47,12 @@ export default function Nav() {
     const touchStartYRef = useRef(null);
     const touchStartXRef = useRef(null);
     const [edgeHint, setEdgeHint] = useState(null);
+
+    // El aviso ya no se pinta aqui: se reporta al Layout, que muestra el
+    // panel deslizante en el borde correspondiente (arriba o bajo el footer).
+    useEffect(() => {
+        onEdgeHintChange?.(edgeHint?.dir ?? null);
+    }, [edgeHint, onEdgeHintChange]);
     const activeIndex = links.findIndex(link => link.to === location.pathname);
 
     const clearEdgeArm = useCallback(() => {
@@ -118,7 +95,7 @@ export default function Nav() {
         if (document.querySelector('dialog[open]')) return;
 
         const doc = document.documentElement;
-        const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 48;
+        const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - (edgeArmRef.current ? EDGE_OPEN_BOTTOM_TOLERANCE_PX : EDGE_BOTTOM_TOLERANCE_PX);
         const atTop = window.scrollY <= 48;
         const atEdge = dir === 'down' ? atBottom : atTop;
         if (!atEdge) {
@@ -252,7 +229,7 @@ export default function Nav() {
         if (IS_MAC_DESKTOP) return;
         const onScroll = () => {
             const doc = document.documentElement;
-            const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 48;
+            const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - (edgeArmRef.current ? EDGE_OPEN_BOTTOM_TOLERANCE_PX : EDGE_BOTTOM_TOLERANCE_PX);
             const atTop = window.scrollY <= 48;
             const armed = edgeArmRef.current;
             const currentIndex = links.findIndex(link => link.to === location.pathname);
@@ -307,15 +284,12 @@ export default function Nav() {
     }, []);
 
     return (
-        <>
-        <ScrollEdgeHint dir={edgeHint?.dir ?? null} />
-        {/* Componente de Navegacion — dock horizontal abajo en móvil (con safe-area),
-        rail vertical a la izquierda en PC, centrado y separado del contenido */}
+        // Componente de Navegacion — dock horizontal abajo en móvil (con safe-area),
+        // rail vertical a la izquierda en PC, centrado y separado del contenido
         <nav
             ref={navRef}
             className="flex fixed z-10 surface-panel nav-bar rounded-[0.5em] flex-row items-center gap-[0.75em] bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 py-[0.4375em] px-[0.875em] max-w-[calc(100vw-2rem)] [font-size:var(--zoom-scale)] md:flex-col md:bottom-auto md:left-[max(calc(2.5*var(--zoom-scale)),calc((100vw-40*var(--zoom-scale))/2-3*var(--zoom-scale)))] md:top-1/2 md:translate-x-0 md:-translate-y-1/2 md:gap-[0.625em] md:py-[0.625em] md:px-[0.4375em] md:[font-size:calc(var(--zoom-scale)*0.8)]"
         >
-
             {/* Links e indicador rojo de la pagina activa */}
             <div className="relative flex flex-row items-center gap-[0.5em] md:flex-col">
                 <div
@@ -359,6 +333,5 @@ export default function Nav() {
                 <ButtonThemeMode />
             </div>
         </nav>
-        </>
     );
 }

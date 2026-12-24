@@ -180,28 +180,6 @@
   }
 }
 
-@keyframes scroll-hint-in-up {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 1em);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-@keyframes scroll-hint-in-down {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -1em);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .reveal {
