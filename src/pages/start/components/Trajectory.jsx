@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
     SiHtml5,
-    SiCss,
+    SiCss3,
     SiJavascript,
     SiTypescript,
     SiReact,
@@ -12,7 +12,7 @@ import {
     SiClaude,
     SiNextdotjs,
     SiSupabase,
-    SiNuxt,
+    SiNuxtdotjs,
     SiExpress,
     SiMongodb,
 } from "react-icons/si";
@@ -21,7 +21,7 @@ import trayectoriaData from "@data/Trajectory.json";
 
 const COMPONENT_ICONS = {
     html: SiHtml5,
-    css: SiCss,
+    css: SiCss3,
     js: SiJavascript,
     ts: SiTypescript,
     react: SiReact,
@@ -32,7 +32,7 @@ const COMPONENT_ICONS = {
     ai: SiClaude,
     nextjs: SiNextdotjs,
     supabase: SiSupabase,
-    nuxt: SiNuxt,
+    nuxt: SiNuxtdotjs,
     express: SiExpress,
     mongodb: SiMongodb,
 };
