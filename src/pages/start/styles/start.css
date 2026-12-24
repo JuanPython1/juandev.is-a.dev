@@ -245,6 +245,8 @@ html.dark .start-cta::before {
   font-size: 0.85em;
   line-height: 1.9;
   text-align: left;
+  /* Sin palabras huerfanas al final del parrafo: cierre limpio. */
+  text-wrap: pretty;
   color: rgb(254 226 226 / 0.85);
 }
 

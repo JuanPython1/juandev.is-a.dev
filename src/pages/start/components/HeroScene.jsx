@@ -173,13 +173,16 @@ const woodCeiling = woodPiece(160, 72, false, "ascii wood ceiling");
 
 export default function HeroScene() {
     return (
-        <div className="hero-scene w-full">
+        <div className="hero-scene w-full overflow-hidden border border-white/10 bg-[#090f0e] shadow-[0_1.5em_3em_rgba(0,0,0,0.35)] dark:border-black/15 dark:shadow-[0_1.5em_3em_rgba(31,35,53,0.20)]">
             {/* Habitación japonesa en 3D (CSS preserve-3d): paredes shoji a los
                 lados, piso de madera y la escena ASCII como vista exterior
-                al fondo, sin marco de cuadro. La habitación va centrada en
-                su contenedor con aire arriba y abajo: el borde que viene
-                hacia el espectador se proyecta mas alla del plano frontal,
-                y ese margen evita que roce el titulo o el intro. */}
+                al fondo. La tarjeta exterior le da el contorno (borde
+                recto + sombra, fiel a la geometria ortogonal de la
+                habitacion) y sus bordes quedan alineados con el
+                topbar y el intro; la habitación va centrada en su contenedor
+                con aire arriba y abajo: el borde que viene hacia el
+                espectador se proyecta mas alla del plano frontal, y ese
+                margen evita que roce el titulo o el intro. */}
             <div className="relative h-[15.5em] [perspective:1200px]">
                 <div className="hero-tilt relative mx-auto mt-[1.25em] h-[13em] w-[84%] [transform-style:preserve-3d]">
                     <div aria-hidden="true" className="absolute inset-y-0 -inset-x-[1%] bg-[linear-gradient(#3a2a1c,#241a10)]" />
