@@ -13,7 +13,6 @@ export default function Layout() {
         <SpotifyPlayerProvider>
         <div className="flex flex-col min-h-screen surface-panel">
 
-            <div className="page-bg" aria-hidden="true" />
             <SideRays
                 className="side-rays-bg"
                 rayColor1="#fca5a5"
