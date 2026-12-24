@@ -15,10 +15,11 @@ export default function Layout() {
 
             <SideRays
                 className="side-rays-bg"
-                rayColor1="#fca5a5"
-                rayColor2="#ffebcd"
-                intensity={0.7}
-                opacity={0.28}
+                rayColor1="#ffc46b"
+                rayColor2="#fff1cf"
+                intensity={1.15}
+                glow={1.3}
+                opacity={0.55}
             />
 
             <div className="page-content flex flex-col flex-grow min-h-screen">
