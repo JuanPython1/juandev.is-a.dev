@@ -12,9 +12,17 @@ export default function Layout() {
     const location = useLocation();
     const [edgeHintDir, setEdgeHintDir] = useState(null);
 
-    // El panel bajo el footer crece el documento: al abrirse, desplazar al
-    // fondo (tras la transicion de 300ms) para que quede entero en pantalla.
+    // Al abrirse el panel de arriba, fijar el scroll en 0 (el usuario esta
+    // a <=48px del inicio): sin esto, el crecimiento del panel sobre el
+    // contenido empuja la posicion de anclaje del navegador y el aviso se
+    // desarma solo o queda fuera de pantalla. En 0 el anclaje no salta.
     useEffect(() => {
+        if (edgeHintDir === 'up') {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            return;
+        }
+        // El panel bajo el footer crece el documento: al abrirse, desplazar al
+        // fondo (tras la transicion de 300ms) para que quede entero en pantalla.
         if (edgeHintDir !== 'down') return;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const timer = setTimeout(() => {

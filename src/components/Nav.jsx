@@ -26,6 +26,13 @@ const EDGE_ARM_MIN_MS = 500;
 // segundo gesto se pierda mientras el Layout desplaza al fondo.
 const EDGE_BOTTOM_TOLERANCE_PX = 48;
 const EDGE_OPEN_BOTTOM_TOLERANCE_PX = 176;
+const EDGE_TOP_TOLERANCE_PX = 48;
+// Tras abrir abajo hay 1s de gracia (apertura + auto-scroll al fondo);
+// pasada, un solo scroll alejandose ya oculta el panel.
+const EDGE_OPEN_GRACE_MS = 1000;
+// El rearmado por llegada tras un cierre exige que el cierre haya asentado
+// (transicion de 300ms + margen) para no rearmar con el anclaje del navegador.
+const EDGE_REOPEN_SETTLE_MS = 400;
 const IS_MAC_DESKTOP = typeof navigator !== 'undefined'
     && /Macintosh/.test(navigator.userAgent)
     && (navigator.maxTouchPoints ?? 0) === 0;
@@ -39,6 +46,11 @@ export default function Nav({ onEdgeHintChange }) {
     const navRef = useRef(null);
     const lastNavigate = useRef(0);
     const lastEdgeNavigate = useRef(0);
+    // Cierre por alejarse del borde: direccion, cuando ocurrio y si el scroll
+    // volvio a salir de la zona despues (ver efecto de scroll).
+    const edgeClosedDirRef = useRef(null);
+    const edgeClosedAtRef = useRef(0);
+    const edgeExitSeenRef = useRef(false);
     const edgeArmRef = useRef(null);
     const edgeAccumRef = useRef(0);
     const edgeAccumDirRef = useRef(null);
@@ -61,7 +73,17 @@ export default function Nav({ onEdgeHintChange }) {
         edgeAccumDirRef.current = null;
         edgeGestureLockedRef.current = false;
         clearTimeout(edgeAccumTimerRef.current);
+        // Sin cooldown pendiente tras desarmar: el gesto de reapertura al
+        // volver al borde entra de inmediato (antes lo tragaba la ventana
+        // de 1500ms y el panel a veces no reaparecia).
+        lastEdgeNavigate.current = 0;
         setEdgeHint(null);
+    }, []);
+
+    const markEdgeClosed = useCallback((dir) => {
+        edgeClosedDirRef.current = dir;
+        edgeClosedAtRef.current = Date.now();
+        edgeExitSeenRef.current = false;
     }, []);
 
     const handleWheel = useCallback((e) => {
@@ -96,7 +118,7 @@ export default function Nav({ onEdgeHintChange }) {
 
         const doc = document.documentElement;
         const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - (edgeArmRef.current ? EDGE_OPEN_BOTTOM_TOLERANCE_PX : EDGE_BOTTOM_TOLERANCE_PX);
-        const atTop = window.scrollY <= 48;
+        const atTop = window.scrollY <= EDGE_TOP_TOLERANCE_PX;
         const atEdge = dir === 'down' ? atBottom : atTop;
         if (!atEdge) {
             if (edgeArmRef.current?.dir === dir) clearEdgeArm();
@@ -116,6 +138,7 @@ export default function Nav({ onEdgeHintChange }) {
         if (!sameDirArmed) {
             // Primer intento: armar y mostrar aviso (nunca navegar).
             if (now - lastEdgeNavigate.current < 400) return;
+            edgeClosedDirRef.current = null; edgeExitSeenRef.current = false;
             edgeArmRef.current = { dir, ts: now };
             lastEdgeNavigate.current = now;
             setEdgeHint({ dir });
@@ -224,24 +247,50 @@ export default function Nav({ onEdgeHintChange }) {
         };
     }, [attemptEdgeNavigate]);
 
-    // Armar aviso al llegar al borde y desarmar al alejarse.
+    // Unico efecto de scroll para armar/desarmar, en todas las plataformas:
+    // - Alejarse del borde desarma siempre (animacion inversa). Abajo hay
+    //   gracia de 1s mientras abre y el Layout desplaza al fondo; pasada,
+    //   un solo scroll alejandose ya oculta el panel.
+    // - Llegar al borde arma en no-Mac siempre. Tras un cierre por alejarse,
+    //   el rearmado por llegada exige salir y volver a la zona DESPUES de
+    //   que el cierre asentara: el anclaje del navegador al cerrar un panel
+    //   arriba devuelve la posicion al borde sin gesto, y rearmar ahi
+    //   dejaba el panel oscilando a media transicion en paginas cortas.
+    // - En Mac sin cierre previo, la llegada no arma: solo gesto (como antes).
     useEffect(() => {
-        if (IS_MAC_DESKTOP) return;
         const onScroll = () => {
             const doc = document.documentElement;
-            const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - (edgeArmRef.current ? EDGE_OPEN_BOTTOM_TOLERANCE_PX : EDGE_BOTTOM_TOLERANCE_PX);
-            const atTop = window.scrollY <= 48;
             const armed = edgeArmRef.current;
+            const distBottom = doc.scrollHeight - (window.innerHeight + window.scrollY);
+            const atTop = window.scrollY <= EDGE_TOP_TOLERANCE_PX;
             const currentIndex = links.findIndex(link => link.to === location.pathname);
 
             if (armed) {
-                if (armed.dir === 'down' && !atBottom) { clearEdgeArm(); return; }
-                if (armed.dir === 'up' && !atTop) { clearEdgeArm(); return; }
+                const bottomTolerance = armed.dir === 'down' && Date.now() - armed.ts < EDGE_OPEN_GRACE_MS
+                    ? EDGE_OPEN_BOTTOM_TOLERANCE_PX
+                    : EDGE_BOTTOM_TOLERANCE_PX;
+                if (armed.dir === 'down' && distBottom > bottomTolerance) { markEdgeClosed('down'); clearEdgeArm(); return; }
+                if (armed.dir === 'up' && !atTop) { markEdgeClosed('up'); clearEdgeArm(); return; }
                 return;
             }
 
+            const closedDir = edgeClosedDirRef.current;
+            if (closedDir) {
+                const outsideZone = closedDir === 'down' ? distBottom > EDGE_BOTTOM_TOLERANCE_PX : !atTop;
+                if (outsideZone) {
+                    edgeExitSeenRef.current = true;
+                    return;
+                }
+                if (!edgeExitSeenRef.current) return;
+                edgeExitSeenRef.current = false;
+                if (Date.now() - edgeClosedAtRef.current < EDGE_REOPEN_SETTLE_MS) return;
+            } else if (IS_MAC_DESKTOP) return;
+
+            const atBottom = distBottom <= EDGE_BOTTOM_TOLERANCE_PX;
+
             // Primer toque al borde: mostrar aviso.
             if (atBottom && currentIndex !== -1 && currentIndex < links.length - 1) {
+                edgeClosedDirRef.current = null; edgeExitSeenRef.current = false;
                 edgeArmRef.current = { dir: 'down', ts: Date.now() };
                 setEdgeHint({ dir: 'down' });
                 // Evita que el mismo gesto que llegó al fondo confirme de inmediato.
@@ -253,6 +302,7 @@ export default function Nav({ onEdgeHintChange }) {
                     edgeGestureLockedRef.current = false;
                 }, EDGE_ACCUM_RESET_MS);
             } else if (atTop && currentIndex > 0) {
+                edgeClosedDirRef.current = null; edgeExitSeenRef.current = false;
                 edgeArmRef.current = { dir: 'up', ts: Date.now() };
                 setEdgeHint({ dir: 'up' });
                 edgeGestureLockedRef.current = true;
@@ -271,12 +321,12 @@ export default function Nav({ onEdgeHintChange }) {
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
         };
-    }, [clearEdgeArm, location.pathname]);
+    }, [clearEdgeArm, location.pathname, markEdgeClosed]);
 
     // Al cambiar de vista, limpiar estado.
     useEffect(() => {
         clearEdgeArm();
-        lastEdgeNavigate.current = 0;
+        edgeClosedDirRef.current = null; edgeExitSeenRef.current = false;
     }, [location.pathname, clearEdgeArm]);
 
     useEffect(() => {
