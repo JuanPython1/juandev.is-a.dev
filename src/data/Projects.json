@@ -22,7 +22,7 @@
       "imgLight": "./imgProjects/libreQ/libreQLight.webp",
       "github": "private",
       "deploy": "https://libre-q-web.vercel.app/",
-      "tech": ["Nuxt 3", "Vue", "Vercel"]
+      "tech": ["Nuxt 4", "Hono", "PostgreSQL", "Cloudflare Workers"]
     },
     {
       "id": "precioDeColombia",
