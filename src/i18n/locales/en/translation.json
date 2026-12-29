@@ -38,6 +38,10 @@
         "title": "VxPro unabase",
         "description": "A new version of the ERP business management platform that centralizes sales, purchases, expenses, accounting, and financial reporting in a single dashboard, helping businesses make real-time, data-driven decisions."
       },
+      "libreQ": {
+        "title": "LibreQ",
+        "description": "Multi-organization academic platform for schools: school years and terms, courses, students, auto-saving grades and publishable report cards, all in one place."
+      },
       "precioDeColombia": {
         "title": "Precio de Colombia",
         "description": "Live bidding platform where brands and startups compete for 100 visibility slots on a ranked wall, with real-time payments via Wompi."

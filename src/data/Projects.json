@@ -17,6 +17,14 @@
       "tech": ["Nuxt 3", "Express.js", "MongoDB", "Tailwind CSS"]
     },
     {
+      "id": "libreQ",
+      "img": "./imgProjects/libreQ/libreQ.webp",
+      "imgLight": "./imgProjects/libreQ/libreQLight.webp",
+      "github": "private",
+      "deploy": "https://libre-q-web.vercel.app/",
+      "tech": ["Nuxt 3", "Vue", "Vercel"]
+    },
+    {
       "id": "precioDeColombia",
       "img": "./imgProjects/precioDeColombia/precioDeColombia.webp",
       "imgLight": "./imgProjects/precioDeColombia/precioDeColombiaLight.webp",
